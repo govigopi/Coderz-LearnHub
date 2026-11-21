@@ -1,0 +1,230 @@
+{
+  "slug": "computer-types-and-character-codes",
+  "title": "Computer Types & Character Codes",
+  "duration": "16 min",
+  "sourcePages": "17-20",
+  "summary": "Compare digital, analog, and hybrid systems and learn character encoding.",
+  "objectives": [
+    "Distinguish digital, analog, and hybrid systems",
+    "Recognize digital computer categories",
+    "Explain binary, ASCII, and ANSI"
+  ],
+  "notes": [
+    "Digital computers represent information using discrete values, commonly binary bits 0 and 1. Desktops and laptops are familiar examples.",
+    "Analog computing represents quantities with continuously varying physical signals such as voltage. Speed and accuracy depend on the system; avoid blanket comparisons.",
+    "Hybrid systems combine analog and digital elements, such as a measurement setup that converts a continuous signal into digital data for processing.",
+    "Traditional categories include microcomputers, minicomputers, mainframes, and supercomputers. These are broad historical or workload categories, not strict modern boundaries.",
+    "A personal desktop is a microcomputer example. Minicomputer is a historical mid-range category. Mainframes support large transaction workloads; supercomputers target intensive scientific computation.",
+    "A bit is a binary digit. Character encoding assigns numeric codes to characters so that text can be represented and exchanged digitally.",
+    "ASCII means American Standard Code for Information Interchange. Standard ASCII uses 7 bits and codes 0-127. The handbook's 0-255 range refers to 8-bit extensions, not one universal standard ASCII set.",
+    "ANSI means American National Standards Institute. It is a standards organization; its name should not be treated as one universal text encoding.",
+    "Practice: classify a laptop and a continuous-signal measurement setup. Write the two binary digits and the standard ASCII code range."
+  ],
+  "example": {
+    "title": "From a signal to digital data",
+    "code": "Continuous temperature signal -> analog input\nSignal conversion -> digital samples\nDigital computer -> process the readings\nDisplay -> show the temperature",
+    "explanation": "Analog and digital elements can work together; a sensor alone is not necessarily an analog computer."
+  },
+  "questions": [
+    [
+      "Digital",
+      "Digital systems commonly represent information using what?",
+      "Discrete binary values",
+      "Only continuous water levels",
+      "Paper labels only",
+      "No representation"
+    ],
+    [
+      "Binary",
+      "What are the binary digits?",
+      "0 and 1",
+      "1 and 2",
+      "A and Z only",
+      "0 and 9"
+    ],
+    [
+      "Binary",
+      "What is a bit?",
+      "A binary digit",
+      "A complete printer",
+      "A folder extension",
+      "An operating system"
+    ],
+    [
+      "Digital",
+      "Which is a familiar digital computer?",
+      "Laptop",
+      "Paper notebook",
+      "Mechanical filing cabinet",
+      "Printed textbook"
+    ],
+    [
+      "Analog",
+      "Analog computing uses what?",
+      "Continuously varying physical signals",
+      "Only folder names",
+      "Only text characters",
+      "Only filenames"
+    ],
+    [
+      "Analog",
+      "Which can represent an analog quantity?",
+      "Continuously varying voltage",
+      "Folder name",
+      ".txt extension",
+      "Printed keyboard label"
+    ],
+    [
+      "Hybrid",
+      "A hybrid system combines what?",
+      "Analog and digital elements",
+      "Only two printers",
+      "Only paper and folders",
+      "Only two extensions"
+    ],
+    [
+      "Hybrid",
+      "Converting a continuous measurement into digital samples illustrates what?",
+      "Analog and digital elements working together",
+      "Only paper storage",
+      "No data processing",
+      "Folder renaming"
+    ],
+    [
+      "Comparison",
+      "Which statement about speed and accuracy is sensible?",
+      "They depend on the system and task",
+      "All analog systems are always slow",
+      "All digital results are always correct",
+      "Input errors never matter"
+    ],
+    [
+      "Classification",
+      "A personal desktop is traditionally what?",
+      "Microcomputer",
+      "Only a supercomputer",
+      "Only an analog computer",
+      "Only a mainframe"
+    ],
+    [
+      "Classification",
+      "Minicomputer is mainly what?",
+      "A historical mid-range category",
+      "A file extension",
+      "A type of speaker",
+      "An ASCII symbol"
+    ],
+    [
+      "Classification",
+      "Which category supports large transaction workloads?",
+      "Mainframe",
+      "Mouse",
+      "Light pen",
+      "Keyboard"
+    ],
+    [
+      "Classification",
+      "Which category targets intensive scientific computation?",
+      "Supercomputer",
+      "Printer",
+      "Pen drive",
+      "Paper folder"
+    ],
+    [
+      "Classification",
+      "Which is a digital computer category?",
+      "Mainframe",
+      "Microphone",
+      "Printer ink",
+      "Folder extension"
+    ],
+    [
+      "Encoding",
+      "What does a character encoding do?",
+      "Assigns codes to characters",
+      "Adds physical RAM",
+      "Creates a cable",
+      "Deletes all files"
+    ],
+    [
+      "ASCII",
+      "What does ASCII stand for?",
+      "American Standard Code for Information Interchange",
+      "Automatic Storage Computer Input Interface",
+      "Analog Signal Code for Internal Input",
+      "American System Computer Internet Index"
+    ],
+    [
+      "ASCII",
+      "How many bits does standard ASCII use?",
+      "7",
+      "8 in every case",
+      "16",
+      "32"
+    ],
+    [
+      "ASCII",
+      "What is the standard ASCII code range?",
+      "0-127",
+      "0-255",
+      "1-1000",
+      "0-65535"
+    ],
+    [
+      "ASCII",
+      "How many code values does standard ASCII have?",
+      "128",
+      "256",
+      "10",
+      "1000"
+    ],
+    [
+      "ASCII",
+      "Which statement about 8-bit ASCII extensions is correct?",
+      "Different extensions exist beyond standard ASCII",
+      "They restrict ASCII to 7 characters",
+      "All are identical worldwide",
+      "They are hardware keyboards"
+    ],
+    [
+      "ANSI",
+      "What does ANSI stand for?",
+      "American National Standards Institute",
+      "Automatic Numeric Storage Interface",
+      "Analog Network System Input",
+      "American New Software Instruction"
+    ],
+    [
+      "ANSI",
+      "ANSI is best described as what?",
+      "A standards organization",
+      "One universal text encoding",
+      "A storage drive",
+      "A mouse type"
+    ],
+    [
+      "Encoding",
+      "Why can text be stored using numbers?",
+      "Encodings map characters to codes",
+      "Text must become paper first",
+      "Speakers assign disks to letters",
+      "Folders contain no data"
+    ],
+    [
+      "Classification",
+      "Which pair contains computer categories?",
+      "Microcomputer and supercomputer",
+      "Printer and keyboard",
+      ".txt and .jpg",
+      "RAM and ROM"
+    ],
+    [
+      "Hybrid",
+      "Which best describes hybrid computing?",
+      "Continuous signals combined with digital processing",
+      "A desktop with two folders",
+      "A document with two extensions",
+      "A printer with two trays"
+    ]
+  ]
+}

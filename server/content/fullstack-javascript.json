@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Values, Variables & Conditions",
+    "summary": "Write predictable expressions and decisions.",
+    "duration": "15 min",
+    "objectives": [
+      "Use let and const",
+      "Distinguish common values",
+      "Compare and branch explicitly"
+    ],
+    "notes": [
+      "JavaScript runs in browsers and other runtimes. let declares a reassignable binding; const prevents reassignment but does not automatically freeze an object.",
+      "Common values include numbers, strings, booleans, null, and undefined. + can concatenate strings; do not assume a text input already contains a number.",
+      "Prefer explicit comparisons. === compares without the coercion performed by ==. if/else chooses a branch from a condition; zero and empty text are falsy.",
+      "Practice: create a numeric score, print Pass for scores at least 80, and try 79 and 80. Convert a sample numeric string explicitly before adding."
+    ],
+    "example": {
+      "title": "Values, Variables & Conditions example",
+      "code": "const score = 84;\nlet result;\nif (score >= 80) { result = \"Pass\"; }\nelse { result = \"Retake\"; }\nconsole.log(result);",
+      "explanation": "Run this script in a JavaScript console or Node.js. It prints Pass."
+    },
+    "questions": [
+      [
+        "Variables",
+        "Which declares a reassignable binding?",
+        "let",
+        "const only",
+        "class only",
+        "import only"
+      ],
+      [
+        "Constants",
+        "Does const automatically freeze an object?",
+        "No",
+        "Yes",
+        "Only arrays",
+        "Only empty objects"
+      ],
+      [
+        "Types",
+        "Which is a Boolean value?",
+        "true",
+        "\"true\"",
+        "1 always",
+        "\"yes\""
+      ],
+      [
+        "Equality",
+        "Which avoids the coercion of ==?",
+        "===",
+        ":=",
+        "=>",
+        "=<"
+      ],
+      [
+        "Strings",
+        "What can + do with strings?",
+        "Concatenate",
+        "Always subtract",
+        "Always divide",
+        "Always compare"
+      ],
+      [
+        "Input",
+        "Should text input be assumed numeric?",
+        "No",
+        "Yes",
+        "Only if short",
+        "Only in a form"
+      ],
+      [
+        "Conditions",
+        "Which is falsy?",
+        "0",
+        "1",
+        "\"hello\"",
+        "An ordinary nonempty object"
+      ],
+      [
+        "Branches",
+        "Which chooses a fallback branch?",
+        "else",
+        "const",
+        "import",
+        "return only"
+      ],
+      [
+        "Example",
+        "What does the script print?",
+        "Pass",
+        "Retake",
+        "84",
+        "undefined"
+      ],
+      [
+        "Practice",
+        "Which boundary should the score exercise test?",
+        "79 and 80",
+        "Only 100",
+        "Only text",
+        "Only negative zero"
+      ]
+    ],
+    "slug": "javascript-lesson-1",
+    "subjectId": "javascript",
+    "order": 1
+  },
+  {
+    "title": "Functions, Arrays & Iteration",
+    "summary": "Transform collections without hidden mutation.",
+    "duration": "15 min",
+    "objectives": [
+      "Define functions",
+      "Use array methods",
+      "Trace return values"
+    ],
+    "notes": [
+      "Functions accept arguments and can return results. A return exits the function; logging is different from returning a value. Arrow functions are another function syntax.",
+      "Arrays hold ordered values with zero-based indexes. length is the element count. map creates an array of transformed results; filter creates an array of matching elements.",
+      "Use a loop or reduce for a running total. Avoid mutating a collection unexpectedly while transforming it. A const array binding still allows changes to its elements.",
+      "Practice: map [1,2,3] to squares, filter values at least 2, and sum the original values. Expected squares: 1,4,9; total: 6."
+    ],
+    "example": {
+      "title": "Functions, Arrays & Iteration example",
+      "code": "const values = [1, 2, 3];\nconst squares = values.map(value => value * value);\nconst total = values.reduce((sum, value) => sum + value, 0);\nconsole.log(squares.join(\",\"));\nconsole.log(total);",
+      "explanation": "This script prints 1,4,9 and then 6 on separate lines."
+    },
+    "questions": [
+      [
+        "Return",
+        "What does return provide?",
+        "A function result",
+        "Only console output",
+        "A new file",
+        "A required loop"
+      ],
+      [
+        "Logging",
+        "Is console.log the same as returning a value?",
+        "No",
+        "Yes always",
+        "Only for numbers",
+        "Only for arrays"
+      ],
+      [
+        "Indexes",
+        "What is the first array index?",
+        "0",
+        "1",
+        "-1",
+        "length"
+      ],
+      [
+        "Length",
+        "For [1,2,3], what is length?",
+        "3",
+        "2",
+        "4",
+        "0"
+      ],
+      [
+        "map",
+        "What does map normally create?",
+        "An array of transformed results",
+        "Only a Boolean",
+        "Only a database",
+        "An HTTP server"
+      ],
+      [
+        "filter",
+        "What does filter create?",
+        "An array of matching elements",
+        "Always one number",
+        "Only a string",
+        "A mutated source always"
+      ],
+      [
+        "reduce",
+        "What does the example use reduce for?",
+        "A running total",
+        "Only sorting",
+        "Only naming",
+        "Only output styling"
+      ],
+      [
+        "Mutation",
+        "Can a const array's elements change?",
+        "Yes",
+        "No never",
+        "Only by renaming",
+        "Only with let"
+      ],
+      [
+        "Example",
+        "What is the sample total?",
+        "6",
+        "3",
+        "9",
+        "0"
+      ],
+      [
+        "Example",
+        "What are the squares?",
+        "1,4,9",
+        "1,2,3",
+        "2,4,6",
+        "3,3,3"
+      ]
+    ],
+    "slug": "javascript-lesson-2",
+    "subjectId": "javascript",
+    "order": 2
+  },
+  {
+    "title": "Objects, JSON & Data Handling",
+    "summary": "Read structured values and distinguish JSON text.",
+    "duration": "15 min",
+    "objectives": [
+      "Use object properties",
+      "Serialize and parse JSON",
+      "Handle missing properties"
+    ],
+    "notes": [
+      "Objects store named properties. Read student.name or student[\"name\"]. A missing ordinary property normally reads as undefined.",
+      "JSON is a text data format, not a JavaScript object already in memory. JSON.stringify serializes compatible values and JSON.parse parses valid JSON text.",
+      "JSON keys and string values use double quotes. JSON does not allow comments or functions. Parsing invalid JSON throws an error; validate data from outside your program.",
+      "Practice: create a sample student object, serialize it, parse it back, and inspect its fields. Do not place secrets in browser-visible objects."
+    ],
+    "example": {
+      "title": "Objects, JSON & Data Handling example",
+      "code": "const student = { name: \"Asha\", score: 84 };\nconst text = JSON.stringify(student);\nconst restored = JSON.parse(text);\nconsole.log(restored.name);",
+      "explanation": "The script prints Asha. The intermediate text is JSON, while restored is a JavaScript object."
+    },
+    "questions": [
+      [
+        "Properties",
+        "How can you read the name property?",
+        "student.name",
+        "student::name",
+        "student->name always",
+        "name(student) only"
+      ],
+      [
+        "Missing",
+        "What does a missing ordinary property usually return?",
+        "undefined",
+        "A guaranteed zero",
+        "An empty object always",
+        "A compile error"
+      ],
+      [
+        "JSON",
+        "What is JSON?",
+        "A text data format",
+        "An object automatically in memory",
+        "A CSS rule",
+        "A database engine"
+      ],
+      [
+        "Serialize",
+        "Which serializes compatible values?",
+        "JSON.stringify",
+        "JSON.parse",
+        "console.parse",
+        "Object.print"
+      ],
+      [
+        "Parse",
+        "Which parses valid JSON text?",
+        "JSON.parse",
+        "JSON.stringify",
+        "JSON.compile",
+        "String.print"
+      ],
+      [
+        "Quotes",
+        "What quotes JSON keys?",
+        "Double quotes",
+        "Only single quotes",
+        "Only backticks",
+        "No quotes always"
+      ],
+      [
+        "Functions",
+        "Can JSON contain a function value?",
+        "No",
+        "Yes",
+        "Only short functions",
+        "Only arrow functions"
+      ],
+      [
+        "Errors",
+        "What can invalid JSON parsing do?",
+        "Throw an error",
+        "Always return zero",
+        "Create a new database",
+        "Fix every syntax error"
+      ],
+      [
+        "Example",
+        "What does the example print?",
+        "Asha",
+        "84",
+        "undefined",
+        "JSON"
+      ],
+      [
+        "Privacy",
+        "Should browser-visible data include secrets?",
+        "No",
+        "Yes",
+        "Only API passwords",
+        "Only tokens in examples"
+      ]
+    ],
+    "slug": "javascript-lesson-3",
+    "subjectId": "javascript",
+    "order": 3
+  },
+  {
+    "title": "DOM Selection & Events",
+    "summary": "Update browser content in response to actions.",
+    "duration": "15 min",
+    "objectives": [
+      "Select elements",
+      "Attach event listeners",
+      "Use textContent for plain text"
+    ],
+    "notes": [
+      "The DOM is the browser document tree. document.querySelector returns the first matching element or null when there is none.",
+      "addEventListener registers a handler for an event. Pass a function to be called later, rather than calling it immediately by mistake.",
+      "Use textContent when placing plain text into the page. Inserting untrusted HTML with innerHTML can create security problems. Wait until required elements exist before selecting them.",
+      "Practice: create a button and output paragraph. On click, change the paragraph text. Check the no-match case instead of blindly using a null element."
+    ],
+    "example": {
+      "title": "DOM Selection & Events example",
+      "code": "// HTML must include: <button id=\"show\">Show</button><p id=\"output\"></p>\nconst button = document.querySelector(\"#show\");\nconst output = document.querySelector(\"#output\");\nif (button && output) {\n  button.addEventListener(\"click\", () => { output.textContent = \"Ready to learn\"; });\n}",
+      "explanation": "This browser script needs the indicated elements to exist first. Clicking the button updates the paragraph."
+    },
+    "questions": [
+      [
+        "DOM",
+        "What is the DOM?",
+        "A browser document tree",
+        "Only a database",
+        "Only an npm package",
+        "A compiler"
+      ],
+      [
+        "Selection",
+        "What does querySelector return when nothing matches?",
+        "null",
+        "Always an empty element",
+        "A zero index",
+        "A new paragraph"
+      ],
+      [
+        "Selectors",
+        "Which selector targets ID show?",
+        "#show",
+        ".show always",
+        "show()",
+        "@show"
+      ],
+      [
+        "Events",
+        "Which registers a handler?",
+        "addEventListener",
+        "JSON.stringify",
+        "parseInt",
+        "require always"
+      ],
+      [
+        "Handlers",
+        "What should be supplied as the event handler?",
+        "A function",
+        "Only its filename",
+        "Only CSS text",
+        "Only a database key"
+      ],
+      [
+        "Text",
+        "Which is appropriate for plain text insertion?",
+        "textContent",
+        "Untrusted innerHTML always",
+        "eval",
+        "Only a style attribute"
+      ],
+      [
+        "Safety",
+        "Why avoid untrusted innerHTML?",
+        "It can introduce unsafe HTML or scripts",
+        "It always sorts arrays",
+        "It is only a number",
+        "It removes every event"
+      ],
+      [
+        "Timing",
+        "When should the script select its required elements?",
+        "After they exist",
+        "Only before HTML starts",
+        "Only after server shutdown",
+        "Only after a database query"
+      ],
+      [
+        "Example",
+        "Which event updates the paragraph?",
+        "click",
+        "Only load",
+        "Only submit",
+        "Only scroll"
+      ],
+      [
+        "Null check",
+        "Why check button and output?",
+        "Selection may have no matching element",
+        "To compile HTML",
+        "To create a server",
+        "To change every paragraph"
+      ]
+    ],
+    "slug": "javascript-lesson-4",
+    "subjectId": "javascript",
+    "order": 4
+  },
+  {
+    "title": "Promises, Fetch & Error Handling",
+    "summary": "Load data without blocking the interface.",
+    "duration": "15 min",
+    "objectives": [
+      "Use async and await",
+      "Check HTTP status",
+      "Handle rejected requests"
+    ],
+    "notes": [
+      "A Promise represents a future result. async functions return promises and await waits for a promise inside an async context without turning the whole runtime into synchronous code.",
+      "fetch requests a resource. HTTP errors such as 404 do not by themselves reject fetch; check response.ok or status, then parse the body as appropriate.",
+      "Use try/catch to handle rejected requests and parsing errors. An API response is untrusted data; check its structure before using it. CORS permission is not the same as authentication.",
+      "Practice: request a sample JSON endpoint, show loading and failure states, and test both an unavailable server and a non-success HTTP response."
+    ],
+    "example": {
+      "title": "Promises, Fetch & Error Handling example",
+      "code": "async function loadStudent() {\n  const response = await fetch(\"/api/student\");\n  if (!response.ok) throw new Error(\"Request failed\");\n  return response.json();\n}",
+      "explanation": "This function needs an API endpoint provided by your practice app. Calling it returns a promise; handle failures at the caller."
+    },
+    "questions": [
+      [
+        "Promises",
+        "What does a Promise represent?",
+        "A future result",
+        "Only a CSS value",
+        "Only a source file",
+        "A guaranteed immediate number"
+      ],
+      [
+        "async",
+        "What does an async function return?",
+        "A Promise",
+        "Only plain text always",
+        "Only a Boolean",
+        "A database table"
+      ],
+      [
+        "await",
+        "Where is await used in this example?",
+        "Inside an async function",
+        "Only inside CSS",
+        "Only in HTML attributes",
+        "Only in a SQL query"
+      ],
+      [
+        "fetch",
+        "What does fetch request?",
+        "A resource",
+        "Only local variables",
+        "Only CSS selectors",
+        "Only npm versions"
+      ],
+      [
+        "Status",
+        "Does HTTP 404 itself necessarily reject fetch?",
+        "No",
+        "Yes always",
+        "Only for JSON",
+        "Only for GET"
+      ],
+      [
+        "Validation",
+        "Which indicates an HTTP success range?",
+        "response.ok",
+        "JSON.ok always",
+        "fetch.statusCode directly",
+        "document.ready"
+      ],
+      [
+        "Parsing",
+        "Which parses this response as JSON?",
+        "response.json()",
+        "response.stringify()",
+        "JSON.fetch()",
+        "fetch.parse()"
+      ],
+      [
+        "Errors",
+        "What handles a rejected await in ordinary control flow?",
+        "try/catch",
+        "Only an if in CSS",
+        "Only a form label",
+        "Only a class name"
+      ],
+      [
+        "CORS",
+        "Is CORS an authentication system?",
+        "No",
+        "Yes",
+        "Only on localhost",
+        "Only for POST"
+      ],
+      [
+        "Practice",
+        "What failures should a data-loading exercise test?",
+        "Network and non-success HTTP responses",
+        "Only successful output",
+        "Only font loading",
+        "Only file names"
+      ]
+    ],
+    "slug": "javascript-lesson-5",
+    "subjectId": "javascript",
+    "order": 5
+  }
+]

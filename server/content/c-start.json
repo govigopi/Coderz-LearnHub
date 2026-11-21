@@ -1,0 +1,230 @@
+{
+  "slug": "c-getting-started-and-variables",
+  "title": "C Syntax, Variables & Output",
+  "duration": "20 min",
+  "summary": "Understand a C program, compile it, and display initialized values.",
+  "objectives": [
+    "Recognize a minimal C program",
+    "Declare and initialize basic variables",
+    "Print values using matching format specifiers"
+  ],
+  "notes": [
+    "C is a compiled programming language. This beginner course uses standard C11-compatible examples rather than compiler-specific extensions or C++ features.",
+    "A C source file commonly ends in .c. A compiler checks and translates it, and the resulting program must then be run. With GCC, try gcc -std=c11 -Wall -Wextra hello.c -o hello; run the generated program using the command appropriate to your operating system.",
+    "For these hosted examples, use int main(void) as the entry function. Braces enclose its body. return 0; indicates successful completion. Many statements, including declarations and calls, end with semicolons.",
+    "#include <stdio.h> provides declarations for standard input/output functions such as printf. printf writes formatted output; a newline in a string is written as \\n.",
+    "Declare and initialize a variable before reading its value: int count = 3; or double price = 12.5;. char stores a character value, for example char grade = 'A';. Do not assume every C implementation gives int the same byte size.",
+    "Identifiers are case-sensitive. Use readable names with letters, digits, and underscores; do not start with a digit or use a reserved keyword. = assigns a value.",
+    "Use %d with an int, %f with a double in printf, and %c for character output. Format specifiers must match the argument types. A character constant uses single quotes; a string literal uses double quotes.",
+    "Comments explain code without executing it: // comments extend to the line end and /* ... */ encloses a block comment. C is not Notepad text or a spreadsheet formula; compile the whole example to run it.",
+    "Practice: create a C program with an initialized int quantity and double price. Print them with matching formats, compile with warnings enabled, run it, and change the values."
+  ],
+  "example": {
+    "title": "Print initialized values",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int quantity = 3;\n    double price = 12.5;\n    char grade = 'A';\n    printf(\"Quantity: %d\\nPrice: %.2f\\nGrade: %c\\n\", quantity, price, grade);\n    return 0;\n}\n",
+    "explanation": "Expected output: Quantity: 3, Price: 12.50, and Grade: A on separate lines. %.2f requests two digits after the decimal point."
+  },
+  "expectedOutput": "Quantity: 3\nPrice: 12.50\nGrade: A\n",
+  "questions": [
+    [
+      "Language",
+      "What kind of language is C in this course?",
+      "A compiled programming language",
+      "A spreadsheet file format",
+      "Only a text editor",
+      "A hardware device"
+    ],
+    [
+      "Files",
+      "Which extension commonly identifies C source?",
+      ".c",
+      ".xlsx",
+      ".mp3",
+      ".docx"
+    ],
+    [
+      "Compilation",
+      "What does a compiler help do?",
+      "Check and translate source code",
+      "Only print the source",
+      "Only rename a file",
+      "Only edit a photo"
+    ],
+    [
+      "Running",
+      "After successful compilation, what do you do to see program output?",
+      "Run the generated program",
+      "Only close the editor",
+      "Only rename the source",
+      "Only change its font"
+    ],
+    [
+      "Entry",
+      "Which is the entry function used by these hosted examples?",
+      "int main(void)",
+      "void start.xlsx",
+      "print main",
+      "function main:"
+    ],
+    [
+      "Blocks",
+      "Which symbols enclose a function body?",
+      "{ and }",
+      "[ and ] only",
+      "< and > only",
+      "Single quotes"
+    ],
+    [
+      "Statements",
+      "What ends many C statements?",
+      "Semicolon",
+      "Colon only",
+      "A comma always",
+      "An exclamation mark"
+    ],
+    [
+      "Return",
+      "What does return 0; in these main functions indicate?",
+      "Successful completion",
+      "A mandatory infinite loop",
+      "A printed zero automatically",
+      "A new variable"
+    ],
+    [
+      "Header",
+      "Which header declares printf?",
+      "stdio.h",
+      "string.txt",
+      "excel.h",
+      "picture.jpg"
+    ],
+    [
+      "Output",
+      "What does printf do?",
+      "Writes formatted output",
+      "Always reads keyboard input",
+      "Compiles source by itself",
+      "Creates a spreadsheet"
+    ],
+    [
+      "Newline",
+      "Which escape writes a newline in a string?",
+      "\\n",
+      "/n",
+      "n/",
+      "\\x"
+    ],
+    [
+      "Variables",
+      "Which declares and initializes an integer?",
+      "int count = 3;",
+      "integer count: 3",
+      "count := 3",
+      "int = count 3"
+    ],
+    [
+      "Variables",
+      "Which type suits the example price 12.5?",
+      "double",
+      "A filename extension",
+      "A worksheet",
+      "A comment"
+    ],
+    [
+      "Characters",
+      "Which initializes a char with the letter A?",
+      "char grade = 'A';",
+      "char grade = \"A\";",
+      "char = A grade;",
+      "character grade: A"
+    ],
+    [
+      "Initialization",
+      "What should you do before reading a local variable value?",
+      "Initialize it",
+      "Assume it starts at zero",
+      "Only print the filename",
+      "Only change indentation"
+    ],
+    [
+      "Types",
+      "Is int guaranteed to be four bytes on every C implementation?",
+      "No",
+      "Yes, always",
+      "Only for lowercase names",
+      "Only with printf"
+    ],
+    [
+      "Identifiers",
+      "Which is a valid identifier?",
+      "item_count",
+      "2items",
+      "item-count",
+      "return"
+    ],
+    [
+      "Case",
+      "Are score and Score the same identifier?",
+      "No; names are case-sensitive",
+      "Yes, always",
+      "Only in a comment",
+      "Only if both are int"
+    ],
+    [
+      "Assignment",
+      "Which operator assigns a value?",
+      "=",
+      "==",
+      "!=",
+      ">="
+    ],
+    [
+      "Formats",
+      "Which printf format matches an int?",
+      "%d",
+      "%s",
+      "%f",
+      "%p"
+    ],
+    [
+      "Formats",
+      "Which printf format matches a double?",
+      "%f",
+      "%d",
+      "%s",
+      "%c"
+    ],
+    [
+      "Formats",
+      "Which printf format is used for a character value?",
+      "%c",
+      "%s",
+      "%f",
+      "%p"
+    ],
+    [
+      "Quotes",
+      "What surrounds a C string literal?",
+      "Double quotes",
+      "Only single quotes",
+      "Curly braces only",
+      "Square brackets only"
+    ],
+    [
+      "Comments",
+      "Which starts a line comment in C11?",
+      "//",
+      "<!--",
+      "##",
+      "-- always"
+    ],
+    [
+      "Diagnostics",
+      "Why compile with warnings enabled?",
+      "To catch suspicious code and mistakes",
+      "To make every wrong program correct",
+      "To avoid running the program",
+      "To turn C into a picture"
+    ]
+  ]
+}

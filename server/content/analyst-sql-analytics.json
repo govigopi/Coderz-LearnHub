@@ -1,0 +1,617 @@
+[
+  {
+    "title": "CASE, Conditional Aggregation & Safe Ratios",
+    "summary": "Classify rows and calculate explicit business measures.",
+    "duration": "20 min",
+    "objectives": [
+      "Use CASE expressions",
+      "Calculate conditional totals",
+      "Avoid zero-denominator errors"
+    ],
+    "notes": [
+      "CASE evaluates conditions and returns the value from a matching branch.",
+      "ELSE supplies a fallback; without it a no-match CASE returns NULL.",
+      "Order overlapping conditions carefully because the first true WHEN determines the result.",
+      "Conditional aggregation converts matching rows to 1 and nonmatching rows to 0, then sums them.",
+      "The inclusive condition amount >= 50 includes 100 and 50.",
+      "Amounts 30 and 20 fall below 50 and total 50.",
+      "NULLIF returns NULL when its arguments are equal, allowing a deliberate undefined-ratio result.",
+      "SQL dialects differ in division behavior; use explicit numeric types appropriate to the desired ratio.",
+      "COUNT(*) counts rows, while COUNT(amount) counts non-NULL values in that column.",
+      "An undefined ratio is different from a measured zero and should be reported with a documented interpretation.",
+      "Practice: Calculate revenue and order count for each region; divide total revenue by NULLIF(order count, 0)."
+    ],
+    "example": {
+      "title": "CASE, Conditional Aggregation & Safe Ratios worked example",
+      "code": "CREATE TEMPORARY TABLE analyst_orders (\n  order_id INTEGER PRIMARY KEY,\n  region VARCHAR(20),\n  amount DECIMAL(10,2),\n  order_date DATE\n);\nINSERT INTO analyst_orders VALUES\n (1, 'North', 100, '2025-01-01'),\n (2, 'South', 30, '2025-01-02'),\n (3, 'North', 20, '2025-01-03'),\n (4, 'South', 50, '2025-02-01');\n\nSELECT CASE WHEN amount >= 50 THEN 'Large' ELSE 'Small' END AS band,\n       SUM(amount) AS revenue\nFROM analyst_orders\nGROUP BY CASE WHEN amount >= 50 THEN 'Large' ELSE 'Small' END\nORDER BY band;",
+      "explanation": "MySQL 8.0+ practice. Use a fresh session or drop only this practice temporary table before rerunning. Results: Large 150; Small 50. The app does not execute SQL."
+    },
+    "questions": [
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "What does a SQL CASE expression produce?",
+        "A value chosen by conditions",
+        "A new server",
+        "Only a table deletion",
+        "A password",
+        "CASE evaluates conditions and returns the value from a matching branch."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "Which CASE branch is used when no WHEN matches?",
+        "ELSE if supplied, otherwise NULL",
+        "Always the first THEN",
+        "Always zero",
+        "A random row",
+        "ELSE supplies a fallback; without it a no-match CASE returns NULL."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "How are multiple WHEN conditions evaluated?",
+        "In order, returning the first match",
+        "Only the last is considered",
+        "All results are added",
+        "Alphabetically by label",
+        "Order overlapping conditions carefully because the first true WHEN determines the result."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "Which expression counts rows meeting a condition?",
+        "SUM(CASE WHEN condition THEN 1 ELSE 0 END)",
+        "SUM(order_id) always",
+        "AVG(region)",
+        "DELETE condition",
+        "Conditional aggregation converts matching rows to 1 and nonmatching rows to 0, then sums them."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "What is Large revenue for amounts 100, 30, 20, 50 with threshold 50?",
+        "150",
+        "200",
+        "100",
+        "50",
+        "The inclusive condition amount >= 50 includes 100 and 50."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "What is Small revenue in that example?",
+        "50",
+        "150",
+        "200",
+        "4",
+        "Amounts 30 and 20 fall below 50 and total 50."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "What does NULLIF(x, 0) return when x is zero?",
+        "NULL",
+        "1",
+        "100",
+        "An empty table",
+        "NULLIF returns NULL when its arguments are equal, allowing a deliberate undefined-ratio result."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "Why use a decimal numerator when a portable ratio requires decimals?",
+        "To avoid unintended integer division in some SQL engines",
+        "To change every key",
+        "To remove GROUP BY",
+        "To sort categories",
+        "SQL dialects differ in division behavior; use explicit numeric types appropriate to the desired ratio."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "What does COUNT(*) count?",
+        "Rows",
+        "Only nonmissing amounts",
+        "Distinct regions always",
+        "Only positive amounts",
+        "COUNT(*) counts rows, while COUNT(amount) counts non-NULL values in that column."
+      ],
+      [
+        "CASE, Conditional Aggregation & Safe Ratios",
+        "Can zero-denominator results be silently assumed to mean zero performance?",
+        "No",
+        "Yes always",
+        "Only in SQL",
+        "Only for large groups",
+        "An undefined ratio is different from a measured zero and should be reported with a documented interpretation."
+      ]
+    ],
+    "subjectId": "sql-analytics",
+    "slug": "sql-analytics-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Subqueries, EXISTS & Grain-Safe Joins",
+    "summary": "Filter using derived results without multiplying facts.",
+    "duration": "20 min",
+    "objectives": [
+      "Write a scalar subquery",
+      "Use EXISTS for existence checks",
+      "Check join cardinality"
+    ],
+    "notes": [
+      "A scalar context requires a single value; multiple returned rows cause an error in MySQL.",
+      "The four amounts total 200, so their average is 50.",
+      "Only amount 100 is greater than 50; amount 50 is equal, not greater.",
+      "EXISTS is true when at least one qualifying row is returned.",
+      "An existence predicate avoids the row multiplication a one-to-many join can introduce.",
+      "Correlated subqueries depend on values from the current outer query context.",
+      "A one-to-many join changes row grain and can inflate order-level sums.",
+      "Pre-aggregating the many-side table to one row per order can make the join grain explicit.",
+      "A NULL can make NOT IN comparisons unknown; consider NOT EXISTS with the intended key rules.",
+      "Join correctness requires checking cardinality and business totals, not only syntactic success.",
+      "Practice: Compare EXISTS with a join when the related table has multiple records per customer; explain which preserves order grain."
+    ],
+    "example": {
+      "title": "Subqueries, EXISTS & Grain-Safe Joins worked example",
+      "code": "CREATE TEMPORARY TABLE analyst_orders (\n  order_id INTEGER PRIMARY KEY,\n  region VARCHAR(20),\n  amount DECIMAL(10,2),\n  order_date DATE\n);\nINSERT INTO analyst_orders VALUES\n (1, 'North', 100, '2025-01-01'),\n (2, 'South', 30, '2025-01-02'),\n (3, 'North', 20, '2025-01-03'),\n (4, 'South', 50, '2025-02-01');\n\nSELECT order_id, amount\nFROM analyst_orders\nWHERE amount > (SELECT AVG(amount) FROM analyst_orders)\nORDER BY order_id;",
+      "explanation": "The average amount is 50. The only row strictly above that average is order 1 with amount 100. Requires MySQL 8.0+; run in a fresh practice session."
+    },
+    "questions": [
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What can a scalar subquery return?",
+        "One value from one row and one column",
+        "Any number of columns in a scalar position",
+        "A filesystem directory",
+        "A chart image",
+        "A scalar context requires a single value; multiple returned rows cause an error in MySQL."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What is the sample average of 100, 30, 20, 50?",
+        "50",
+        "200",
+        "100",
+        "25",
+        "The four amounts total 200, so their average is 50."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "Which sample order is strictly above that average?",
+        "Order 1 only",
+        "Order 4 only",
+        "Orders 1 and 4",
+        "All orders",
+        "Only amount 100 is greater than 50; amount 50 is equal, not greater."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What does EXISTS test?",
+        "Whether its subquery returns any row",
+        "The sum of all rows",
+        "Whether a chart exists",
+        "Whether all values are equal",
+        "EXISTS is true when at least one qualifying row is returned."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "Why use EXISTS when only related-record existence matters?",
+        "It filters without multiplying outer records",
+        "It always adds all related columns",
+        "It guarantees every source is indexed",
+        "It replaces primary keys",
+        "An existence predicate avoids the row multiplication a one-to-many join can introduce."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What is a correlated subquery?",
+        "A subquery referring to the outer query",
+        "A chart of correlation",
+        "A query with no tables",
+        "A query that always returns one",
+        "Correlated subqueries depend on values from the current outer query context."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What can joining orders to multiple matching payments produce?",
+        "Multiple rows per order",
+        "Always one row per order",
+        "Only missing orders",
+        "An automatic order total",
+        "A one-to-many join changes row grain and can inflate order-level sums."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "How can payment detail be joined while preserving one row per order?",
+        "Aggregate payments to order grain before joining",
+        "Add DISTINCT blindly",
+        "Sum order IDs",
+        "Remove all keys",
+        "Pre-aggregating the many-side table to one row per order can make the join grain explicit."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What is dangerous about NOT IN with NULL in the subquery?",
+        "Three-valued logic can exclude expected rows",
+        "It always means NOT EXISTS",
+        "It converts NULL to zero",
+        "It deletes the source",
+        "A NULL can make NOT IN comparisons unknown; consider NOT EXISTS with the intended key rules."
+      ],
+      [
+        "Subqueries, EXISTS & Grain-Safe Joins",
+        "What should be verified after a join?",
+        "Expected row count, key uniqueness, and metric totals",
+        "Only column colors",
+        "Only the database name",
+        "Only alphabetical order",
+        "Join correctness requires checking cardinality and business totals, not only syntactic success."
+      ]
+    ],
+    "subjectId": "sql-analytics",
+    "slug": "sql-analytics-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Common Table Expressions & Readable Pipelines",
+    "summary": "Split an analytical query into named stages.",
+    "duration": "20 min",
+    "objectives": [
+      "Define a CTE",
+      "Separate aggregation from filtering",
+      "Explain CTE scope"
+    ],
+    "notes": [
+      "WITH introduces named query expressions for use within a statement.",
+      "CTEs can improve readability; performance still depends on the optimizer, query, and data.",
+      "A CTE is scoped to the SQL statement rather than stored as a permanent table.",
+      "GROUP BY region produces one summary row per region.",
+      "The North orders have amounts 100 and 20, totaling 120.",
+      "The South orders have amounts 30 and 50, totaling 80.",
+      "North has 120 and South has 80, so only North passes the threshold.",
+      "HAVING filters grouped results; WHERE filters source rows before grouping.",
+      "Ordered CTE definitions can build a pipeline with later stages using earlier named results.",
+      "Explicit stage grain and metrics make complex analysis easier to review and reconcile.",
+      "Practice: Build a CTE for monthly totals and a second stage that filters months above a clearly stated threshold."
+    ],
+    "example": {
+      "title": "Common Table Expressions & Readable Pipelines worked example",
+      "code": "CREATE TEMPORARY TABLE analyst_orders (\n  order_id INTEGER PRIMARY KEY,\n  region VARCHAR(20),\n  amount DECIMAL(10,2),\n  order_date DATE\n);\nINSERT INTO analyst_orders VALUES\n (1, 'North', 100, '2025-01-01'),\n (2, 'South', 30, '2025-01-02'),\n (3, 'North', 20, '2025-01-03'),\n (4, 'South', 50, '2025-02-01');\n\nWITH regional AS (\n  SELECT region, SUM(amount) AS revenue\n  FROM analyst_orders\n  GROUP BY region\n)\nSELECT region, revenue\nFROM regional\nWHERE revenue >= 100\nORDER BY region;",
+      "explanation": "MySQL 8.0+ supports WITH. North has revenue 120 and is the only output row; South totals 80. Run this practice example in a fresh session."
+    },
+    "questions": [
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "Which keyword begins a common table expression?",
+        "WITH",
+        "CHART",
+        "SHEET",
+        "PASSWORD",
+        "WITH introduces named query expressions for use within a statement."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "What is a CTE useful for?",
+        "Organizing a query into readable named stages",
+        "Guaranteeing faster execution",
+        "Persisting every result permanently",
+        "Creating a new server",
+        "CTEs can improve readability; performance still depends on the optimizer, query, and data."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "How long is an ordinary CTE name available?",
+        "Within its statement",
+        "Across every future connection",
+        "Until a report is renamed",
+        "For exactly one year",
+        "A CTE is scoped to the SQL statement rather than stored as a permanent table."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "What does the regional CTE summarize?",
+        "Revenue per region",
+        "One row per unit sold",
+        "Only order IDs",
+        "Only source filenames",
+        "GROUP BY region produces one summary row per region."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "What is North revenue in the sample?",
+        "120",
+        "200",
+        "80",
+        "100",
+        "The North orders have amounts 100 and 20, totaling 120."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "What is South revenue in the sample?",
+        "80",
+        "30",
+        "50",
+        "120",
+        "The South orders have amounts 30 and 50, totaling 80."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "Which region passes revenue >= 100?",
+        "North only",
+        "South only",
+        "Both",
+        "Neither",
+        "North has 120 and South has 80, so only North passes the threshold."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "Which clause normally filters aggregate groups in the same query block?",
+        "HAVING",
+        "WHERE SUM(amount) directly",
+        "ORDER BY only",
+        "LIMIT only",
+        "HAVING filters grouped results; WHERE filters source rows before grouping."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "Can a later CTE in a WITH list refer to an earlier one?",
+        "Yes",
+        "Never",
+        "Only by creating a permanent table",
+        "Only from another session",
+        "Ordered CTE definitions can build a pipeline with later stages using earlier named results."
+      ],
+      [
+        "Common Table Expressions & Readable Pipelines",
+        "What should each query stage make clear?",
+        "Its row grain, filters, and output columns",
+        "Only its indentation",
+        "Only the query author",
+        "Only its filename",
+        "Explicit stage grain and metrics make complex analysis easier to review and reconcile."
+      ]
+    ],
+    "subjectId": "sql-analytics",
+    "slug": "sql-analytics-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Window Functions, Rankings & Running Totals",
+    "summary": "Calculate across related rows without collapsing them.",
+    "duration": "20 min",
+    "objectives": [
+      "Use PARTITION BY and ORDER BY",
+      "Apply ranking and LAG",
+      "Specify a running-total frame"
+    ],
+    "notes": [
+      "Window functions calculate across related rows while retaining row-level output.",
+      "Partitions restart window calculations for each region without collapsing its rows.",
+      "Window ordering controls calculation sequence; use an outer ORDER BY for final result order.",
+      "ROW_NUMBER assigns distinct positions; include a tie-breaker for a deterministic order.",
+      "RANK shares ranks for tied sort values and leaves gaps in subsequent ranks.",
+      "DENSE_RANK shares tied ranks but advances to the next consecutive rank afterward.",
+      "LAG accesses an earlier row, returning NULL by default when no preceding row exists.",
+      "The North partition includes order 1 amount 100 and then order 3 amount 20, totaling 120.",
+      "An explicit ROWS frame avoids accidental peer-group behavior associated with some default RANGE frames.",
+      "Window results are not available to same-block WHERE; compute them in one stage and filter afterward.",
+      "Practice: Rank orders within each region and compare ROW_NUMBER, RANK, and DENSE_RANK when amounts tie."
+    ],
+    "example": {
+      "title": "Window Functions, Rankings & Running Totals worked example",
+      "code": "CREATE TEMPORARY TABLE analyst_orders (\n  order_id INTEGER PRIMARY KEY,\n  region VARCHAR(20),\n  amount DECIMAL(10,2),\n  order_date DATE\n);\nINSERT INTO analyst_orders VALUES\n (1, 'North', 100, '2025-01-01'),\n (2, 'South', 30, '2025-01-02'),\n (3, 'North', 20, '2025-01-03'),\n (4, 'South', 50, '2025-02-01');\n\nSELECT order_id, region, amount,\n       ROW_NUMBER() OVER (PARTITION BY region ORDER BY order_id) AS position_in_region,\n       SUM(amount) OVER (\n         PARTITION BY region ORDER BY order_id\n         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n       ) AS running_revenue,\n       LAG(amount) OVER (PARTITION BY region ORDER BY order_id) AS previous_amount\nFROM analyst_orders\nORDER BY order_id;",
+      "explanation": "MySQL 8.0+ required. Rows by order_id: (1, North, 100, 1, 100, NULL), (2, South, 30, 1, 30, NULL), (3, North, 20, 2, 120, 100), (4, South, 50, 2, 80, 30)."
+    },
+    "questions": [
+      [
+        "Window Functions, Rankings & Running Totals",
+        "How does a window calculation differ from GROUP BY aggregation?",
+        "It can retain individual input rows",
+        "It always collapses to one row",
+        "It only creates tables",
+        "It cannot use aggregates",
+        "Window functions calculate across related rows while retaining row-level output."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "What does PARTITION BY region define?",
+        "Independent calculation groups",
+        "A permanent table split always",
+        "Only a column rename",
+        "A database password",
+        "Partitions restart window calculations for each region without collapsing its rows."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "What does ORDER BY inside OVER control?",
+        "The calculation order within each partition",
+        "The guaranteed final output order",
+        "The database collation for all tables",
+        "The source file order",
+        "Window ordering controls calculation sequence; use an outer ORDER BY for final result order."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "What does ROW_NUMBER assign?",
+        "A sequential number within a partition",
+        "The same rank to all ties always",
+        "A revenue total",
+        "A customer key",
+        "ROW_NUMBER assigns distinct positions; include a tie-breaker for a deterministic order."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "How does RANK handle ties?",
+        "Same rank for ties with gaps afterward",
+        "Always unique numbers",
+        "No gaps after ties",
+        "Averaged ranks only",
+        "RANK shares ranks for tied sort values and leaves gaps in subsequent ranks."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "How does DENSE_RANK handle ties?",
+        "Same rank for ties without rank gaps",
+        "Always unique numbers",
+        "Deletes tied rows",
+        "Returns NULL for every tie",
+        "DENSE_RANK shares tied ranks but advances to the next consecutive rank afterward."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "What does LAG(amount) usually retrieve?",
+        "The previous row amount in the window order",
+        "Always the maximum amount",
+        "Only the first source value",
+        "The next row always",
+        "LAG accesses an earlier row, returning NULL by default when no preceding row exists."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "What is North running revenue at order 3 in the example?",
+        "120",
+        "20",
+        "200",
+        "80",
+        "The North partition includes order 1 amount 100 and then order 3 amount 20, totaling 120."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "Why specify ROWS for a running total?",
+        "To make the row-based frame explicit",
+        "To eliminate every tie",
+        "To sort the final report",
+        "To remove partitions",
+        "An explicit ROWS frame avoids accidental peer-group behavior associated with some default RANGE frames."
+      ],
+      [
+        "Window Functions, Rankings & Running Totals",
+        "How can rows be filtered by a computed window rank in MySQL?",
+        "Use a CTE or derived table and filter in an outer query",
+        "Use WHERE on the window alias in the same block",
+        "Use DELETE on the alias",
+        "Use GROUP BY without a source",
+        "Window results are not available to same-block WHERE; compute them in one stage and filter afterward."
+      ]
+    ],
+    "subjectId": "sql-analytics",
+    "slug": "sql-analytics-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Time-Based Metrics & Analytical Validation",
+    "summary": "Define comparable periods and reconcile analytical outputs.",
+    "duration": "20 min",
+    "objectives": [
+      "Use explicit date boundaries",
+      "Define metric denominators",
+      "Validate time-based summaries"
+    ],
+    "notes": [
+      "A half-open interval includes the start and excludes the next period, avoiding end-of-day precision mistakes.",
+      "Explicit boundaries define the reporting period without relying on text matching.",
+      "Orders 1, 2, and 3 fall in January and total 150.",
+      "The sample contains three January orders and one February order.",
+      "Divide January revenue 150 by January order count 3 to obtain 50.",
+      "Customer metrics depend on identity resolution, qualifying activity, and a specified time window.",
+      "A timestamp near midnight may belong to different calendar days in different zones.",
+      "A missing period can reflect no events or an incomplete load; investigate before filling zero.",
+      "Comparable definitions and exposure are needed before attributing meaning to differences.",
+      "A query can run successfully and still implement the wrong metric; reconcile outputs to clearly defined expectations.",
+      "Practice: Write a January KPI summary with revenue, order count, average order value, date boundaries, and a reconciliation against raw records."
+    ],
+    "example": {
+      "title": "Time-Based Metrics & Analytical Validation worked example",
+      "code": "CREATE TEMPORARY TABLE analyst_orders (\n  order_id INTEGER PRIMARY KEY,\n  region VARCHAR(20),\n  amount DECIMAL(10,2),\n  order_date DATE\n);\nINSERT INTO analyst_orders VALUES\n (1, 'North', 100, '2025-01-01'),\n (2, 'South', 30, '2025-01-02'),\n (3, 'North', 20, '2025-01-03'),\n (4, 'South', 50, '2025-02-01');\n\nSELECT region, SUM(amount) AS january_revenue\nFROM analyst_orders\nWHERE order_date >= '2025-01-01' AND order_date < '2025-02-01'\nGROUP BY region\nORDER BY region;",
+      "explanation": "January revenue is North 120 and South 30, total 150. The half-open date interval also adapts cleanly to timestamps when boundaries use the correct timezone."
+    },
+    "questions": [
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "Why use an inclusive start and exclusive next-period boundary?",
+        "It avoids guessing the final timestamp of a period",
+        "It removes timezones automatically",
+        "It guarantees complete source data",
+        "It ignores all dates",
+        "A half-open interval includes the start and excludes the next period, avoiding end-of-day precision mistakes."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "Which condition selects January 2025 in the example?",
+        "date >= '2025-01-01' AND date < '2025-02-01'",
+        "date > '2025-02-01'",
+        "date = '2025'",
+        "date < '2025-01-01'",
+        "Explicit boundaries define the reporting period without relying on text matching."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "What is total January revenue?",
+        "150",
+        "200",
+        "50",
+        "120",
+        "Orders 1, 2, and 3 fall in January and total 150."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "How many January orders are there?",
+        "3",
+        "4",
+        "2",
+        "1",
+        "The sample contains three January orders and one February order."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "What is January average order value?",
+        "50",
+        "150",
+        "3",
+        "75",
+        "Divide January revenue 150 by January order count 3 to obtain 50."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "What should a repeat-customer metric define?",
+        "Customer identity, qualifying orders, and observation window",
+        "Only the chart color",
+        "Only the largest order",
+        "Only the table name",
+        "Customer metrics depend on identity resolution, qualifying activity, and a specified time window."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "Why align timestamps to a reporting timezone?",
+        "Day and month boundaries can differ by timezone",
+        "It guarantees no duplicates",
+        "It converts every date to UTC automatically",
+        "It changes every amount",
+        "A timestamp near midnight may belong to different calendar days in different zones."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "What does a missing monthly record necessarily mean?",
+        "Nothing definitive without checking coverage",
+        "Zero revenue always",
+        "The business closed",
+        "The source is complete",
+        "A missing period can reflect no events or an incomplete load; investigate before filling zero."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "What should be checked before comparing two periods?",
+        "Coverage, duration, definitions, and relevant seasonality",
+        "Only table names",
+        "Only query length",
+        "Only alphabetical order",
+        "Comparable definitions and exposure are needed before attributing meaning to differences."
+      ],
+      [
+        "Time-Based Metrics & Analytical Validation",
+        "What makes an analytical SQL result reviewable?",
+        "Defined grain, filters, formulas, expected counts, and reconciled totals",
+        "Only a successful query execution",
+        "Only a screenshot",
+        "Only the database version",
+        "A query can run successfully and still implement the wrong metric; reconcile outputs to clearly defined expectations."
+      ]
+    ],
+    "subjectId": "sql-analytics",
+    "slug": "sql-analytics-lesson-5",
+    "order": 5
+  }
+]

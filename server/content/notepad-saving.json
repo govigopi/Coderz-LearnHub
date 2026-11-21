@@ -1,0 +1,228 @@
+{
+  "slug": "notepad-files-and-saving",
+  "title": "Create, Save & Reopen Files",
+  "duration": "18 min",
+  "summary": "Give a text file a clear name, save it safely, and reopen the correct copy.",
+  "objectives": [
+    "Save a named .txt file",
+    "Distinguish Save from Save As",
+    "Reopen a file and verify its contents"
+  ],
+  "notes": [
+    "Use File > Save or Ctrl+S to save. The first save asks for a filename and location. Choose a personal practice folder and a meaningful name such as course-notes.txt.",
+    "The .txt extension identifies a plain-text file. It is not a Word document. In the Save dialog, check the chosen filename, file type, and location.",
+    "Save updates the current file. Save As creates a separately named or located copy when you choose a different filename or folder. Verify which file is active afterward.",
+    "Use File > Open or Ctrl+O and choose your saved file. You can also locate it in File Explorer. Check its name, folder, and contents before editing.",
+    "Press Ctrl+S after meaningful changes. Reopening your saved file is a useful way to verify that the expected text was actually written to disk.",
+    "Some Windows 11 versions restore tabs and unsaved edits as session state. This is not the same as explicitly saving a named file or keeping a separate backup. Do not rely on restored tabs as your only copy.",
+    "Changing a filename extension does not convert the contents. Save plain-text exercises as .txt, and do not overwrite a file unless you intend to replace it.",
+    "Practice: save your three-line note as course-notes.txt in a personal Notepad Practice folder. Reopen it, add a fourth line, save, and create a separate copy named course-notes-copy.txt."
+  ],
+  "example": {
+    "title": "Verify a saved note",
+    "code": "Folder: Documents/Notepad Practice\nOriginal: course-notes.txt\nCopy: course-notes-copy.txt\nCheck: reopen the file and read all four lines",
+    "explanation": "A clear folder and filename help you find the correct saved copy. The copy should use a different name."
+  },
+  "questions": [
+    [
+      "Save",
+      "Which shortcut saves the active document?",
+      "Ctrl+S",
+      "Ctrl+F",
+      "Ctrl+P",
+      "Ctrl+A"
+    ],
+    [
+      "Save",
+      "What does the first save normally ask for?",
+      "A filename and location",
+      "A new monitor",
+      "A printer cartridge",
+      "A Windows reinstall"
+    ],
+    [
+      "Naming",
+      "Which name is suitable for the practice note?",
+      "course-notes.txt",
+      "A blank name",
+      "An unknown system file",
+      "An unrelated .exe name"
+    ],
+    [
+      "Extensions",
+      "What does .txt normally identify?",
+      "A plain-text file",
+      "A Word workbook",
+      "An audio recording",
+      "A printer driver"
+    ],
+    [
+      "Location",
+      "Where should you put the practice file?",
+      "A personal practice folder",
+      "An unknown system folder",
+      "Someone else's private folder",
+      "Only an unsaved tab"
+    ],
+    [
+      "Save",
+      "What does Save normally do to an existing named file?",
+      "Updates the current file",
+      "Always makes a new folder",
+      "Prints it",
+      "Deletes it"
+    ],
+    [
+      "Save As",
+      "How can you make a separately named copy?",
+      "Use Save As with a different filename",
+      "Press only Ctrl+F",
+      "Mute the speakers",
+      "Rename Windows"
+    ],
+    [
+      "Save As",
+      "After saving a copy, what should you verify?",
+      "Which file is now active",
+      "The printer ink color",
+      "Only the wallpaper",
+      "The CPU brand"
+    ],
+    [
+      "Open",
+      "Which shortcut opens a file?",
+      "Ctrl+O",
+      "Ctrl+X",
+      "Ctrl+H",
+      "Ctrl+P"
+    ],
+    [
+      "Open",
+      "Before editing a reopened file, check what?",
+      "Its name, location, and contents",
+      "Only the mouse color",
+      "Only the monitor brand",
+      "Only the speaker volume"
+    ],
+    [
+      "Verification",
+      "How can you check that expected text was saved?",
+      "Reopen the file and read it",
+      "Only move the mouse",
+      "Only rename a tab",
+      "Only minimize Notepad"
+    ],
+    [
+      "Save",
+      "When should you save during editing?",
+      "After meaningful changes",
+      "Never after the first save",
+      "Only after printing",
+      "Only if the cursor disappears"
+    ],
+    [
+      "Recovery",
+      "Restored unsaved tabs are best treated as what?",
+      "Session recovery, not a substitute for explicit saving",
+      "A guaranteed separate backup",
+      "A printed document",
+      "Proof every change is in the named file"
+    ],
+    [
+      "Recovery",
+      "Does a reopened unsaved tab prove a named file was saved?",
+      "No",
+      "Yes in every version",
+      "Only when there are three lines",
+      "Only when the tab is selected"
+    ],
+    [
+      "Backup",
+      "Which gives you a separately named practice copy?",
+      "course-notes-copy.txt",
+      "The same unsaved tab only",
+      "Only a changed font",
+      "Only a new zoom level"
+    ],
+    [
+      "Overwrite",
+      "When should you approve replacing an existing file?",
+      "When you intend to overwrite that file",
+      "Whenever any dialog appears",
+      "When you want to search text",
+      "When you only want to zoom"
+    ],
+    [
+      "Extensions",
+      "Renaming notes.txt to notes.docx does what?",
+      "Changes the name without converting to a Word document",
+      "Creates a Word document automatically",
+      "Converts text to a photo",
+      "Prints a copy"
+    ],
+    [
+      "Dialog",
+      "Which details should you review in Save As?",
+      "Filename, file type, and folder",
+      "Only the desktop color",
+      "Only the sound level",
+      "Only the keyboard brand"
+    ],
+    [
+      "Practice",
+      "Which original filename is used in this exercise?",
+      "course-notes.txt",
+      "holiday.mp3",
+      "system.exe",
+      "image.jpg"
+    ],
+    [
+      "Practice",
+      "Which copy filename is used in this exercise?",
+      "course-notes-copy.txt",
+      "course-notes.txt again",
+      "audio.wav",
+      "driver.dll"
+    ],
+    [
+      "Practice",
+      "How many lines should you verify after adding the extra line?",
+      "Four",
+      "One",
+      "Two",
+      "Ten"
+    ],
+    [
+      "Open",
+      "What is another way to locate a saved note?",
+      "File Explorer",
+      "A speaker switch",
+      "A printer tray",
+      "A RAM label"
+    ],
+    [
+      "Saving",
+      "Which action writes changes to the current file?",
+      "Save",
+      "Find",
+      "Select All",
+      "Zoom"
+    ],
+    [
+      "Copies",
+      "If you want to retain the original, choose what?",
+      "A different copy name or folder",
+      "The same path and overwrite",
+      "Only a different font",
+      "Only a different zoom"
+    ],
+    [
+      "Safety",
+      "What should you avoid when practising file saving?",
+      "Unintentionally overwriting existing work",
+      "Checking the location",
+      "Using clear filenames",
+      "Verifying saved text"
+    ]
+  ]
+}

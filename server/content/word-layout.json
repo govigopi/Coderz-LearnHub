@@ -1,0 +1,228 @@
+{
+  "slug": "ms-word-layout-and-lists",
+  "title": "Page Layout & Lists",
+  "duration": "20 min",
+  "summary": "Set up readable pages and organize content into bullets and numbered steps.",
+  "objectives": [
+    "Set margins and orientation",
+    "Use page breaks deliberately",
+    "Create bulleted and numbered lists"
+  ],
+  "notes": [
+    "Use Layout > Margins to adjust space between page edges and the main text. Use Layout > Orientation for portrait or landscape. Portrait is taller than it is wide; landscape is wider than it is tall.",
+    "Choose paper size to match the intended output, such as A4 when your trainer requests it. Changing margins, orientation, or size can alter page count and line wrapping.",
+    "Insert a page break when the next section must start on a new page. In Windows desktop Word, Ctrl+Enter inserts a page break. Avoid pressing Enter many times to push text down.",
+    "Use bullets for items whose order is not important. Use numbering for a sequence such as instructions. Word list tools keep list formatting more consistent than manually typing symbols and spaces.",
+    "Indentation positions a paragraph or list relative to the margins. It is different from changing the entire page margin. Review the selected paragraphs before changing their indentation.",
+    "Headers and footers hold information in the top and bottom page areas. Insert page numbers with the page-number command instead of manually typing each page number into body text.",
+    "View the page in Print Layout or the available print preview to inspect page boundaries. Zoom changes the screen view, not the chosen paper size.",
+    "Practice: create a two-page learning plan. Use a title, a bulleted skills list, numbered study steps, a deliberate page break, and automatic page numbers. Review margins and save the document."
+  ],
+  "example": {
+    "title": "Two-page learning plan",
+    "code": "Page 1: My Learning Plan\nBullets: Typing; Formatting; Saving\nNumbered steps: 1. Create 2. Format 3. Verify\n[Insert a page break]\nPage 2: Practice Checklist",
+    "explanation": "Use actual Word list and page-break commands. The bracketed instruction is not part of the final document."
+  },
+  "questions": [
+    [
+      "Margins",
+      "What are page margins?",
+      "Space between page edges and main text",
+      "The file extension",
+      "Only text color",
+      "Only page numbers"
+    ],
+    [
+      "Margins",
+      "Which menu path changes page margins?",
+      "Layout > Margins",
+      "Review > Spelling",
+      "Insert > Picture",
+      "File > Close"
+    ],
+    [
+      "Orientation",
+      "Which menu path changes page orientation?",
+      "Layout > Orientation",
+      "Home > Copy",
+      "Review > Editor",
+      "File > Open"
+    ],
+    [
+      "Portrait",
+      "Which describes portrait orientation?",
+      "Taller than it is wide",
+      "Wider than it is tall",
+      "Always square",
+      "Only a picture type"
+    ],
+    [
+      "Landscape",
+      "Which describes landscape orientation?",
+      "Wider than it is tall",
+      "Taller than it is wide",
+      "Always square",
+      "Only a font style"
+    ],
+    [
+      "Paper size",
+      "Which should match your intended output?",
+      "Paper size",
+      "Only zoom level",
+      "Only font color",
+      "Only the filename"
+    ],
+    [
+      "Layout",
+      "What can changing margins affect?",
+      "Line wrapping and page count",
+      "Only the app icon",
+      "Only clipboard history",
+      "Only keyboard language"
+    ],
+    [
+      "Page breaks",
+      "Which shortcut inserts a page break in Windows desktop Word?",
+      "Ctrl+Enter",
+      "Ctrl+P",
+      "Ctrl+S",
+      "Ctrl+H"
+    ],
+    [
+      "Page breaks",
+      "What is better than many Enter presses to begin a new page?",
+      "A page break",
+      "A larger filename",
+      "A copied image",
+      "A different save folder"
+    ],
+    [
+      "Page breaks",
+      "A deliberate page break is useful when what is required?",
+      "The next section must start on a new page",
+      "Only a different text color",
+      "Only a saved backup",
+      "Only a search result"
+    ],
+    [
+      "Bullets",
+      "Which list suits items with no required order?",
+      "Bulleted list",
+      "Numbered steps necessarily",
+      "A series of blank pages",
+      "A print queue"
+    ],
+    [
+      "Numbering",
+      "Which list suits a sequence of instructions?",
+      "Numbered list",
+      "Random bullet symbols only",
+      "A font gallery",
+      "A file extension list only"
+    ],
+    [
+      "Lists",
+      "Why use Word list commands?",
+      "Consistent list structure and formatting",
+      "To increase physical RAM",
+      "To save as audio",
+      "To delete headings"
+    ],
+    [
+      "Indentation",
+      "What does paragraph indentation affect?",
+      "Paragraph position relative to margins",
+      "The entire computer display",
+      "The file extension",
+      "Only printer ink"
+    ],
+    [
+      "Indentation",
+      "Is paragraph indentation the same as page margins?",
+      "No",
+      "Yes in all cases",
+      "Only in a .docx file",
+      "Only with page numbers"
+    ],
+    [
+      "Header",
+      "Where is a page header located?",
+      "Top page area",
+      "Only the document filename",
+      "Only a table column",
+      "The clipboard"
+    ],
+    [
+      "Footer",
+      "Where is a page footer located?",
+      "Bottom page area",
+      "Only the title bar",
+      "Only the printer dialog",
+      "The keyboard"
+    ],
+    [
+      "Page numbers",
+      "What is better than manually typing each page number?",
+      "Insert automatic page numbers",
+      "Use random spaces",
+      "Rename each paragraph",
+      "Change the text color"
+    ],
+    [
+      "Views",
+      "Which view helps inspect page boundaries?",
+      "Print Layout or print preview",
+      "Only clipboard view",
+      "Only the Start menu",
+      "Only the desktop"
+    ],
+    [
+      "Zoom",
+      "Does zoom change the chosen paper size?",
+      "No",
+      "Yes, always",
+      "Only if the title is bold",
+      "Only if there are bullets"
+    ],
+    [
+      "Practice",
+      "How many pages are requested in the practice plan?",
+      "Two",
+      "One",
+      "Five",
+      "Ten"
+    ],
+    [
+      "Practice",
+      "Which list is requested for skills?",
+      "Bulleted list",
+      "Only a table of images",
+      "Only a print queue",
+      "Only a header"
+    ],
+    [
+      "Practice",
+      "Which list is requested for study steps?",
+      "Numbered list",
+      "Only blank paragraphs",
+      "Only a picture gallery",
+      "Only a footer"
+    ],
+    [
+      "Verification",
+      "What should you inspect after a layout change?",
+      "Page boundaries and content flow",
+      "Only wallpaper color",
+      "Only cursor shape",
+      "Only speaker volume"
+    ],
+    [
+      "Selection",
+      "Before changing a paragraph indent, check what?",
+      "Which paragraphs are selected",
+      "Only the printer brand",
+      "Only the drive label",
+      "Only the file icon"
+    ]
+  ]
+}

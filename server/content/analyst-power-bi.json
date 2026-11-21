@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Power BI Workflow & Data Import",
+    "summary": "Connect to a source and inspect the data before reporting.",
+    "duration": "20 min",
+    "objectives": [
+      "Explain the reporting workflow",
+      "Import a practice CSV",
+      "Check grain and types"
+    ],
+    "notes": [
+      "Power BI connects data, supports semantic models, and presents interactive analytical reports.",
+      "Understand what records represent and whether the data may be used before connecting.",
+      "Get data offers connectors; access and connector behavior depend on the source and environment.",
+      "Power Query allows inspection and transformation before data enters the model.",
+      "A key identifies a record at a defined grain and should not be treated as an additive measure.",
+      "The source contains three order rows excluding the header.",
+      "The practice amounts are 100, 30, and 20, summing to 150.",
+      "Inferred types may misinterpret identifiers, dates, and malformed numeric text.",
+      "Import stores a copy; refresh obtains source changes according to configuration.",
+      "Documentation makes the report easier to validate, refresh, and hand over.",
+      "Practice: Import this CSV, inspect all columns, and record the source path, reporting period, and row grain."
+    ],
+    "example": {
+      "title": "Power BI Workflow & Data Import worked example",
+      "code": "Create a local CSV containing:\nOrderId,Region,Amount\n1,North,100\n2,South,30\n3,North,20\nIn Power BI Desktop: Get data > Text/CSV > Transform Data.\nCheck the header, row count, and column types before loading.",
+      "explanation": "These are Power BI Desktop instructions, not executable code. The practice source has 3 orders and total Amount 150. Menu wording can vary by version."
+    },
+    "questions": [
+      [
+        "Power BI Workflow & Data Import",
+        "What is Power BI primarily used for here?",
+        "Modeling data and creating analytical reports",
+        "Editing Python source only",
+        "Replacing every source system",
+        "Proving causation automatically",
+        "Power BI connects data, supports semantic models, and presents interactive analytical reports."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "What should be checked before importing a dataset?",
+        "Source meaning, permissions, grain, and period",
+        "Only the file icon",
+        "Only its alphabetical position",
+        "Only the report color",
+        "Understand what records represent and whether the data may be used before connecting."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "What does Get data begin?",
+        "A connection to a chosen data source",
+        "An automatic business conclusion",
+        "A source backup guarantee",
+        "A password reset",
+        "Get data offers connectors; access and connector behavior depend on the source and environment."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "Why choose Transform Data before Load?",
+        "To review and shape data in Power Query",
+        "To automatically publish it publicly",
+        "To delete the source",
+        "To bypass all checks",
+        "Power Query allows inspection and transformation before data enters the model."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "What should OrderId represent in the practice CSV?",
+        "One order identifier",
+        "Revenue itself",
+        "The region total",
+        "A chart label only",
+        "A key identifies a record at a defined grain and should not be treated as an additive measure."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "How many records are in the practice CSV?",
+        "3",
+        "2",
+        "150",
+        "1",
+        "The source contains three order rows excluding the header."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "What is its total Amount?",
+        "150",
+        "120",
+        "30",
+        "3",
+        "The practice amounts are 100, 30, and 20, summing to 150."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "Does loading data guarantee correct types?",
+        "No, inspect inferred types",
+        "Yes always",
+        "Only for CSV",
+        "Only for dates",
+        "Inferred types may misinterpret identifiers, dates, and malformed numeric text."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "How does an imported model generally get source changes?",
+        "Through a configured refresh",
+        "Every change is always instantly visible",
+        "By changing chart colors",
+        "By renaming a page",
+        "Import stores a copy; refresh obtains source changes according to configuration."
+      ],
+      [
+        "Power BI Workflow & Data Import",
+        "What should an analyst document for an imported report?",
+        "Source, transformations, definitions, and freshness",
+        "Only a screenshot",
+        "Only the report theme",
+        "Only the computer name",
+        "Documentation makes the report easier to validate, refresh, and hand over."
+      ]
+    ],
+    "subjectId": "power-bi",
+    "slug": "power-bi-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Power Query Preparation & Quality",
+    "summary": "Build a clean, inspectable transformation pipeline.",
+    "duration": "20 min",
+    "objectives": [
+      "Set explicit data types",
+      "Handle missing values and errors",
+      "Combine sources safely"
+    ],
+    "notes": [
+      "Applied steps form a repeatable data transformation pipeline.",
+      "Types affect parsing, sorting, relationships, and calculations.",
+      "Date interpretation depends on source conventions such as day/month versus month/day.",
+      "Missing data must be distinguished from measured zero and handled with a documented policy.",
+      "Errors can reveal malformed data or changed source assumptions.",
+      "Duplicate detection depends on the intended row grain and reliable record identifiers.",
+      "Append stacks records after column names, types, and meanings are aligned.",
+      "Merge uses join keys and a join type; cardinality must be checked.",
+      "Multiple lookup matches can repeat fact records and distort aggregates.",
+      "Data quality checks should confirm that transformation results match documented expectations.",
+      "Practice: Add a malformed amount to a copy of the CSV, inspect the conversion error, and document a justified handling rule."
+    ],
+    "example": {
+      "title": "Power Query Preparation & Quality worked example",
+      "code": "Using the practice CSV in Power Query:\n1. Keep OrderId as an identifier; set Amount to a numeric type.\n2. Trim Region and inspect missing values.\n3. Review conversion errors instead of silently replacing them.\n4. Confirm 3 records and Amount total 150.\n5. Close & Apply after validating the query steps.",
+      "explanation": "UI workflow for Power BI Desktop. Refresh reruns the saved transformation steps; it does not guarantee unchanged source structure."
+    },
+    "questions": [
+      [
+        "Power Query Preparation & Quality",
+        "What does Power Query record?",
+        "A sequence of transformation steps",
+        "A guaranteed final conclusion",
+        "Only mouse positions",
+        "Only chart interactions",
+        "Applied steps form a repeatable data transformation pipeline."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "Why assign explicit types?",
+        "To make comparisons and calculations meaningful",
+        "To guarantee correct business assumptions",
+        "To remove every blank",
+        "To publish a report automatically",
+        "Types affect parsing, sorting, relationships, and calculations."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "What should a date conversion specify when ambiguous?",
+        "The appropriate locale or format",
+        "A random year",
+        "Only the page size",
+        "A legend label",
+        "Date interpretation depends on source conventions such as day/month versus month/day."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "What does a null amount mean?",
+        "A missing value needing interpretation",
+        "Always zero",
+        "Always a refund",
+        "Always an invalid order",
+        "Missing data must be distinguished from measured zero and handled with a documented policy."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "What should conversion errors prompt?",
+        "Review of invalid source values",
+        "Automatic replacement of everything with zero",
+        "Ignoring the affected records",
+        "Deletion of all query steps",
+        "Errors can reveal malformed data or changed source assumptions."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "When is removing a duplicate order justified?",
+        "When a business key and retention policy identify redundant records",
+        "Whenever regions repeat",
+        "Whenever amounts are equal",
+        "Whenever dates repeat",
+        "Duplicate detection depends on the intended row grain and reliable record identifiers."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "What does Append do?",
+        "Combines rows from compatible sources",
+        "Matches lookup keys horizontally",
+        "Creates a new report user",
+        "Calculates correlation",
+        "Append stacks records after column names, types, and meanings are aligned."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "What does Merge do?",
+        "Matches related records by keys",
+        "Only stacks rows",
+        "Always eliminates every duplicate",
+        "Always preserves totals",
+        "Merge uses join keys and a join type; cardinality must be checked."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "Why check totals after expanding a merged lookup?",
+        "Duplicate matches can inflate rows and amounts",
+        "Every lookup is guaranteed unique",
+        "Expansion never affects records",
+        "It changes only the font",
+        "Multiple lookup matches can repeat fact records and distort aggregates."
+      ],
+      [
+        "Power Query Preparation & Quality",
+        "What should be validated before Close & Apply?",
+        "Counts, errors, keys, and relevant totals",
+        "Only the number of colors",
+        "Only the report filename",
+        "Only the page background",
+        "Data quality checks should confirm that transformation results match documented expectations."
+      ]
+    ],
+    "subjectId": "power-bi",
+    "slug": "power-bi-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Relationships, Star Schemas & Filter Flow",
+    "summary": "Build a model with predictable aggregation behavior.",
+    "duration": "20 min",
+    "objectives": [
+      "Identify facts and dimensions",
+      "Set suitable relationships",
+      "Trace filter direction"
+    ],
+    "notes": [
+      "A sales fact table records transactions or observations and the keys describing them.",
+      "Dimensions describe entities such as region, date, customer, or product.",
+      "A one-to-many relationship requires unique values on its one side.",
+      "The relationship connects a unique region record to potentially many matching fact records.",
+      "A star layout separates fact measurements from descriptive dimensions for clearer filtering and aggregation.",
+      "Single-direction dimension-to-fact filtering is easier to reason about in a simple model.",
+      "Bidirectional filtering can complicate filter propagation and should be added deliberately.",
+      "Missing dimension matches can distort categories and should be reconciled.",
+      "Measures must respect the grain and business semantics of their inputs.",
+      "Use small known cases and source totals to check that relationship filters reach the intended fact rows.",
+      "Practice: Create a Regions dimension, relate it to Sales, and check the North result against the source total 120."
+    ],
+    "example": {
+      "title": "Relationships, Star Schemas & Filter Flow worked example",
+      "code": "Illustrative model, built in Power BI Model view:\nSales(OrderId, RegionKey, Amount)       -- one row per order\nRegions(RegionKey, RegionName)         -- one row per region\nRegions[RegionKey] (1) -> Sales[RegionKey] (*)\nUse a single-direction active relationship from Regions to Sales.\nSelect Regions[RegionName] in a visual and sum Sales[Amount].",
+      "explanation": "This is a model sketch, not SQL. The lookup key must be unique; resolve unmatched sales keys and confirm filter behavior before relying on results."
+    },
+    "questions": [
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What does a fact table usually contain?",
+        "Events or measurements at a defined grain",
+        "Only report titles",
+        "Only user passwords",
+        "Only unique color names",
+        "A sales fact table records transactions or observations and the keys describing them."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What does a dimension table usually provide?",
+        "Descriptive attributes and grouping keys",
+        "Only totals with no keys",
+        "Only chart exports",
+        "Only source errors",
+        "Dimensions describe entities such as region, date, customer, or product."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What must a one-side relationship key normally satisfy?",
+        "Uniqueness",
+        "Every value must be zero",
+        "All values must repeat",
+        "It must be a floating-point amount",
+        "A one-to-many relationship requires unique values on its one side."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What does one-to-many mean for Regions and Sales?",
+        "One region can relate to many sales rows",
+        "Every sale must belong to all regions",
+        "All regions must have one sale only",
+        "The tables have no keys",
+        "The relationship connects a unique region record to potentially many matching fact records."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What is a star schema?",
+        "Facts linked to descriptive dimensions",
+        "Every table joined to every other table",
+        "A chart shape",
+        "An unstructured text file",
+        "A star layout separates fact measurements from descriptive dimensions for clearer filtering and aggregation."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "Which filter direction is a useful default for a simple star schema?",
+        "Dimension to fact",
+        "Every direction on every relationship",
+        "Fact to every unrelated source",
+        "No active relationships",
+        "Single-direction dimension-to-fact filtering is easier to reason about in a simple model."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What can excessive bidirectional relationships introduce?",
+        "Ambiguous or surprising filter paths",
+        "Guaranteed simpler totals",
+        "Automatic deduplication",
+        "Guaranteed faster refresh",
+        "Bidirectional filtering can complicate filter propagation and should be added deliberately."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "Why inspect unmatched fact keys?",
+        "They may create missing or unexpected category results",
+        "They are always harmless",
+        "They are always zero sales",
+        "They prove a successful join",
+        "Missing dimension matches can distort categories and should be reconciled."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "What should happen before adding unrelated totals into one measure?",
+        "Confirm compatible grain, units, and meaning",
+        "Add every numeric column",
+        "Remove all relationships",
+        "Sort by ID",
+        "Measures must respect the grain and business semantics of their inputs."
+      ],
+      [
+        "Relationships, Star Schemas & Filter Flow",
+        "How can a model relationship be validated?",
+        "Filter a known category and reconcile its result to source records",
+        "Count page tabs only",
+        "Change the theme",
+        "Hide the key columns only",
+        "Use small known cases and source totals to check that relationship filters reach the intended fact rows."
+      ]
+    ],
+    "subjectId": "power-bi",
+    "slug": "power-bi-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "DAX Measures, Filter Context & Safe Ratios",
+    "summary": "Define reusable metrics and understand visual filters.",
+    "duration": "20 min",
+    "objectives": [
+      "Create explicit measures",
+      "Explain filter context",
+      "Use DIVIDE for ratios"
+    ],
+    "notes": [
+      "SUM aggregates numeric values within the current filter context.",
+      "COUNTROWS counts rows, so it counts orders only when the fact grain is one row per order.",
+      "DIVIDE returns blank by default when the denominator is zero or blank, with an optional alternate result.",
+      "Revenue 150 divided by 3 orders is 50.",
+      "Slicers, visual groupings, page filters, and relationships can constrain the rows a measure sees.",
+      "Measures are evaluated dynamically for the applicable context.",
+      "Calculated columns store per-row results, while measures calculate on demand for a query context.",
+      "CALCULATE changes filter context; its results depend on the filters and model relationships.",
+      "An overall ratio should use combined revenue and combined order counts or suitable weights.",
+      "A blank from DIVIDE should be interpreted and labeled appropriately rather than silently treated as a measured zero.",
+      "Practice: Add the measures to a card and a region table; compare North revenue 120, orders 2, and average order value 60."
+    ],
+    "example": {
+      "title": "DAX Measures, Filter Context & Safe Ratios worked example",
+      "code": "Assume a Sales table with one row per order and numeric Amount:\nRevenue = SUM(Sales[Amount])\nOrders = COUNTROWS(Sales)\nAverage Order Value = DIVIDE([Revenue], [Orders])\n\nFor sample amounts 100, 30, 20:\nRevenue = 150; Orders = 3; Average Order Value = 50.",
+      "explanation": "These are separate DAX measure definitions for Power BI, not Python or SQL. In a filtered visual each measure evaluates in the applicable filter context."
+    },
+    "questions": [
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "Which DAX expression totals the Amount column?",
+        "SUM(Sales[Amount])",
+        "COUNTROWS(Region) only",
+        "AVERAGE(OrderId)",
+        "SELECT Amount",
+        "SUM aggregates numeric values within the current filter context."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "What does COUNTROWS(Sales) count?",
+        "Rows of Sales in the current context",
+        "Always all workbook cells",
+        "Distinct customers automatically",
+        "Only numeric columns",
+        "COUNTROWS counts rows, so it counts orders only when the fact grain is one row per order."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "Why use DIVIDE for a ratio?",
+        "It handles zero or blank denominators safely",
+        "It guarantees a positive result",
+        "It removes every filter",
+        "It sorts a visual",
+        "DIVIDE returns blank by default when the denominator is zero or blank, with an optional alternate result."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "What is the sample overall average order value?",
+        "50",
+        "150",
+        "3",
+        "60",
+        "Revenue 150 divided by 3 orders is 50."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "What is filter context?",
+        "The filters affecting a measure evaluation",
+        "Only the page background",
+        "The measure filename",
+        "Only the source encoding",
+        "Slicers, visual groupings, page filters, and relationships can constrain the rows a measure sees."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "What does a measure do when a relevant slicer changes?",
+        "Reevaluates under the new filter context",
+        "Always stays at the grand total",
+        "Rewrites the source CSV",
+        "Deletes the slicer",
+        "Measures are evaluated dynamically for the applicable context."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "How does a calculated column differ in an imported model?",
+        "Its row values are generally computed and stored at refresh",
+        "It always responds like a measure to slicers",
+        "It cannot contain formulas",
+        "It replaces all relationships",
+        "Calculated columns store per-row results, while measures calculate on demand for a query context."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "What can CALCULATE do?",
+        "Evaluate an expression in modified filter context",
+        "Only rename a column",
+        "Only export a chart",
+        "Only count files",
+        "CALCULATE changes filter context; its results depend on the filters and model relationships."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "Why not average regional average order values without weights?",
+        "Regions may have different order counts",
+        "All group averages are additive",
+        "It always matches the correct total",
+        "DAX forbids every average",
+        "An overall ratio should use combined revenue and combined order counts or suitable weights."
+      ],
+      [
+        "DAX Measures, Filter Context & Safe Ratios",
+        "What does a blank ratio usually signal here?",
+        "The denominator is unavailable or zero",
+        "A proven zero average",
+        "A successful conversion",
+        "A missing font",
+        "A blank from DIVIDE should be interpreted and labeled appropriately rather than silently treated as a measured zero."
+      ]
+    ],
+    "subjectId": "power-bi",
+    "slug": "power-bi-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Interactive Reports, Validation & Sharing",
+    "summary": "Create a usable report and a controlled handoff.",
+    "duration": "20 min",
+    "objectives": [
+      "Apply useful interactions",
+      "Validate totals under filters",
+      "Document sharing and refresh"
+    ],
+    "notes": [
+      "A slicer filters related report content according to model and visual interaction settings.",
+      "Report authors can configure interactions, so verify what each selection changes.",
+      "A card needs enough context for the audience to interpret the displayed value.",
+      "Edge-case checks reveal misleading blanks, ratios, and interaction behavior.",
+      "The North rows contain amounts 100 and 20, so their total is 120.",
+      "A completed refresh must be checked for usable current data, not assumed correct from a button click.",
+      "Visual hiding is not an access-control boundary; use appropriate platform security and permissions.",
+      "RLS applies data filters for authorized roles; configuration and effective user access must be tested.",
+      "Online sharing and refresh require suitable permissions, licensing, credentials, and sometimes a gateway.",
+      "A useful handoff supports safe interpretation, repeatable refresh, and ongoing maintenance.",
+      "Practice: Prepare a report review checklist and a short handoff note that includes limitations and how to refresh."
+    ],
+    "example": {
+      "title": "Interactive Reports, Validation & Sharing worked example",
+      "code": "Build one Power BI report page:\nCards: Revenue, Orders, Average Order Value.\nBar chart: RegionName and Revenue.\nSlicer: RegionName.\nTest all regions, North only, South only, and no matching data.\nDocument source path, refresh time, metric definitions, and intended audience.\nCheck access and licensing before sharing through your organization.",
+      "explanation": "For the three-order sample: all regions revenue 150, North 120, South 30. Sharing and scheduled refresh depend on the environment, permissions, licensing, and source connectivity."
+    },
+    "questions": [
+      [
+        "Interactive Reports, Validation & Sharing",
+        "What does a slicer provide?",
+        "An interactive filter selection",
+        "A source-data backup",
+        "A guaranteed refresh",
+        "A Python runtime",
+        "A slicer filters related report content according to model and visual interaction settings."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "Why test visual interactions?",
+        "Selections may affect visuals differently",
+        "Every visual is always filtered identically",
+        "Interactions guarantee correct source data",
+        "It removes permissions",
+        "Report authors can configure interactions, so verify what each selection changes."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "What should a KPI card make clear?",
+        "Metric meaning, scope, and relevant units",
+        "Only a large number",
+        "Only a decorative icon",
+        "Only the author name",
+        "A card needs enough context for the audience to interpret the displayed value."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "Which filter cases should be checked?",
+        "All data, a known subset, and no matching data",
+        "Only the most attractive result",
+        "Only unfiltered data",
+        "Only the first category",
+        "Edge-case checks reveal misleading blanks, ratios, and interaction behavior."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "What should North revenue be for the sample?",
+        "120",
+        "150",
+        "30",
+        "2",
+        "The North rows contain amounts 100 and 20, so their total is 120."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "What should a refresh checklist cover?",
+        "Source access, freshness, errors, and reconciled results",
+        "Only theme colors",
+        "Only page names",
+        "Only window size",
+        "A completed refresh must be checked for usable current data, not assumed correct from a button click."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "Does hiding a report column provide data security?",
+        "No",
+        "Yes always",
+        "Only for identifiers",
+        "Only in a bar chart",
+        "Visual hiding is not an access-control boundary; use appropriate platform security and permissions."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "What is row-level security intended to restrict?",
+        "Which data rows a user can access",
+        "Only font sizes",
+        "Only report titles",
+        "Only chart colors",
+        "RLS applies data filters for authorized roles; configuration and effective user access must be tested."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "Can a local desktop report always be shared and refreshed online without setup?",
+        "No",
+        "Yes",
+        "Only when renamed",
+        "Only if it has one page",
+        "Online sharing and refresh require suitable permissions, licensing, credentials, and sometimes a gateway."
+      ],
+      [
+        "Interactive Reports, Validation & Sharing",
+        "What belongs in a report handoff?",
+        "Definitions, source details, refresh instructions, access expectations, and caveats",
+        "Only a screenshot",
+        "Only the DAX font",
+        "Only the report page count",
+        "A useful handoff supports safe interpretation, repeatable refresh, and ongoing maintenance."
+      ]
+    ],
+    "subjectId": "power-bi",
+    "slug": "power-bi-lesson-5",
+    "order": 5
+  }
+]

@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Train, Validation & Test Split Design",
+    "summary": "Match evaluation to the way future predictions will be used.",
+    "duration": "20 min",
+    "objectives": [
+      "Separate fitting from selection",
+      "Respect groups and time",
+      "Reserve an independent final test"
+    ],
+    "notes": [
+      "Training observations are used to fit the learning process.",
+      "Validation or cross-validation informs development and model selection.",
+      "A final test estimates performance of the selected process on data excluded from development.",
+      "Related observations across splits can make evaluation easier than predicting truly unseen customers.",
+      "Group-aware splits keep defined related observations together when that matches the prediction goal.",
+      "Temporal evaluation must respect information availability and deployment chronology.",
+      "Class balancing and group separation address different aspects of split design.",
+      "Checking group overlap confirms the selected grouping constraint, not all validation requirements.",
+      "Exact or near-duplicate records across sets can contaminate performance estimates.",
+      "A score is meaningful only in relation to the data and deployment scenario it represents.",
+      "Practice: Choose a split strategy for new customers, repeated measurements per patient, and forecasting future demand; explain each choice."
+    ],
+    "example": {
+      "title": "Train, Validation & Test Split Design worked example",
+      "code": "import numpy as np\nfrom sklearn.model_selection import GroupShuffleSplit\nX = np.arange(8).reshape(-1, 1)\ngroups = np.array([\"A\", \"A\", \"B\", \"B\", \"C\", \"C\", \"D\", \"D\"])\nsplitter = GroupShuffleSplit(n_splits=1, test_size=0.25, random_state=7)\ntrain_ids, test_ids = next(splitter.split(X, groups=groups))\nprint(len(train_ids), len(test_ids))\nprint(set(groups[train_ids]).isdisjoint(set(groups[test_ids])))",
+      "explanation": "Requires NumPy and scikit-learn. Prints 6 2 and True. Whole groups are kept separate; this example does not guarantee balanced classes or a time-ordered split."
+    },
+    "questions": [
+      [
+        "Train, Validation & Test Split Design",
+        "What is training data used for?",
+        "Learning model and preprocessing parameters",
+        "Only the final unbiased report",
+        "Only chart styling",
+        "Choosing a logo",
+        "Training observations are used to fit the learning process."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "What is validation data used for?",
+        "Selecting models and settings",
+        "Being repeatedly called an untouched final test",
+        "Creating hidden target features",
+        "Replacing all training data",
+        "Validation or cross-validation informs development and model selection."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "What is the role of a final test set?",
+        "An independent assessment after selection",
+        "A source of repeated tuning feedback",
+        "A mandatory feature column",
+        "A training target cache",
+        "A final test estimates performance of the selected process on data excluded from development."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "Why can random row splitting leak across customers?",
+        "The same customer's related records can appear in both sets",
+        "It always puts all customers together",
+        "It guarantees independent data",
+        "It removes repeated records",
+        "Related observations across splits can make evaluation easier than predicting truly unseen customers."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "Which approach helps evaluate unseen groups?",
+        "A group-aware split",
+        "A random split ignoring group IDs",
+        "Sorting only by amount",
+        "Duplicating all rows",
+        "Group-aware splits keep defined related observations together when that matches the prediction goal."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "For future forecasting, what split is usually more appropriate?",
+        "Train on earlier data and validate on later data",
+        "Train on future data to predict past data",
+        "Shuffle away every timestamp",
+        "Use the final outcome as a feature",
+        "Temporal evaluation must respect information availability and deployment chronology."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "Does stratification alone prevent group leakage?",
+        "No",
+        "Yes",
+        "Only for binary classes",
+        "Only if the seed is fixed",
+        "Class balancing and group separation address different aspects of split design."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "What does the example's disjoint group check verify?",
+        "No group appears in both splits",
+        "All classes are balanced",
+        "Future data are complete",
+        "The model is accurate",
+        "Checking group overlap confirms the selected grouping constraint, not all validation requirements."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "Should duplicate observations be considered in split design?",
+        "Yes",
+        "No",
+        "Only if text",
+        "Only after deployment",
+        "Exact or near-duplicate records across sets can contaminate performance estimates."
+      ],
+      [
+        "Train, Validation & Test Split Design",
+        "What should be documented about evaluation?",
+        "Population, prediction time, split rules, and exclusions",
+        "Only a random seed",
+        "Only the model title",
+        "Only the test score",
+        "A score is meaningful only in relation to the data and deployment scenario it represents."
+      ]
+    ],
+    "subjectId": "model-evaluation",
+    "slug": "model-evaluation-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Classification Metrics & Error Costs",
+    "summary": "Choose metrics that match the decisions and class balance.",
+    "duration": "20 min",
+    "objectives": [
+      "Read a confusion matrix",
+      "Calculate precision and recall",
+      "Explain threshold tradeoffs"
+    ],
+    "notes": [
+      "Confusion-matrix terms depend on an explicit definition of the positive class.",
+      "False positives trigger positive decisions for cases where the event is absent.",
+      "False negatives miss positive events and may have different costs from false positives.",
+      "Precision measures the fraction of predicted positives that are actually positive.",
+      "Recall measures the fraction of actual positives that are detected.",
+      "F1 combines precision and recall but does not encode every possible business cost.",
+      "The example has TP=1, FP=1, and FN=1, so both ratios are one half.",
+      "When negatives dominate, inspect class-specific errors and suitable metrics beyond overall accuracy.",
+      "Threshold changes trade off error types; choose on validation data using task costs.",
+      "Undefined precision or recall cases need an explicit reporting convention; the convention does not remove the underlying absence of evidence.",
+      "Practice: Calculate metrics for a rare-event dataset and compare an all-negative baseline; state the positive class and error costs."
+    ],
+    "example": {
+      "title": "Classification Metrics & Error Costs worked example",
+      "code": "from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score\ny_true = [1, 1, 0, 0]\ny_pred = [1, 0, 1, 0]\nprint(confusion_matrix(y_true, y_pred, labels=[0, 1]).tolist())\nprint(accuracy_score(y_true, y_pred))\nprint(precision_score(y_true, y_pred, zero_division=0))\nprint(recall_score(y_true, y_pred, zero_division=0))\nprint(f1_score(y_true, y_pred, zero_division=0))",
+      "explanation": "Requires scikit-learn. Matrix rows are actual labels and columns are predicted labels: [[1,1],[1,1]]. Accuracy, precision, recall, and F1 are each 0.5."
+    },
+    "questions": [
+      [
+        "Classification Metrics & Error Costs",
+        "What is a true positive?",
+        "An actual positive predicted positive",
+        "An actual negative predicted positive",
+        "An actual positive predicted negative",
+        "Any correct negative",
+        "Confusion-matrix terms depend on an explicit definition of the positive class."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What is a false positive?",
+        "An actual negative predicted positive",
+        "A correctly identified positive",
+        "A missing feature",
+        "Any incorrect negative",
+        "False positives trigger positive decisions for cases where the event is absent."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What is a false negative?",
+        "An actual positive predicted negative",
+        "An actual negative predicted positive",
+        "A true negative",
+        "A duplicate row",
+        "False negatives miss positive events and may have different costs from false positives."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What is precision?",
+        "TP divided by TP plus FP",
+        "TP divided by TP plus FN",
+        "TN divided by all rows",
+        "FP divided by FN",
+        "Precision measures the fraction of predicted positives that are actually positive."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What is recall?",
+        "TP divided by TP plus FN",
+        "TP divided by TP plus FP",
+        "TN divided by all rows",
+        "FP divided by all features",
+        "Recall measures the fraction of actual positives that are detected."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What is F1?",
+        "The harmonic mean of precision and recall",
+        "Their sum",
+        "Accuracy squared",
+        "The false-positive count",
+        "F1 combines precision and recall but does not encode every possible business cost."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What are precision and recall in the example?",
+        "Both 0.5",
+        "Both 1",
+        "Precision 1 and recall 0",
+        "Both 0",
+        "The example has TP=1, FP=1, and FN=1, so both ratios are one half."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "Why can accuracy mislead on rare events?",
+        "A majority-class predictor can score high while missing positives",
+        "Accuracy always equals recall",
+        "It ignores correct predictions",
+        "It is undefined for all binary tasks",
+        "When negatives dominate, inspect class-specific errors and suitable metrics beyond overall accuracy."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What often happens when lowering a positive decision threshold?",
+        "More cases become positive, often increasing recall and false positives",
+        "Every metric must improve",
+        "All scores become calibrated",
+        "All class labels disappear",
+        "Threshold changes trade off error types; choose on validation data using task costs."
+      ],
+      [
+        "Classification Metrics & Error Costs",
+        "What does zero_division=0 specify in these metric calls?",
+        "A convention for an undefined denominator",
+        "A way to make all predictions correct",
+        "A change to the source labels",
+        "A guaranteed positive-class rate",
+        "Undefined precision or recall cases need an explicit reporting convention; the convention does not remove the underlying absence of evidence."
+      ]
+    ],
+    "subjectId": "model-evaluation",
+    "slug": "model-evaluation-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Regression Metrics, Baselines & Residuals",
+    "summary": "Measure numeric prediction errors in interpretable units.",
+    "duration": "20 min",
+    "objectives": [
+      "Compute MAE and RMSE",
+      "Interpret R-squared",
+      "Inspect residual patterns"
+    ],
+    "notes": [
+      "Mean absolute error averages the magnitude of errors without their signs.",
+      "The absolute errors are 1, 0, and 2, totaling 3 across three observations.",
+      "Root mean squared error converts the mean squared error back to target units.",
+      "Squaring errors gives larger deviations more influence on RMSE.",
+      "MAE is directly interpretable in units such as currency or minutes.",
+      "A negative R-squared can indicate performance worse than the evaluation-set mean reference under its definition.",
+      "R-squared summarizes predictive fit and does not establish a causal relationship.",
+      "State the sign convention when inspecting residuals; systematic patterns may reveal model shortcomings.",
+      "Subgroup analysis can reveal limitations but requires sufficient sample sizes and careful interpretation.",
+      "Percentage-based measures require special care around zero and should match the target's meaning.",
+      "Practice: Compare a learned regressor with a training-fitted baseline, then inspect errors by region and outcome range."
+    ],
+    "example": {
+      "title": "Regression Metrics, Baselines & Residuals worked example",
+      "code": "from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score\nfrom math import sqrt\ny_true = [2, 4, 6]\ny_pred = [3, 4, 4]\nprint(round(mean_absolute_error(y_true, y_pred), 4))\nprint(round(sqrt(mean_squared_error(y_true, y_pred)), 4))\nprint(round(r2_score(y_true, y_pred), 4))",
+      "explanation": "Requires scikit-learn. Prints MAE 1.0, RMSE 1.291, and R-squared 0.375. The example has three observations only."
+    },
+    "questions": [
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "What does MAE average?",
+        "Absolute prediction errors",
+        "Squared feature values",
+        "Only positive targets",
+        "Class labels",
+        "Mean absolute error averages the magnitude of errors without their signs."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "What is MAE for true [2,4,6] and predicted [3,4,4]?",
+        "1",
+        "2",
+        "3",
+        "0",
+        "The absolute errors are 1, 0, and 2, totaling 3 across three observations."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "What does RMSE apply after averaging squared errors?",
+        "A square root",
+        "A logarithm always",
+        "A class threshold",
+        "A sort",
+        "Root mean squared error converts the mean squared error back to target units."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "Compared with MAE, what does RMSE emphasize more?",
+        "Large errors",
+        "Only perfect predictions",
+        "Only missing rows",
+        "Only category labels",
+        "Squaring errors gives larger deviations more influence on RMSE."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "What units does MAE have?",
+        "The target's units",
+        "Squared target units",
+        "No possible units",
+        "Always percentages",
+        "MAE is directly interpretable in units such as currency or minutes."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "Can R-squared be negative on held-out data?",
+        "Yes",
+        "No",
+        "Only if labels are text",
+        "Only when all predictions are perfect",
+        "A negative R-squared can indicate performance worse than the evaluation-set mean reference under its definition."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "Does R-squared prove causation?",
+        "No",
+        "Yes",
+        "Only above 0.9",
+        "Only for a linear model",
+        "R-squared summarizes predictive fit and does not establish a causal relationship."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "What is a residual under the convention y minus prediction?",
+        "The observed value minus the predicted value",
+        "The feature count",
+        "A probability always",
+        "The target name",
+        "State the sign convention when inspecting residuals; systematic patterns may reveal model shortcomings."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "Why inspect errors by subgroups?",
+        "Overall metrics can hide uneven performance",
+        "It guarantees fairness",
+        "It makes every sample independent",
+        "It removes the need for test data",
+        "Subgroup analysis can reveal limitations but requires sufficient sample sizes and careful interpretation."
+      ],
+      [
+        "Regression Metrics, Baselines & Residuals",
+        "What is a risk of percentage errors when true values are zero or near zero?",
+        "Undefined or unstable ratios",
+        "Guaranteed robust comparison",
+        "Automatic zero error",
+        "No effect on the result",
+        "Percentage-based measures require special care around zero and should match the target's meaning."
+      ]
+    ],
+    "subjectId": "model-evaluation",
+    "slug": "model-evaluation-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Cross-Validation, Hyperparameters & Search",
+    "summary": "Select settings while keeping the final test independent.",
+    "duration": "20 min",
+    "objectives": [
+      "Distinguish parameters from hyperparameters",
+      "Cross-validate a pipeline",
+      "Use an appropriate scoring direction"
+    ],
+    "notes": [
+      "Model parameters are learned during fitting, unlike settings selected outside ordinary parameter fitting.",
+      "Hyperparameters configure the learning process and should be selected using training-side validation.",
+      "Cross-validation assesses a process across splits appropriate to the task.",
+      "Grid search fits and scores candidates using the supplied cross-validation scheme.",
+      "Pipeline-based search prevents global preprocessing from leaking fold validation information.",
+      "Loss scorers are negated so maximizing the score corresponds to minimizing the underlying error.",
+      "Double-underscore names address parameters of nested pipeline steps.",
+      "Fold design must respect temporal or group dependence when random row splits would be unrealistic.",
+      "Repeated test-informed selection consumes the independence of the final evaluation.",
+      "An outer evaluation loop can assess a model-selection process performed within inner training folds.",
+      "Practice: Search a small regularization grid with a metric suited to the task; record the split design and evaluate the selected pipeline once on the final test."
+    ],
+    "example": {
+      "title": "Cross-Validation, Hyperparameters & Search worked example",
+      "code": "from sklearn.datasets import make_regression\nfrom sklearn.model_selection import train_test_split, GridSearchCV, KFold\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nX, y = make_regression(n_samples=80, n_features=4, noise=5, random_state=7)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=7)\nsearch = GridSearchCV(make_pipeline(StandardScaler(), Ridge()),\n {\"ridge__alpha\": [0.01, 1.0, 10.0]},\n scoring=\"neg_mean_absolute_error\", cv=KFold(n_splits=3, shuffle=True, random_state=7), n_jobs=1)\nsearch.fit(X_train, y_train)\nprint(len(search.cv_results_[\"params\"]))\nprint(search.best_params_[\"ridge__alpha\"] in [0.01, 1.0, 10.0])\nprint(len(search.predict(X_test)))",
+      "explanation": "Requires scikit-learn. Prints 3, True, and 20. Search uses only training-side folds; the test predictions are produced after selection and must not be reused for further tuning."
+    },
+    "questions": [
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "What is a learned parameter?",
+        "A value fitted from training data such as a coefficient",
+        "A manually chosen validation fold count",
+        "A source filename",
+        "A chart theme",
+        "Model parameters are learned during fitting, unlike settings selected outside ordinary parameter fitting."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "What is a hyperparameter?",
+        "A configuration such as tree depth or regularization strength",
+        "The target of every row",
+        "A fitted residual",
+        "The test-set answer",
+        "Hyperparameters configure the learning process and should be selected using training-side validation."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "What does cross-validation do?",
+        "Repeats fitting and validation over defined splits",
+        "Guarantees unbiased causal claims",
+        "Always respects time automatically",
+        "Eliminates all data needs",
+        "Cross-validation assesses a process across splits appropriate to the task."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "What does GridSearchCV compare?",
+        "Specified combinations of hyperparameters",
+        "Only source file names",
+        "Only test labels",
+        "Only plotted colors",
+        "Grid search fits and scores candidates using the supplied cross-validation scheme."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "Why include the scaler inside the searched pipeline?",
+        "So each fold learns its own training statistics",
+        "To let validation rows set the training mean",
+        "To remove the regressor",
+        "To guarantee the highest score",
+        "Pipeline-based search prevents global preprocessing from leaking fold validation information."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "Why is neg_mean_absolute_error negative in scikit-learn scoring?",
+        "Search scorers are oriented so larger is better",
+        "MAE itself must be negative",
+        "The targets must be negative",
+        "The model is invalid",
+        "Loss scorers are negated so maximizing the score corresponds to minimizing the underlying error."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "What does ridge__alpha refer to in a pipeline search?",
+        "The alpha setting of the Ridge step",
+        "A source column named alpha",
+        "The test target",
+        "A package version",
+        "Double-underscore names address parameters of nested pipeline steps."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "Should an ordinary shuffled KFold be used blindly for forecasting?",
+        "No",
+        "Yes",
+        "Only with scaling",
+        "Only for large files",
+        "Fold design must respect temporal or group dependence when random row splits would be unrealistic."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "What is a danger of choosing from many models using the same test set?",
+        "Selection overfits the test set",
+        "The test becomes more independent",
+        "Every score becomes unbiased",
+        "All leakage disappears",
+        "Repeated test-informed selection consumes the independence of the final evaluation."
+      ],
+      [
+        "Cross-Validation, Hyperparameters & Search",
+        "When can nested cross-validation be useful?",
+        "When estimating the performance of a tuning process",
+        "Only to change column names",
+        "Only for training accuracy",
+        "Only for a fixed model filename",
+        "An outer evaluation loop can assess a model-selection process performed within inner training folds."
+      ]
+    ],
+    "subjectId": "model-evaluation",
+    "slug": "model-evaluation-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Error Analysis, Interpretation & Deployment Limits",
+    "summary": "Explain what a model supports and where it may fail.",
+    "duration": "20 min",
+    "objectives": [
+      "Analyze errors without contaminating final testing",
+      "Interpret importance cautiously",
+      "Document drift and limitations"
+    ],
+    "notes": [
+      "Examining mistakes can reveal unsupported inputs, label issues, and subgroup weaknesses.",
+      "Once evaluation data influence decisions, they are no longer an independent final test for the revised process.",
+      "Permutation importance measures predictive reliance under a selected model, dataset, metric, and shuffling scheme.",
+      "Correlated inputs can substitute for each other or distort the meaning of separate importance values.",
+      "Predictive importance does not identify the effect of intervening on a feature.",
+      "Changed inputs can undermine earlier evaluation assumptions; not every shift necessarily harms performance.",
+      "Changing outcome relationships can degrade a model even when input distributions look familiar.",
+      "Operational checks need schema, quality, and later outcome feedback appropriate to the system.",
+      "A model card communicates what the evidence supports and where the model should not be relied on.",
+      "Deployment also requires suitable data access, input validation, operational testing, monitoring, and human decision context.",
+      "Practice: Write a model card describing intended use, data scope, split design, metrics, subgroup limitations, and a drift-monitoring plan."
+    ],
+    "example": {
+      "title": "Error Analysis, Interpretation & Deployment Limits worked example",
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\nX, y = load_iris(return_X_y=True)\nX_train, X_valid, y_train, y_valid = train_test_split(X, y, test_size=0.3, stratify=y, random_state=7)\nmodel = RandomForestClassifier(n_estimators=30, max_depth=3, random_state=7, n_jobs=1).fit(X_train, y_train)\nresult = permutation_importance(model, X_valid, y_valid, n_repeats=3, random_state=7, n_jobs=1)\nprint(result.importances_mean.shape)\nprint(len(y_valid))",
+      "explanation": "Requires scikit-learn. Prints (4,) and 45. These validation observations support development-time inspection; an additional untouched test is required for a final independent assessment after changes."
+    },
+    "questions": [
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "What is the purpose of error analysis?",
+        "Find systematic failure patterns and limitations",
+        "Guarantee a perfect model",
+        "Replace the dataset",
+        "Hide weak results",
+        "Examining mistakes can reveal unsupported inputs, label issues, and subgroup weaknesses."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "If final test results guide model changes, what happens to that test?",
+        "It becomes part of development feedback",
+        "It remains untouched",
+        "It becomes training-free evidence forever",
+        "It automatically refreshes",
+        "Once evaluation data influence decisions, they are no longer an independent final test for the revised process."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "What does permutation importance assess?",
+        "How a score changes when a feature is shuffled",
+        "A feature's causal effect",
+        "A guaranteed universal ranking",
+        "Only the feature's numeric scale",
+        "Permutation importance measures predictive reliance under a selected model, dataset, metric, and shuffling scheme."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "Can correlated features complicate importance interpretation?",
+        "Yes",
+        "No",
+        "Only for text",
+        "Only for one feature",
+        "Correlated inputs can substitute for each other or distort the meaning of separate importance values."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "Does a feature's importance prove it should be acted on causally?",
+        "No",
+        "Yes",
+        "Only if positive",
+        "Only for a forest",
+        "Predictive importance does not identify the effect of intervening on a feature."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "What is data drift?",
+        "A change in the input-data distribution",
+        "Only a source filename change",
+        "A guaranteed model failure",
+        "A chart animation",
+        "Changed inputs can undermine earlier evaluation assumptions; not every shift necessarily harms performance."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "What is concept drift?",
+        "A change in the relationship between inputs and outcome",
+        "Only a new font",
+        "Only more disk space",
+        "Only a repeated seed",
+        "Changing outcome relationships can degrade a model even when input distributions look familiar."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "What should monitoring include when outcomes arrive later?",
+        "Input quality and drift now, plus performance when labels become available",
+        "Only training accuracy forever",
+        "Only response colors",
+        "Only the original seed",
+        "Operational checks need schema, quality, and later outcome feedback appropriate to the system."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "What belongs in a model card?",
+        "Intended use, data scope, evaluation, limitations, and risks",
+        "Only the highest score",
+        "Only the model file size",
+        "Only author initials",
+        "A model card communicates what the evidence supports and where the model should not be relied on."
+      ],
+      [
+        "Error Analysis, Interpretation & Deployment Limits",
+        "Does a strong offline score alone justify deployment?",
+        "No",
+        "Yes",
+        "Only with a fixed seed",
+        "Only above 95%",
+        "Deployment also requires suitable data access, input validation, operational testing, monitoring, and human decision context."
+      ]
+    ],
+    "subjectId": "model-evaluation",
+    "slug": "model-evaluation-lesson-5",
+    "order": 5
+  }
+]

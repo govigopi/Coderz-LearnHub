@@ -1,0 +1,228 @@
+{
+  "slug": "notepad-getting-started",
+  "title": "Getting Started with Notepad",
+  "duration": "15 min",
+  "summary": "Open Notepad, understand the editor, and write your first note.",
+  "objectives": [
+    "Launch Windows Notepad",
+    "Recognize the editing area and text cursor",
+    "Type a simple multi-line note"
+  ],
+  "notes": [
+    "Windows Notepad is a lightweight text editor useful for notes, lists, and text files. This course focuses on ordinary text editing, not Notepad++ or OneNote.",
+    "Open Start, type Notepad, and choose the Notepad app. Click inside the editing area before typing.",
+    "The text cursor, also called the insertion point, shows where new characters will appear. Moving the mouse alone does not move the insertion point; click or use the arrow keys.",
+    "Enter starts a new line. Space inserts a space. Backspace removes the character before the cursor; Delete removes the character after it when nothing is selected.",
+    "The File menu provides file commands; Edit provides editing commands. Menus and settings may look different across installed versions.",
+    "Some Windows 11 Notepad versions support tabs. A tab is an editing workspace and may contain a saved file or an unsaved document; a visible tab is not proof that a file is saved.",
+    "Newer versions may offer Markdown formatting. These beginner exercises work as plain text; you do not need formatting or AI features to complete them.",
+    "Practice: open Notepad and type three lines: your name, your course, and one learning goal. Use only sample information. Do not close it until you save it in the next lesson."
+  ],
+  "example": {
+    "title": "Your first course note",
+    "code": "Name: Sample Student\nCourse: Notepad Basics\nGoal: Save and edit a text file",
+    "explanation": "Enter separates the three lines. The cursor position determines where the next character is inserted."
+  },
+  "questions": [
+    [
+      "Purpose",
+      "What is Notepad mainly used for in this course?",
+      "Editing text",
+      "Editing videos",
+      "Building physical RAM",
+      "Printing photographs only"
+    ],
+    [
+      "Opening",
+      "How can you launch Notepad?",
+      "Search for Notepad from Start",
+      "Open only a printer tray",
+      "Rename RAM",
+      "Click a speaker cable"
+    ],
+    [
+      "Apps",
+      "Which application is this course about?",
+      "Windows Notepad",
+      "Notepad++ only",
+      "OneNote only",
+      "A spreadsheet only"
+    ],
+    [
+      "Typing",
+      "Where should you click before typing a note?",
+      "Inside the editing area",
+      "Only on the desktop wallpaper",
+      "Inside the printer tray",
+      "Only on the taskbar clock"
+    ],
+    [
+      "Cursor",
+      "What does the insertion point show?",
+      "Where the next typed character appears",
+      "The amount of RAM",
+      "Printer paper size",
+      "The network speed"
+    ],
+    [
+      "Cursor",
+      "Does moving the mouse alone move the text insertion point?",
+      "No; click or use keyboard navigation",
+      "Yes, always",
+      "Only when sound is muted",
+      "Only when a printer is on"
+    ],
+    [
+      "Lines",
+      "Which key starts a new line?",
+      "Enter",
+      "Shift alone",
+      "Ctrl alone",
+      "Caps Lock"
+    ],
+    [
+      "Spacing",
+      "Which key inserts a normal space?",
+      "Space",
+      "Escape",
+      "Delete",
+      "F2"
+    ],
+    [
+      "Deletion",
+      "With no selection, Backspace removes what?",
+      "The character before the cursor",
+      "All saved files",
+      "Only the last line every time",
+      "The character after the cursor"
+    ],
+    [
+      "Deletion",
+      "With no selection, Delete removes what?",
+      "The character after the cursor",
+      "The whole drive",
+      "The app itself",
+      "The character before the cursor"
+    ],
+    [
+      "Navigation",
+      "Which keys move the insertion point through text?",
+      "Arrow keys",
+      "Volume keys only",
+      "Power button",
+      "Printer buttons"
+    ],
+    [
+      "Menus",
+      "Where would you look for file-related commands?",
+      "File menu",
+      "Only the speaker controls",
+      "Recycle Bin only",
+      "Only the keyboard lights"
+    ],
+    [
+      "Menus",
+      "Where would you look for editing commands?",
+      "Edit menu",
+      "Power cable",
+      "Printer settings only",
+      "Desktop wallpaper"
+    ],
+    [
+      "Notes",
+      "Which is suitable beginner content?",
+      "A short course goal",
+      "A video timeline",
+      "A 3D model",
+      "A physical circuit"
+    ],
+    [
+      "Practice",
+      "What is the first line of the worked example?",
+      "Name: Sample Student",
+      "A spreadsheet formula",
+      "A printer driver",
+      "A network address"
+    ],
+    [
+      "Practice",
+      "How many lines are in the worked example?",
+      "Three",
+      "One",
+      "Two",
+      "Six"
+    ],
+    [
+      "Privacy",
+      "Which information should you use for practice?",
+      "Sample information",
+      "A real account password",
+      "A bank PIN",
+      "Someone else's private records"
+    ],
+    [
+      "Tabs",
+      "What can a Notepad tab represent?",
+      "A saved file or an unsaved document",
+      "Only a printed page",
+      "Only a physical drive",
+      "Only a finished backup"
+    ],
+    [
+      "Saving",
+      "Does seeing a tab prove a file is saved?",
+      "No",
+      "Yes, in every version",
+      "Only if the tab is blue",
+      "Only with a mouse"
+    ],
+    [
+      "Versions",
+      "Why might your menus look different?",
+      "Installed Notepad versions can differ",
+      "Your document must be a video",
+      "All text has been deleted",
+      "Your keyboard is not hardware"
+    ],
+    [
+      "Formatting",
+      "Are Markdown tools required for these beginner tasks?",
+      "No; ordinary text is enough",
+      "Yes for typing every letter",
+      "Yes for inserting spaces",
+      "Yes for moving the cursor"
+    ],
+    [
+      "Editing",
+      "You want to insert a word between two existing words. What should you do?",
+      "Position the cursor there and type",
+      "Delete the entire file first",
+      "Reinstall Windows",
+      "Print the document first"
+    ],
+    [
+      "Lines",
+      "To put a goal below the course name, use what?",
+      "Enter after the course line",
+      "Only Caps Lock",
+      "Only scrolling",
+      "Only dragging the window"
+    ],
+    [
+      "Scope",
+      "Which task belongs to this course?",
+      "Writing and editing a note",
+      "Replacing a motherboard",
+      "Rendering a movie",
+      "Repairing printer hardware"
+    ],
+    [
+      "Practice",
+      "What should you do before closing your first practice note?",
+      "Save it as instructed in the next lesson",
+      "Assume a tab is a backup",
+      "Delete every folder",
+      "Change the extension to .exe"
+    ]
+  ]
+}

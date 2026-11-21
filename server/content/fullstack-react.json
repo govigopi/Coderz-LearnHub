@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Components & JSX",
+    "summary": "Describe reusable interface pieces.",
+    "duration": "15 min",
+    "objectives": [
+      "Define a component",
+      "Write valid JSX",
+      "Render a component tree"
+    ],
+    "notes": [
+      "React components describe UI. A function component returns renderable content; its name starts with an uppercase letter when used as a custom JSX element.",
+      "JSX is a syntax extension, not an HTML string. Use className for a CSS class, close tags, and use braces for JavaScript expressions. Return a single enclosing element or Fragment for adjacent siblings.",
+      "Keep render calculations pure. Do not make network requests or mutate external state during rendering. A build tool must transform JSX; browsers do not run raw JSX as ordinary JavaScript.",
+      "Practice: build a CourseCard component with a heading and summary, then render two cards. Use the practice project tooling appropriate to your environment."
+    ],
+    "example": {
+      "title": "Components & JSX example",
+      "code": "export default function CourseCard() {\n  return (\n    <article className=\"course-card\">\n      <h2>Full Stack Development</h2>\n      <p>Learn one skill at a time.</p>\n    </article>\n  );\n}",
+      "explanation": "Place this component in a configured React project and render it from the app. JSX requires the project build tool."
+    },
+    "questions": [
+      [
+        "Components",
+        "What does a function component return?",
+        "Renderable UI content",
+        "Only a database query",
+        "Only CSS text",
+        "Only a server port"
+      ],
+      [
+        "Naming",
+        "How does a custom JSX component name normally begin?",
+        "Uppercase",
+        "A number",
+        "Only a dollar sign",
+        "A hyphen"
+      ],
+      [
+        "JSX",
+        "What is JSX?",
+        "A syntax extension for describing UI",
+        "An HTML string always",
+        "A database type",
+        "A browser HTTP header"
+      ],
+      [
+        "Classes",
+        "Which sets a CSS class in JSX?",
+        "className",
+        "class always",
+        "cssName",
+        "styleClass"
+      ],
+      [
+        "Expressions",
+        "What embeds a JavaScript expression in JSX?",
+        "Braces",
+        "Only quotes",
+        "Only semicolons",
+        "Only a URL"
+      ],
+      [
+        "Tags",
+        "What should JSX tags do?",
+        "Close correctly",
+        "Stay open always",
+        "Use SQL names",
+        "Only use uppercase HTML tags"
+      ],
+      [
+        "Siblings",
+        "What can wrap adjacent JSX siblings?",
+        "A parent or Fragment",
+        "Only a database",
+        "Only a string variable",
+        "Only a stylesheet"
+      ],
+      [
+        "Purity",
+        "Should rendering start a network request directly?",
+        "No",
+        "Yes always",
+        "Only in every map call",
+        "Only on localhost"
+      ],
+      [
+        "Tooling",
+        "Does a browser ordinarily run raw JSX without transformation?",
+        "No",
+        "Yes",
+        "Only if uppercase",
+        "Only with className"
+      ],
+      [
+        "Practice",
+        "What should the card exercise demonstrate?",
+        "Reusable components",
+        "Only a single static filename",
+        "Only console output",
+        "Only server logs"
+      ]
+    ],
+    "slug": "react-lesson-1",
+    "subjectId": "react",
+    "order": 1
+  },
+  {
+    "title": "Props & Conditional Rendering",
+    "summary": "Pass data into reusable UI.",
+    "duration": "15 min",
+    "objectives": [
+      "Read props",
+      "Treat inputs as read-only",
+      "Render conditions explicitly"
+    ],
+    "notes": [
+      "Props pass values from a parent to a child. A component can destructure its props, such as function Card({title}). Treat props as read-only inputs.",
+      "Use JavaScript expressions to choose content. A conditional expression can render different labels for different states. Avoid displaying undefined data by assuming every prop is present.",
+      "Parent-to-child data flow keeps ownership clear. If several components need the same changing value, place it in a suitable shared parent rather than maintaining unsynchronized copies.",
+      "Practice: make a card accept title and passed props. Render Passed for true and Continue for false without changing props inside the card."
+    ],
+    "example": {
+      "title": "Props & Conditional Rendering example",
+      "code": "export default function CourseCard({ title, passed = false }) {\n  return <article><h2>{title}</h2><p>{passed ? \"Passed\" : \"Continue\"}</p></article>;\n}",
+      "explanation": "Render with <CourseCard title=\"HTML\" passed={false} /> in a parent. The label is Continue."
+    },
+    "questions": [
+      [
+        "Props",
+        "What do props provide?",
+        "Inputs from a parent",
+        "A global database automatically",
+        "Only CSS rules",
+        "Only event names"
+      ],
+      [
+        "Read-only",
+        "Should a child mutate props?",
+        "No",
+        "Yes always",
+        "Only numbers",
+        "Only strings"
+      ],
+      [
+        "Destructuring",
+        "What does { title } extract in the parameter list?",
+        "A named prop",
+        "Only a CSS selector",
+        "Only an HTTP header",
+        "Only a database field automatically"
+      ],
+      [
+        "Conditional UI",
+        "Which selects Passed or Continue in the example?",
+        "A conditional expression",
+        "A SQL query",
+        "A CSS import",
+        "A filename"
+      ],
+      [
+        "Defaults",
+        "What happens when passed is omitted here?",
+        "It defaults to false",
+        "It is always true",
+        "The component creates a server",
+        "The title becomes false"
+      ],
+      [
+        "Ownership",
+        "Where can shared changing state belong?",
+        "A suitable common parent",
+        "Separate unsynchronized copies always",
+        "Only browser globals",
+        "Only a stylesheet"
+      ],
+      [
+        "Example",
+        "What label appears for passed={false}?",
+        "Continue",
+        "Passed",
+        "false text always",
+        "undefined"
+      ],
+      [
+        "Title",
+        "How is title displayed?",
+        "Inside expression braces",
+        "Only in a string literal named title",
+        "Only in CSS",
+        "Only in a URL"
+      ],
+      [
+        "Validation",
+        "Should missing data be considered?",
+        "Yes",
+        "No",
+        "Only on a server",
+        "Only in a database"
+      ],
+      [
+        "Practice",
+        "What should remain unchanged inside Card?",
+        "Its received props",
+        "Every parent's UI forever",
+        "All state everywhere",
+        "Only its filename"
+      ]
+    ],
+    "slug": "react-lesson-2",
+    "subjectId": "react",
+    "order": 2
+  },
+  {
+    "title": "State & Event Handlers",
+    "summary": "Respond to user actions without mutating state.",
+    "duration": "15 min",
+    "objectives": [
+      "Use useState",
+      "Pass event handlers",
+      "Use functional updates"
+    ],
+    "notes": [
+      "useState stores component state and returns its value and setter. A setter requests another render; it is not an instruction to mutate the current value in place.",
+      "Pass an event function such as onClick={increment}, not increment() when you mean to wait for a click. Event handlers run after the user action.",
+      "When the next value depends on the previous one, use a functional update such as setCount(c=>c+1). Treat state objects and arrays immutably and create updated copies.",
+      "Practice: make a counter with increment and reset buttons. Check multiple clicks and avoid changing the count variable directly."
+    ],
+    "example": {
+      "title": "State & Event Handlers example",
+      "code": "import { useState } from \"react\";\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>;\n}",
+      "explanation": "The initial label is Count: 0. Each click requests a render with the next count."
+    },
+    "questions": [
+      [
+        "State",
+        "Which Hook stores this counter value?",
+        "useState",
+        "useEffect only",
+        "useServer",
+        "useDatabase"
+      ],
+      [
+        "Return",
+        "What does useState return here?",
+        "A value and setter",
+        "Only a string",
+        "Only an HTTP response",
+        "Only an element"
+      ],
+      [
+        "Setter",
+        "What does calling the state setter request?",
+        "Another render with updated state",
+        "A database reset",
+        "A page reload always",
+        "A file rename"
+      ],
+      [
+        "Events",
+        "What should onClick receive here?",
+        "A function",
+        "The result of calling it during render",
+        "Only a string URL",
+        "Only a CSS class"
+      ],
+      [
+        "Updates",
+        "Which update uses the previous count?",
+        "setCount(c => c + 1)",
+        "count++ alone",
+        "count = 1 alone",
+        "setCount = 1"
+      ],
+      [
+        "Mutation",
+        "Should state objects be changed in place?",
+        "No",
+        "Yes always",
+        "Only arrays",
+        "Only on click"
+      ],
+      [
+        "Initial value",
+        "What is the initial count?",
+        "0",
+        "1",
+        "undefined",
+        "10"
+      ],
+      [
+        "Example",
+        "What does one click produce from zero?",
+        "1",
+        "0 always",
+        "10",
+        "NaN"
+      ],
+      [
+        "Timing",
+        "Should a setter be assumed to change the current render's local value immediately?",
+        "No",
+        "Yes always",
+        "Only for int",
+        "Only in browsers"
+      ],
+      [
+        "Practice",
+        "What should repeated clicks verify?",
+        "Correct updates without direct mutation",
+        "Only a new filename",
+        "Only a color",
+        "Only a server restart"
+      ]
+    ],
+    "slug": "react-lesson-3",
+    "subjectId": "react",
+    "order": 3
+  },
+  {
+    "title": "Forms, Lists & Stable Keys",
+    "summary": "Edit input and render collections predictably.",
+    "duration": "15 min",
+    "objectives": [
+      "Control an input",
+      "Map items to elements",
+      "Use stable list keys"
+    ],
+    "notes": [
+      "A controlled input uses a state value and an onChange handler. Read event.target.value for text input. Browser inputs normally provide text, so convert numeric input deliberately.",
+      "Use map to render a collection. Each sibling in a generated list needs a key that identifies it across renders. Prefer a stable record ID when items can move or change.",
+      "A key is for React identity, not a prop automatically delivered to the child. Handle form submission deliberately; preventDefault can stop the browser default form navigation when the app handles it.",
+      "Practice: create a sample task form, append tasks immutably, and display them with stable IDs. Do not use changing random keys each render."
+    ],
+    "example": {
+      "title": "Forms, Lists & Stable Keys example",
+      "code": "function TaskList({ tasks }) {\n  return <ul>{tasks.map(task => <li key={task.id}>{task.title}</li>)}</ul>;\n}",
+      "explanation": "This component expects tasks with stable id and title properties. The list contains text, not inserted HTML."
+    },
+    "questions": [
+      [
+        "Inputs",
+        "What connects a controlled text input to state?",
+        "value and onChange",
+        "Only placeholder",
+        "Only className",
+        "Only key"
+      ],
+      [
+        "Events",
+        "Where is input text commonly read?",
+        "event.target.value",
+        "event.body always",
+        "event.sql",
+        "event.filename"
+      ],
+      [
+        "Numbers",
+        "Should text input values be assumed numeric?",
+        "No",
+        "Yes",
+        "Only if short",
+        "Only if red"
+      ],
+      [
+        "Lists",
+        "Which method commonly renders items here?",
+        "map",
+        "JSON.stringify only",
+        "filter only",
+        "fetch only"
+      ],
+      [
+        "Keys",
+        "What is the role of a key?",
+        "Stable sibling identity",
+        "A database password",
+        "A CSS style",
+        "An HTTP method"
+      ],
+      [
+        "IDs",
+        "Which is preferable for moving list records?",
+        "A stable record ID",
+        "A new random key every render",
+        "Only array position always",
+        "Only title color"
+      ],
+      [
+        "Props",
+        "Is key automatically available as an ordinary child prop?",
+        "No",
+        "Yes",
+        "Only for strings",
+        "Only in forms"
+      ],
+      [
+        "Forms",
+        "What can preventDefault stop?",
+        "Default browser submission navigation",
+        "Every state change",
+        "Every click globally",
+        "Every server request always"
+      ],
+      [
+        "Updates",
+        "How should a new task be added to state?",
+        "Create an updated array",
+        "Mutate the original blindly",
+        "Only rename it",
+        "Change every key randomly"
+      ],
+      [
+        "Practice",
+        "What should not be generated anew every render?",
+        "Random keys for the same records",
+        "Visible task text",
+        "A component function definition always",
+        "A CSS class string"
+      ]
+    ],
+    "slug": "react-lesson-4",
+    "subjectId": "react",
+    "order": 4
+  },
+  {
+    "title": "Effects, Data Loading & Cleanup",
+    "summary": "Synchronize with external systems carefully.",
+    "duration": "15 min",
+    "objectives": [
+      "Use effects when needed",
+      "Specify dependencies",
+      "Clean up obsolete work"
+    ],
+    "notes": [
+      "Effects synchronize a component with an external system, such as a subscription or data request. Derived values that can be calculated during render usually do not need an effect.",
+      "List reactive dependencies used by an effect. Cleanup runs before an effect is replaced and when the component unmounts. Do not omit dependencies just to silence repeated runs.",
+      "For data loading, handle loading, failure, and empty states. Avoid applying obsolete responses after a later request. Development Strict Mode can exercise setup and cleanup more than once.",
+      "Practice: load sample JSON from a practice endpoint and change the requested ID quickly. Use cancellation or ignore stale results so the wrong data does not replace the current selection."
+    ],
+    "example": {
+      "title": "Effects, Data Loading & Cleanup example",
+      "code": "import { useEffect, useState } from \"react\";\nfunction Student({ id }) {\n  const [name, setName] = useState(\"\");\n  useEffect(() => {\n    let active = true;\n    async function load() {\n      try {\n        const response = await fetch(`/api/students/${encodeURIComponent(id)}`);\n        if (!response.ok) throw new Error(\"Request failed\");\n        const data = await response.json();\n        if (active) setName(data.name);\n      } catch { if (active) setName(\"Unable to load\"); }\n    }\n    load();\n    return () => { active = false; };\n  }, [id]);\n  return <p>{name || \"Loading...\"}</p>;\n}",
+      "explanation": "This contextual component needs a sample student endpoint. Cleanup ignores a stale result; a complete app should also validate response shape and distinguish empty data."
+    },
+    "questions": [
+      [
+        "Effects",
+        "What is an effect mainly for?",
+        "Synchronizing with an external system",
+        "Every arithmetic calculation",
+        "Only JSX formatting",
+        "Only local variable declarations"
+      ],
+      [
+        "Derived data",
+        "Does a value derivable during render usually need an effect?",
+        "No",
+        "Yes always",
+        "Only arrays",
+        "Only strings"
+      ],
+      [
+        "Dependencies",
+        "What should the dependency list reflect?",
+        "Reactive values used by the effect",
+        "Only filenames",
+        "Only API passwords",
+        "Only the desired number of runs"
+      ],
+      [
+        "Cleanup",
+        "When does effect cleanup occur?",
+        "Before replacement and on unmount",
+        "Only after server shutdown",
+        "Only after every key press globally",
+        "Never"
+      ],
+      [
+        "Requests",
+        "Why guard against stale responses?",
+        "A later selection may need different data",
+        "To avoid all HTTP",
+        "To sort a database",
+        "To rename props"
+      ],
+      [
+        "Example",
+        "Which dependency reruns the effect here?",
+        "id",
+        "Only name",
+        "Only className",
+        "Only the filename"
+      ],
+      [
+        "Strict Mode",
+        "Can development checks repeat setup and cleanup?",
+        "Yes",
+        "No",
+        "Only in production",
+        "Only for CSS"
+      ],
+      [
+        "HTTP",
+        "What should be checked before parsing a success result?",
+        "response.ok or status",
+        "Only the URL length",
+        "Only color",
+        "Only key"
+      ],
+      [
+        "Errors",
+        "Which states should loading UI consider?",
+        "Loading, failure, and empty data",
+        "Only success",
+        "Only animation",
+        "Only database names"
+      ],
+      [
+        "Practice",
+        "What should rapid ID changes test?",
+        "That obsolete responses do not replace current data",
+        "Only a new font",
+        "Only a server port",
+        "Only button width"
+      ]
+    ],
+    "slug": "react-lesson-5",
+    "subjectId": "react",
+    "order": 5
+  }
+]

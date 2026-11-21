@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Express Apps & Routes",
+    "summary": "Build a small request-response application.",
+    "duration": "15 min",
+    "objectives": [
+      "Create an app",
+      "Register routes",
+      "Complete responses"
+    ],
+    "notes": [
+      "Express is a Node.js web framework. Install it in a separate practice project and use a supported Node version. The examples use CommonJS and routing patterns shared by current Express versions.",
+      "app.get registers a GET route; app.post registers a POST route. A handler receives req and res, and should send a response or pass control deliberately.",
+      "res.json sends a JSON response. Listening starts a server; declaring a route alone does not open a network port.",
+      "Practice: create a GET /hello route and run it on a free local practice port. Check the response body and status with a client."
+    ],
+    "example": {
+      "title": "Express Apps & Routes example",
+      "code": "const express = require(\"express\");\nconst app = express();\napp.get(\"/hello\", (req, res) => res.json({ message: \"Ready to learn\" }));\napp.listen(3102, \"127.0.0.1\");",
+      "explanation": "Requires Express in a practice Node project. The local /hello route returns a JSON object; stop the process when finished."
+    },
+    "questions": [
+      [
+        "Framework",
+        "What is Express?",
+        "A Node.js web framework",
+        "A database engine",
+        "A CSS language",
+        "A browser DOM"
+      ],
+      [
+        "Apps",
+        "Which creates an Express application?",
+        "express()",
+        "express.table()",
+        "new SQL()",
+        "document.express()"
+      ],
+      [
+        "GET",
+        "Which registers a GET route?",
+        "app.get",
+        "app.sql",
+        "app.find",
+        "app.print"
+      ],
+      [
+        "POST",
+        "Which registers a POST route?",
+        "app.post",
+        "app.insert always",
+        "app.query only",
+        "app.class"
+      ],
+      [
+        "Handlers",
+        "Which objects does a normal route handler receive?",
+        "req and res",
+        "Only a CSS rule",
+        "Only a schema",
+        "Only a filename"
+      ],
+      [
+        "Responses",
+        "Which sends JSON?",
+        "res.json",
+        "req.json always",
+        "app.compile",
+        "res.sql"
+      ],
+      [
+        "Listening",
+        "What opens the server listener?",
+        "app.listen",
+        "app.get alone",
+        "require alone",
+        "res.json alone"
+      ],
+      [
+        "Example",
+        "Which route is defined?",
+        "/hello",
+        "/login",
+        "/students",
+        "/database"
+      ],
+      [
+        "Ports",
+        "Should a practice server replace an unrelated app port?",
+        "No",
+        "Yes",
+        "Only for GET",
+        "Only for JSON"
+      ],
+      [
+        "Practice",
+        "What should the route exercise inspect?",
+        "Status and response body",
+        "Only a filename",
+        "Only an icon",
+        "Only a CSS class"
+      ]
+    ],
+    "slug": "express-lesson-1",
+    "subjectId": "express",
+    "order": 1
+  },
+  {
+    "title": "Parameters, Queries & Request Bodies",
+    "summary": "Read inputs from their intended locations.",
+    "duration": "15 min",
+    "objectives": [
+      "Distinguish path and query values",
+      "Parse JSON bodies",
+      "Validate input types"
+    ],
+    "notes": [
+      "Route parameters such as /students/:id are read from req.params. Query string values are read from req.query. They are not automatically trusted typed values.",
+      "express.json() parses supported JSON request bodies when configured before the route. Body parsing does not prove that the parsed shape is valid.",
+      "Validate type, length, allowed values, and required fields. Reject malformed input with a suitable client error rather than passing arbitrary objects into database filters.",
+      "Practice: make a POST /names route accepting a short name string. Test missing data, a number, and a valid sample name."
+    ],
+    "example": {
+      "title": "Parameters, Queries & Request Bodies example",
+      "code": "const express = require(\"express\");\nconst app = express();\napp.use(express.json());\napp.post(\"/names\", (req, res) => {\n  const name = req.body?.name;\n  if (typeof name !== \"string\" || !name.trim() || name.length > 50) {\n    return res.status(400).json({ message: \"Provide a short name\" });\n  }\n  res.status(201).json({ name: name.trim() });\n});",
+      "explanation": "This contextual app needs a listener in the practice project. It accepts a validated sample name; it does not create a persistent database record."
+    },
+    "questions": [
+      [
+        "Path values",
+        "Where is :id from a route read?",
+        "req.params",
+        "req.body always",
+        "res.locals only",
+        "app.env"
+      ],
+      [
+        "Queries",
+        "Where are query string values read?",
+        "req.query",
+        "res.query",
+        "app.params",
+        "req.cookies always"
+      ],
+      [
+        "JSON",
+        "Which middleware parses JSON bodies?",
+        "express.json()",
+        "express.sql()",
+        "res.parse()",
+        "app.compile()"
+      ],
+      [
+        "Order",
+        "Where should JSON parsing middleware appear?",
+        "Before routes that need it",
+        "Only after every response",
+        "Only in CSS",
+        "Only in the client"
+      ],
+      [
+        "Validation",
+        "Does parsing JSON validate its business shape?",
+        "No",
+        "Yes",
+        "Only for objects",
+        "Only for POST"
+      ],
+      [
+        "Types",
+        "What should the sample name be?",
+        "A string",
+        "Any object",
+        "An array always",
+        "A Boolean"
+      ],
+      [
+        "Errors",
+        "Which status is used for invalid sample input?",
+        "400",
+        "201",
+        "200 always",
+        "302"
+      ],
+      [
+        "Creation",
+        "Which status is used for the accepted sample response?",
+        "201",
+        "404",
+        "500",
+        "401"
+      ],
+      [
+        "Safety",
+        "Should arbitrary parsed objects be used directly as database filters?",
+        "No",
+        "Yes",
+        "Only on localhost",
+        "Only for GET"
+      ],
+      [
+        "Practice",
+        "What input cases should be tested?",
+        "Missing, wrong type, and valid values",
+        "Only a valid name",
+        "Only long passwords",
+        "Only screenshots"
+      ]
+    ],
+    "slug": "express-lesson-2",
+    "subjectId": "express",
+    "order": 2
+  },
+  {
+    "title": "Middleware & Request Flow",
+    "summary": "Compose request handling in the correct order.",
+    "duration": "15 min",
+    "objectives": [
+      "Register middleware",
+      "Use next deliberately",
+      "Avoid duplicate responses"
+    ],
+    "notes": [
+      "Middleware runs in registration order for matching requests. It may examine or modify request context, end the response, or call next to continue.",
+      "Calling next after already sending a response can cause unintended later work. A path that neither responds nor calls next can leave the request waiting.",
+      "Use middleware for shared behavior such as request logging, parsing, or authorization checks. Do not treat a log message or a CORS header as authentication.",
+      "Practice: add a request logger and a route. Trace the order, then test a middleware branch that deliberately returns a client error."
+    ],
+    "example": {
+      "title": "Middleware & Request Flow example",
+      "code": "app.use((req, res, next) => {\n  console.log(req.method, req.path);\n  next();\n});\napp.get(\"/status\", (req, res) => res.json({ status: \"ok\" }));",
+      "explanation": "Add this fragment to an Express app. The logger passes control to the matching route."
+    },
+    "questions": [
+      [
+        "Order",
+        "In what order does matching middleware run?",
+        "Registration order",
+        "Random order",
+        "Alphabetical filename order always",
+        "Only reverse order"
+      ],
+      [
+        "next",
+        "What does next() normally do?",
+        "Passes control onward",
+        "Always sends JSON",
+        "Always closes the server",
+        "Creates a database"
+      ],
+      [
+        "Completion",
+        "What can happen if middleware neither responds nor calls next?",
+        "The request can remain waiting",
+        "It always succeeds",
+        "It always deletes data",
+        "It compiles a response"
+      ],
+      [
+        "Response",
+        "Should a finished-response branch continue blindly?",
+        "No",
+        "Yes",
+        "Only for JSON",
+        "Only on localhost"
+      ],
+      [
+        "Reuse",
+        "What is middleware useful for?",
+        "Shared request behavior",
+        "Only CSS",
+        "Only SQL syntax",
+        "Only React state"
+      ],
+      [
+        "Logging",
+        "Does logging authenticate a request?",
+        "No",
+        "Yes",
+        "Only if it includes a path",
+        "Only for POST"
+      ],
+      [
+        "CORS",
+        "Is a CORS header proof of identity?",
+        "No",
+        "Yes",
+        "Only on localhost",
+        "Only for JSON"
+      ],
+      [
+        "Example",
+        "Which route follows the logger?",
+        "/status",
+        "/password",
+        "/delete",
+        "/html"
+      ],
+      [
+        "Trace",
+        "What should the flow exercise inspect?",
+        "Middleware and handler order",
+        "Only app icons",
+        "Only filenames",
+        "Only CSS"
+      ],
+      [
+        "Errors",
+        "How can middleware finish an invalid request?",
+        "Return an appropriate error response",
+        "Only call next forever",
+        "Only log and wait",
+        "Only change a class"
+      ]
+    ],
+    "slug": "express-lesson-3",
+    "subjectId": "express",
+    "order": 3
+  },
+  {
+    "title": "Routers & API Organization",
+    "summary": "Separate related routes without duplicating app setup.",
+    "duration": "15 min",
+    "objectives": [
+      "Create a Router",
+      "Mount a route prefix",
+      "Keep responsibilities focused"
+    ],
+    "notes": [
+      "express.Router creates a modular routing object. Mount it using app.use with a path prefix such as /api/students.",
+      "A router path is combined with its mount prefix. Keep validation and response behavior consistent across related endpoints.",
+      "A router does not create its own database or automatically authorize requests. Put persistence logic behind deliberate functions and keep credentials in appropriate configuration.",
+      "Practice: move student routes into a router, mount it once, and verify the final URLs still behave as intended."
+    ],
+    "example": {
+      "title": "Routers & API Organization example",
+      "code": "const router = express.Router();\nrouter.get(\"/\", (req, res) => res.json([{ id: \"sample-1\", name: \"Asha\" }]));\napp.use(\"/api/students\", router);",
+      "explanation": "This fragment belongs after Express and app are defined. GET /api/students returns one sample record."
+    },
+    "questions": [
+      [
+        "Routers",
+        "Which creates a router?",
+        "express.Router()",
+        "express.Database()",
+        "new Table()",
+        "app.model()"
+      ],
+      [
+        "Mounting",
+        "Which mounts the router here?",
+        "app.use",
+        "res.json",
+        "req.params",
+        "app.listen only"
+      ],
+      [
+        "Prefix",
+        "Which is the mount prefix?",
+        "/api/students",
+        "/ only",
+        "/status",
+        "/login"
+      ],
+      [
+        "Final URL",
+        "Which URL reaches the shown router root?",
+        "/api/students",
+        "/students/api always",
+        "/status",
+        "/database"
+      ],
+      [
+        "Organization",
+        "Why split routes into routers?",
+        "To organize related endpoints",
+        "To duplicate every server",
+        "To avoid validation",
+        "To hide every error"
+      ],
+      [
+        "Database",
+        "Does a router create a database automatically?",
+        "No",
+        "Yes",
+        "Only if mounted",
+        "Only with GET"
+      ],
+      [
+        "Authorization",
+        "Does router creation authorize callers?",
+        "No",
+        "Yes",
+        "Only for JSON",
+        "Only for local paths"
+      ],
+      [
+        "Consistency",
+        "What should related endpoints share?",
+        "Consistent validation and responses",
+        "Random status meanings",
+        "Hardcoded secrets",
+        "Unrelated paths"
+      ],
+      [
+        "Practice",
+        "What should be checked after moving routes?",
+        "Final URLs and behavior",
+        "Only file colors",
+        "Only a logo",
+        "Only comments"
+      ],
+      [
+        "Example",
+        "How many sample records are returned?",
+        "One",
+        "Zero",
+        "Two",
+        "Ten"
+      ]
+    ],
+    "slug": "express-lesson-4",
+    "subjectId": "express",
+    "order": 4
+  },
+  {
+    "title": "Errors, Status Codes & API Checks",
+    "summary": "Handle failures without leaking internal details.",
+    "duration": "15 min",
+    "objectives": [
+      "Use error middleware",
+      "Return meaningful status codes",
+      "Test unsuccessful paths"
+    ],
+    "notes": [
+      "Error middleware has four parameters: err, req, res, next. Register it after the routes it handles.",
+      "For compatibility across Express versions, explicitly catch awaited failures and pass them to next when needed. Express 5 can forward rejected returned promises, but do not assume identical behavior in older versions.",
+      "Use 404 for a missing resource, 400 for invalid input, and an appropriate server error for unexpected failures. Do not expose stack traces, database credentials, or sensitive internals to API clients.",
+      "Practice: test success, invalid data, missing records, and an unexpected failure. Ensure each request finishes once with a deliberate response."
+    ],
+    "example": {
+      "title": "Errors, Status Codes & API Checks example",
+      "code": "app.get(\"/practice-error\", (req, res, next) => next(new Error(\"Sample failure\")));\napp.use((err, req, res, next) => {\n  console.error(err.message);\n  res.status(500).json({ message: \"Unable to complete the request\" });\n});",
+      "explanation": "Use only in a disposable practice app. The client receives a generic error instead of a stack trace."
+    },
+    "questions": [
+      [
+        "Signature",
+        "How many parameters identify this error middleware?",
+        "Four",
+        "Two",
+        "One",
+        "Zero"
+      ],
+      [
+        "Order",
+        "Where should it be registered?",
+        "After the routes it handles",
+        "Only before imports",
+        "Only in CSS",
+        "Only in a database"
+      ],
+      [
+        "Forwarding",
+        "What can next(error) do?",
+        "Pass a failure to error handling",
+        "Always send success",
+        "Always retry forever",
+        "Create a record"
+      ],
+      [
+        "Versions",
+        "Should promise error behavior be assumed identical in all Express versions?",
+        "No",
+        "Yes",
+        "Only for JSON",
+        "Only for GET"
+      ],
+      [
+        "Missing resource",
+        "Which status commonly indicates a missing resource?",
+        "404",
+        "200",
+        "201",
+        "204"
+      ],
+      [
+        "Input",
+        "Which status commonly indicates invalid input?",
+        "400",
+        "201",
+        "200",
+        "304"
+      ],
+      [
+        "Unexpected failure",
+        "Which status does the example use?",
+        "500",
+        "200",
+        "201",
+        "302"
+      ],
+      [
+        "Privacy",
+        "Should clients receive raw internal stack traces?",
+        "No",
+        "Yes",
+        "Only on public sites",
+        "Only in JSON"
+      ],
+      [
+        "Testing",
+        "Which paths should API checks include?",
+        "Success and failure cases",
+        "Only a successful request",
+        "Only startup output",
+        "Only CSS loading"
+      ],
+      [
+        "Completion",
+        "How many deliberate final responses should a request receive?",
+        "One",
+        "Two always",
+        "None",
+        "Unlimited"
+      ]
+    ],
+    "slug": "express-lesson-5",
+    "subjectId": "express",
+    "order": 5
+  }
+]

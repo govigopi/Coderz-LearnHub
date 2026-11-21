@@ -1,0 +1,228 @@
+{
+  "slug": "cpp-control-flow",
+  "title": "Operators, Decisions & Loops",
+  "duration": "25 min",
+  "summary": "Calculate, branch, and repeat work with clear bounds.",
+  "objectives": [
+    "Use arithmetic and comparisons",
+    "Write if/else branches",
+    "Trace for and while loops"
+  ],
+  "notes": [
+    "Use +, -, *, /, and integer %. Integer 7/2 gives 3, while 7.0/2 gives 3.5. Parentheses make grouping clear; multiplication precedes addition.",
+    "= assigns and == compares. Conditions can use comparisons; zero converts to false and nonzero to true. Prefer meaningful bool values when they describe state.",
+    "Use if/else to choose a branch. An if/else if chain takes its first matching branch. Logical &&, ||, and ! combine or reverse conditions; && and || short-circuit.",
+    "A for loop groups initialization, condition, and update. for (int i=0; i<3; ++i) uses 0, 1, and 2. A while condition is checked before its body; a do/while body runs at least once.",
+    "Initialize accumulators before a loop. Update counters consistently, check boundaries, and avoid unintended infinite loops.",
+    "break exits the nearest loop; continue skips the rest of the current body. In a for loop, continue reaches the update before the next condition.",
+    "Practice: classify scores 79, 80, and 90 with if/else, then sum integers 1 through 3 using a loop. Expected sum: 6."
+  ],
+  "example": {
+    "title": "Decide and repeat",
+    "code": "#include <iostream>\nint main() {\n    int score{84};\n    if (score >= 80) { std::cout << \"Pass\\n\"; }\n    else { std::cout << \"Retake\\n\"; }\n    int total{0};\n    for (int i{1}; i<=3; ++i) { total += i; }\n    std::cout << total << \"\\n\";\n    return 0;\n}\n",
+    "explanation": "The program prints Pass and then 6 on separate lines."
+  },
+  "expectedOutput": "Pass\n6\n",
+  "questions": [
+    [
+      "Integer division",
+      "For integer operands, what is 7 / 2?",
+      "3",
+      "3.5",
+      "4",
+      "1"
+    ],
+    [
+      "Remainder",
+      "What is 7 % 2?",
+      "1",
+      "3",
+      "3.5",
+      "0"
+    ],
+    [
+      "Floating division",
+      "What is 7.0 / 2?",
+      "3.5",
+      "3",
+      "4",
+      "1"
+    ],
+    [
+      "Order",
+      "What is 2 + 3 * 4?",
+      "14",
+      "20",
+      "24",
+      "9"
+    ],
+    [
+      "Parentheses",
+      "What is (2 + 3) * 4?",
+      "20",
+      "14",
+      "24",
+      "9"
+    ],
+    [
+      "Operators",
+      "Which operator multiplies values?",
+      "*",
+      "x always",
+      ":",
+      "**"
+    ],
+    [
+      "Assignment",
+      "What does x = 5; do?",
+      "Assigns 5 to x",
+      "Compares x to 5",
+      "Prints 5",
+      "Creates a loop"
+    ],
+    [
+      "Equality",
+      "Which tests equality?",
+      "==",
+      "=",
+      "!=",
+      ":="
+    ],
+    [
+      "Comparison",
+      "Which means not equal?",
+      "!=",
+      "==",
+      "<=",
+      "&&"
+    ],
+    [
+      "Comparison",
+      "Which tests score is at least 80?",
+      "score >= 80",
+      "score > 80",
+      "score = 80",
+      "score <= 80"
+    ],
+    [
+      "Comparison",
+      "What is the value of 5 == 5?",
+      "1",
+      "0",
+      "5",
+      "Undefined in every case"
+    ],
+    [
+      "Comparison",
+      "What is the value of 5 < 2?",
+      "0",
+      "1",
+      "5",
+      "2"
+    ],
+    [
+      "Conditions",
+      "Which value is false in a C++ condition?",
+      "0",
+      "1",
+      "-1",
+      "2"
+    ],
+    [
+      "Conditions",
+      "Which value is true in a C++ condition?",
+      "Any nonzero value",
+      "Only zero",
+      "Only the word true without a declaration in C11",
+      "Only a string name"
+    ],
+    [
+      "Branches",
+      "When does an if block run?",
+      "When its condition is nonzero",
+      "Only when its condition is zero",
+      "Always before main",
+      "Only after return"
+    ],
+    [
+      "for",
+      "Which parts does a typical for header group?",
+      "Initialization, condition, and update",
+      "Only output and input",
+      "Only return values",
+      "Only filenames"
+    ],
+    [
+      "Iterations",
+      "How often does for (int i=0; i<3; i++) run its body?",
+      "3 times",
+      "2 times",
+      "4 times",
+      "Forever"
+    ],
+    [
+      "Values",
+      "Which values occur for i in for (int i=0; i<3; i++)?",
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3",
+      "Only 3"
+    ],
+    [
+      "while",
+      "When is a while condition tested?",
+      "Before each body execution",
+      "Only after main returns",
+      "Only after the first body always",
+      "Only when printing"
+    ],
+    [
+      "while",
+      "Can a while loop body run zero times?",
+      "Yes",
+      "No, never",
+      "Only with printf",
+      "Only with a header"
+    ],
+    [
+      "do/while",
+      "What is guaranteed about a do/while body?",
+      "It runs at least once",
+      "It never runs",
+      "It runs exactly twice",
+      "It ignores every condition"
+    ],
+    [
+      "do/while",
+      "What follows the closing condition of a do/while?",
+      "A semicolon",
+      "Only a colon",
+      "A required comma",
+      "A file extension"
+    ],
+    [
+      "Updates",
+      "What does i++; do when the increment is representable?",
+      "Increments i by one",
+      "Always doubles i",
+      "Sets i to zero",
+      "Prints i"
+    ],
+    [
+      "Accumulator",
+      "What is a sensible initial value for an integer sum?",
+      "0",
+      "An uninitialized local value",
+      "A random pointer",
+      "A filename"
+    ],
+    [
+      "Accumulator",
+      "Where is total initialized for a running sum?",
+      "Before the loop",
+      "To zero inside every iteration only",
+      "Only after printing",
+      "Only inside a comment"
+    ]
+  ]
+}

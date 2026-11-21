@@ -1,0 +1,228 @@
+{
+  "slug": "java-start",
+  "title": "Java Syntax, Variables & the JVM",
+  "duration": "20 min",
+  "summary": "Compile a Java class and display initialized values.",
+  "objectives": [
+    "Distinguish source, bytecode, and JVM execution",
+    "Use primitive variables and String",
+    "Run a traditional main method"
+  ],
+  "notes": [
+    "These examples use Java 17-compatible syntax. A JDK provides javac for compilation; the java launcher starts the JVM to run compiled classes.",
+    "Save public class Main in Main.java. Compile with javac Main.java and run with java Main. Compilation produces bytecode in .class files, which the JVM executes.",
+    "The examples use public static void main(String[] args). Braces form blocks; many statements end with semicolons. Newer Java releases offer other entry styles, but this form keeps the course widely compatible.",
+    "System.out.println writes a value followed by a newline. System.out.print does not automatically add a newline. java.lang types such as String are available without an explicit import.",
+    "int stores a signed 32-bit integer; double stores floating-point values; boolean uses true or false; char is a 16-bit UTF-16 code unit. String represents text, not a primitive type.",
+    "Initialize local variables before reading them. Names are case-sensitive. final prevents reassignment of a variable after initialization; for references it does not automatically make the referenced object immutable.",
+    "Practice: save and compile Main.java with an initialized quantity and a String item name. Run it and verify the output. Change both values and compile again."
+  ],
+  "example": {
+    "title": "Java Syntax, Variables & the JVM worked example",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int quantity = 3;\n        String item = \"Notebook\";\n        System.out.println(item + \": \" + quantity);\n    }\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\nNotebook: 3\n"
+  },
+  "expectedOutput": "Notebook: 3\n",
+  "questions": [
+    [
+      "Tools",
+      "Which tool compiles Java source?",
+      "javac",
+      "g++",
+      "printf",
+      "Only java Main.java in every workflow"
+    ],
+    [
+      "Tools",
+      "What executes compiled Java bytecode?",
+      "The JVM",
+      "A spreadsheet",
+      "A C preprocessor",
+      "Only a text editor"
+    ],
+    [
+      "Files",
+      "What source filename matches public class Main?",
+      "Main.java",
+      "Main.cpp",
+      "main.xlsx",
+      "Main.mp3"
+    ],
+    [
+      "Compilation",
+      "What does javac commonly produce?",
+      ".class bytecode",
+      "Only a PDF",
+      "A .docx report",
+      "An audio file"
+    ],
+    [
+      "Running",
+      "After javac Main.java, which runs the class?",
+      "java Main",
+      "java Main.class",
+      "g++ Main",
+      "printf Main"
+    ],
+    [
+      "Entry",
+      "Which traditional entry method is used?",
+      "public static void main(String[] args)",
+      "int main(void)",
+      "def main:",
+      "void start.xlsx"
+    ],
+    [
+      "Output",
+      "Which writes a line with a newline?",
+      "System.out.println",
+      "System.out.print always",
+      "std::cout",
+      "scanf"
+    ],
+    [
+      "Output",
+      "Does System.out.print automatically add a newline?",
+      "No",
+      "Yes always",
+      "Only for int",
+      "Only for String"
+    ],
+    [
+      "Types",
+      "Which stores an integer here?",
+      "int",
+      "String only",
+      "boolean only",
+      "void"
+    ],
+    [
+      "Types",
+      "How wide is Java int?",
+      "32 bits",
+      "Always 16 bits",
+      "Always 64 bits",
+      "It has no defined width"
+    ],
+    [
+      "Types",
+      "Which type represents true or false?",
+      "boolean",
+      "int as a condition always",
+      "String only",
+      "char always"
+    ],
+    [
+      "Types",
+      "Which is a valid Boolean literal?",
+      "true",
+      "True",
+      "TRUE always",
+      "yes"
+    ],
+    [
+      "Characters",
+      "A Java char represents what?",
+      "A UTF-16 code unit",
+      "An entire text file",
+      "Always a complete Unicode character regardless of code point",
+      "A workbook"
+    ],
+    [
+      "Strings",
+      "Is String a primitive type?",
+      "No",
+      "Yes always",
+      "Only for short text",
+      "Only in main"
+    ],
+    [
+      "Imports",
+      "Does java.lang.String require an explicit import?",
+      "No",
+      "Yes always",
+      "Only if public",
+      "Only with int"
+    ],
+    [
+      "Initialization",
+      "What must happen before reading a local variable?",
+      "It must be definitely assigned",
+      "It always starts at zero automatically",
+      "It must be printed first",
+      "It must be global"
+    ],
+    [
+      "Case",
+      "Are count and Count the same name?",
+      "No",
+      "Yes always",
+      "Only in main",
+      "Only if both are int"
+    ],
+    [
+      "final",
+      "What does final prevent on an initialized variable?",
+      "Reassignment",
+      "Every possible change to a referenced object",
+      "Compilation",
+      "Output"
+    ],
+    [
+      "References",
+      "Does final on a reference automatically make its object immutable?",
+      "No",
+      "Yes always",
+      "Only in Main",
+      "Only for arrays"
+    ],
+    [
+      "Syntax",
+      "What encloses a block?",
+      "Braces",
+      "Only quotes",
+      "Only parentheses",
+      "Only angle brackets"
+    ],
+    [
+      "Statements",
+      "What ends many Java statements?",
+      "Semicolon",
+      "Colon always",
+      "An exclamation mark",
+      "A filename"
+    ],
+    [
+      "Concatenation",
+      "What does + do with a String operand in the example?",
+      "Concatenates text",
+      "Always subtracts",
+      "Always compares references",
+      "Only changes case"
+    ],
+    [
+      "Example",
+      "What does the worked example print?",
+      "Notebook: 3",
+      "Notebook: 0",
+      "3: Notebook",
+      "Nothing"
+    ],
+    [
+      "JDK",
+      "What does a JDK provide for this workflow?",
+      "Development tools including javac",
+      "Only printer settings",
+      "Only a text file",
+      "Only an image viewer"
+    ],
+    [
+      "Practice",
+      "After changing the source in this workflow, what should you do?",
+      "Compile again and rerun",
+      "Only rename the icon",
+      "Only print the source",
+      "Only change the extension"
+    ]
+  ]
+}

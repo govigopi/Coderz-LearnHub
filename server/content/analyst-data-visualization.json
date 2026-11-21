@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Questions, Chart Choice & Data Grain",
+    "summary": "Choose a visual that matches the analytical question.",
+    "duration": "20 min",
+    "objectives": [
+      "Map questions to charts",
+      "Check aggregation grain",
+      "Label units and periods"
+    ],
+    "notes": [
+      "Bar length supports comparisons between categorical groups.",
+      "Line charts show a sequence such as daily or monthly measurements in chronological order.",
+      "A histogram groups numeric values into intervals to reveal distribution shape.",
+      "A scatter plot positions observations using two quantitative axes.",
+      "Labels should state what is measured, including units and relevant scale.",
+      "A chart must make its period and scope clear so readers can interpret comparisons.",
+      "Know whether a plotted row is an order, customer, region, or day before aggregating.",
+      "Raw repeated categories can create misleading overlaps; calculate the intended summary first.",
+      "Tables support exact lookup while charts emphasize patterns and comparisons.",
+      "Choose visual encodings that help answer the question rather than choosing decoration first.",
+      "Practice: Choose visuals for regional revenue, daily revenue, delivery-time distribution, and price-versus-demand association."
+    ],
+    "example": {
+      "title": "Questions, Chart Choice & Data Grain worked example",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.bar([\"North\", \"South\"], [120, 30])\nax.set(title=\"Example revenue by region\", xlabel=\"Region\", ylabel=\"Revenue (currency units)\")\nfig.tight_layout()\nplt.show()",
+      "explanation": "Requires Matplotlib in a separate Python environment. Creates two region bars, 120 and 30. A headless test can use the Agg backend instead of opening a window."
+    },
+    "questions": [
+      [
+        "Questions, Chart Choice & Data Grain",
+        "Which chart compares revenue across a few regions?",
+        "Bar chart",
+        "Scatter plot with no numeric axes",
+        "Pie chart of dates",
+        "Unlabeled image",
+        "Bar length supports comparisons between categorical groups."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "Which chart usually shows change over ordered dates?",
+        "Line chart",
+        "Unsorted category pie",
+        "A password table",
+        "A random word cloud",
+        "Line charts show a sequence such as daily or monthly measurements in chronological order."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "Which chart shows the distribution of numeric delivery times?",
+        "Histogram",
+        "A single KPI card only",
+        "A region map always",
+        "A logo",
+        "A histogram groups numeric values into intervals to reveal distribution shape."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "Which chart examines association between two numeric variables?",
+        "Scatter plot",
+        "Only a pie chart",
+        "A text title",
+        "Only a total card",
+        "A scatter plot positions observations using two quantitative axes."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "What should an axis label include where relevant?",
+        "A clear measure and unit",
+        "Only a color name",
+        "Only the software logo",
+        "A secret abbreviation",
+        "Labels should state what is measured, including units and relevant scale."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "Why specify the time period in a revenue chart?",
+        "To define which records the values summarize",
+        "To guarantee future revenue",
+        "To remove source checks",
+        "To make it interactive automatically",
+        "A chart must make its period and scope clear so readers can interpret comparisons."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "What is grain in a plotted dataset?",
+        "What each plotted record represents",
+        "The screen resolution",
+        "The number of colors",
+        "The font size",
+        "Know whether a plotted row is an order, customer, region, or day before aggregating."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "Should repeated region records be plotted as one total without aggregation?",
+        "No, explicitly summarize first",
+        "Yes in every library",
+        "Only if rows are sorted",
+        "Only with a title",
+        "Raw repeated categories can create misleading overlaps; calculate the intended summary first."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "When is a table preferable?",
+        "When readers need precise values for many entries",
+        "Whenever patterns are the only goal",
+        "Only for images",
+        "Never",
+        "Tables support exact lookup while charts emphasize patterns and comparisons."
+      ],
+      [
+        "Questions, Chart Choice & Data Grain",
+        "What should chart selection follow?",
+        "The analytical question and data types",
+        "The newest color palette",
+        "A random template",
+        "The number of installed fonts",
+        "Choose visual encodings that help answer the question rather than choosing decoration first."
+      ]
+    ],
+    "subjectId": "data-visualization",
+    "slug": "data-visualization-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Matplotlib Figures, Axes & Readable Labels",
+    "summary": "Build and export a clear figure.",
+    "duration": "20 min",
+    "objectives": [
+      "Distinguish Figure from Axes",
+      "Add labels and legends",
+      "Export a readable chart"
+    ],
+    "notes": [
+      "The Figure is the overall canvas and the Axes holds the plotting area and data scales.",
+      "plot draws a line by default; sort ordered x values when the question requires chronological order.",
+      "Axis label methods name the measures represented on the axes.",
+      "Legends explain labeled series; simple charts may be clearer with direct labels.",
+      "Markers can make observed values distinct from the connecting line.",
+      "Layout adjustments help avoid clipped labels, but inspect readability at final size.",
+      "savefig writes a chart file; choose format and resolution appropriate to the output.",
+      "DPI controls raster output resolution together with physical figure size.",
+      "plt.close(fig) prevents unused figures from accumulating during batch work.",
+      "An export may look different when scaled; inspect the actual deliverable.",
+      "Practice: Create one chart with labels, units, a useful title, and an exported image that remains readable at its intended display size."
+    ],
+    "example": {
+      "title": "Matplotlib Figures, Axes & Readable Labels worked example",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots(figsize=(6, 3))\nax.plot([1, 2, 3], [100, 120, 90], marker=\"o\", label=\"Revenue\")\nax.set(xlabel=\"Day\", ylabel=\"Revenue (currency units)\", title=\"Three-day example\")\nax.set_xticks([1, 2, 3])\nax.legend()\nfig.tight_layout()\n# Optional export: fig.savefig(\"revenue.png\", dpi=150)\nplt.show()",
+      "explanation": "Requires Matplotlib. The line connects revenue 100, 120, and 90 over days 1-3. Uncomment savefig only when you want a local exported file."
+    },
+    "questions": [
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What does plt.subplots() commonly return?",
+        "A Figure and an Axes",
+        "Two database tables",
+        "A CSV and a password",
+        "Only a list of colors",
+        "The Figure is the overall canvas and the Axes holds the plotting area and data scales."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What does ax.plot commonly draw?",
+        "A line connecting points in input order",
+        "A database join",
+        "Only a histogram",
+        "A file browser",
+        "plot draws a line by default; sort ordered x values when the question requires chronological order."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "Which method sets the vertical axis label?",
+        "ax.set_ylabel",
+        "ax.set_password",
+        "ax.set_query",
+        "ax.dropna",
+        "Axis label methods name the measures represented on the axes."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What is a legend useful for?",
+        "Identifying multiple series or encodings",
+        "Replacing all axis labels",
+        "Proving a trend is causal",
+        "Hiding missing data",
+        "Legends explain labeled series; simple charts may be clearer with direct labels."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What does marker='o' add to a line?",
+        "Point markers",
+        "A new source row",
+        "A zero baseline guarantee",
+        "A database key",
+        "Markers can make observed values distinct from the connecting line."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What does fig.tight_layout() help with?",
+        "Reducing overlap of figure elements",
+        "Cleaning source duplicates",
+        "Testing statistical significance",
+        "Encrypting exports",
+        "Layout adjustments help avoid clipped labels, but inspect readability at final size."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "Which method exports a Figure to a file?",
+        "fig.savefig",
+        "fig.read_csv",
+        "fig.groupby",
+        "fig.merge",
+        "savefig writes a chart file; choose format and resolution appropriate to the output."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What does DPI affect for a raster export?",
+        "Pixel density at a given figure size",
+        "The business metric formula",
+        "The source row count",
+        "The SQL dialect",
+        "DPI controls raster output resolution together with physical figure size."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "Why close figures in repeated batch generation?",
+        "To release figure resources",
+        "To increase revenue",
+        "To delete the dataset",
+        "To guarantee correct labels",
+        "plt.close(fig) prevents unused figures from accumulating during batch work."
+      ],
+      [
+        "Matplotlib Figures, Axes & Readable Labels",
+        "What should be checked after exporting?",
+        "Labels, clipping, and readability at intended size",
+        "Only the filename length",
+        "Only the package name",
+        "Only the folder color",
+        "An export may look different when scaled; inspect the actual deliverable."
+      ]
+    ],
+    "subjectId": "data-visualization",
+    "slug": "data-visualization-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Seaborn Distributions & Group Comparisons",
+    "summary": "Plot distributions and compare groups with explicit summaries.",
+    "duration": "20 min",
+    "objectives": [
+      "Use histograms and boxplots",
+      "Recognize automatic aggregation",
+      "Inspect sample sizes"
+    ],
+    "notes": [
+      "histplot summarizes frequencies or a chosen normalization over numeric bins.",
+      "A boxplot summarizes quartiles and spread; add raw observations when small samples make summaries misleading.",
+      "Whisker rules flag unusual observations for investigation rather than proving they are invalid.",
+      "Bin choices can hide or exaggerate patterns, so compare reasonable alternatives.",
+      "Seaborn barplot defaults to a mean estimator; specify the intended statistic explicitly.",
+      "Current Seaborn accepts errorbar=None; understand the estimator and uncertainty before changing display settings.",
+      "countplot counts observations in categorical groups rather than summing a revenue column.",
+      "Sample sizes help readers assess how much evidence supports each summary.",
+      "Plotting functions may omit missing records; disclose relevant missingness and filtering.",
+      "Groups with equal means can differ substantially in spread, shape, and sample size.",
+      "Practice: Compare a histogram and a boxplot of delivery time, reporting missing values and sample sizes for each group."
+    ],
+    "example": {
+      "title": "Seaborn Distributions & Group Comparisons worked example",
+      "code": "import pandas as pd\nimport seaborn as sns\nimport matplotlib.pyplot as plt\ndf = pd.DataFrame({\"region\": [\"North\", \"North\", \"South\", \"South\"], \"minutes\": [10, 12, 9, 20]})\nfig, ax = plt.subplots()\nsns.boxplot(data=df, x=\"region\", y=\"minutes\", ax=ax)\nax.set_title(\"Illustrative delivery times: only two observations per region\")\nplt.show()",
+      "explanation": "Requires pandas, Seaborn, and Matplotlib. This tiny illustrative sample cannot establish a reliable population comparison."
+    },
+    "questions": [
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What does sns.histplot show?",
+        "A numeric distribution across bins",
+        "Only SQL keys",
+        "A file tree",
+        "A deployment log",
+        "histplot summarizes frequencies or a chosen normalization over numeric bins."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What is a boxplot useful for?",
+        "Comparing medians and spread across groups",
+        "Showing every exact value automatically",
+        "Proving causation",
+        "Displaying a database schema",
+        "A boxplot summarizes quartiles and spread; add raw observations when small samples make summaries misleading."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "Does a boxplot point beyond a whisker prove an error?",
+        "No",
+        "Yes",
+        "Only if red",
+        "Only if rounded",
+        "Whisker rules flag unusual observations for investigation rather than proving they are invalid."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What can changing histogram bin width affect?",
+        "The apparent distribution shape",
+        "The original measurements",
+        "The source file permissions",
+        "The meaning of a database key",
+        "Bin choices can hide or exaggerate patterns, so compare reasonable alternatives."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What does sns.barplot estimate by default for numeric y?",
+        "A group mean",
+        "Always a group sum",
+        "Always a row count",
+        "The maximum ID",
+        "Seaborn barplot defaults to a mean estimator; specify the intended statistic explicitly."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "How can automatic barplot uncertainty intervals be disabled in current Seaborn?",
+        "errorbar=None",
+        "password=False",
+        "join='left'",
+        "dtype='text'",
+        "Current Seaborn accepts errorbar=None; understand the estimator and uncertainty before changing display settings."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What does sns.countplot primarily display?",
+        "Counts of category observations",
+        "Means of prices",
+        "Confidence intervals only",
+        "A regression coefficient",
+        "countplot counts observations in categorical groups rather than summing a revenue column."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "Why report group sample sizes?",
+        "A small group may produce an unstable comparison",
+        "Counts guarantee causality",
+        "They replace all units",
+        "They make every group equal",
+        "Sample sizes help readers assess how much evidence supports each summary."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What should missing values in a chart dataset prompt?",
+        "Explicit accounting of exclusions",
+        "Assuming there were no missing values",
+        "Replacing every value with zero",
+        "Deleting the chart title",
+        "Plotting functions may omit missing records; disclose relevant missingness and filtering."
+      ],
+      [
+        "Seaborn Distributions & Group Comparisons",
+        "What is a risk of showing only group means?",
+        "Different distributions may be hidden",
+        "Every raw value becomes visible",
+        "All outliers are explained",
+        "Causality is established",
+        "Groups with equal means can differ substantially in spread, shape, and sample size."
+      ]
+    ],
+    "subjectId": "data-visualization",
+    "slug": "data-visualization-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Time Series, Scatter Plots & Honest Scales",
+    "summary": "Show trends and associations without visual distortion.",
+    "duration": "20 min",
+    "objectives": [
+      "Sort time values",
+      "Distinguish missing from zero",
+      "Use meaningful scales"
+    ],
+    "notes": [
+      "Chronological order and date parsing are necessary for a meaningful time sequence.",
+      "Missing data may mean no observation or a failed load; zero is a known measured amount.",
+      "Truncating a bar axis can exaggerate differences because readers compare lengths.",
+      "Line charts encode position and trend; a restricted scale can be useful when clearly labeled and not misleading.",
+      "A log scale emphasizes ratios; ordinary logarithms are undefined for zero and negative values.",
+      "An observed association may reflect confounding, selection, or chance.",
+      "Annotations can clarify events affecting the observations without changing the source values.",
+      "Dual axes can imply patterns through scaling; prefer simpler alternatives when possible.",
+      "Period length, holidays, coverage, and seasonality can affect time-based comparisons.",
+      "Smoothing can hide short-term variation and introduces choices such as window length and trailing versus centered alignment.",
+      "Practice: Create a time-series chart with a missing day; explain why missing revenue must not automatically become zero."
+    ],
+    "example": {
+      "title": "Time Series, Scatter Plots & Honest Scales worked example",
+      "code": "import matplotlib.pyplot as plt\nfig, axes = plt.subplots(1, 2, figsize=(8, 3))\naxes[0].plot([1, 2, 3], [100, 120, 90], marker=\"o\")\naxes[0].set(xlabel=\"Day\", ylabel=\"Revenue\", title=\"Ordered observations\")\naxes[1].scatter([10, 20, 30], [8, 6, 4])\naxes[1].set(xlabel=\"Price\", ylabel=\"Units sold\", title=\"Association, not proof of cause\")\nfig.tight_layout()\nplt.show()",
+      "explanation": "Requires Matplotlib. The scatter example has three observations only and cannot establish a causal price effect."
+    },
+    "questions": [
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "What should happen before connecting daily observations with a line?",
+        "Sort and verify dates",
+        "Shuffle all dates",
+        "Sort by chart color",
+        "Remove the date field",
+        "Chronological order and date parsing are necessary for a meaningful time sequence."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "Does missing daily revenue necessarily mean zero sales?",
+        "No",
+        "Yes",
+        "Only on weekends",
+        "Only in a line chart",
+        "Missing data may mean no observation or a failed load; zero is a known measured amount."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "Why are bar-chart value axes usually started at zero?",
+        "Bar length encodes magnitude",
+        "All lines must also start at zero",
+        "It proves the data are clean",
+        "It prevents missing values",
+        "Truncating a bar axis can exaggerate differences because readers compare lengths."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "Can a line chart ever use a nonzero baseline?",
+        "Yes, with a clear scale and context",
+        "No under any circumstances",
+        "Only without labels",
+        "Only for categories",
+        "Line charts encode position and trend; a restricted scale can be useful when clearly labeled and not misleading."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "What is a logarithmic scale useful for?",
+        "Multiplicative changes across wide positive ranges",
+        "Showing zero on an ordinary log axis",
+        "Hiding labels",
+        "Summing categories",
+        "A log scale emphasizes ratios; ordinary logarithms are undefined for zero and negative values."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "Does a scatter trend establish causation?",
+        "No",
+        "Yes always",
+        "Only with a trend line",
+        "Only with three points",
+        "An observed association may reflect confounding, selection, or chance."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "Why annotate a known data outage?",
+        "To explain a potentially misleading gap",
+        "To guarantee the trend continues",
+        "To fill every gap with zero",
+        "To hide missing records",
+        "Annotations can clarify events affecting the observations without changing the source values."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "What is a risk of two independently scaled y axes?",
+        "Apparent relationships can depend on scale choices",
+        "Both axes always use identical units",
+        "It guarantees correlation",
+        "It removes the need for legends",
+        "Dual axes can imply patterns through scaling; prefer simpler alternatives when possible."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "Why compare equivalent time periods?",
+        "Unequal exposure can distort totals",
+        "All months have equal days",
+        "It automatically removes seasonality",
+        "It ensures random sampling",
+        "Period length, holidays, coverage, and seasonality can affect time-based comparisons."
+      ],
+      [
+        "Time Series, Scatter Plots & Honest Scales",
+        "What should a moving average label disclose?",
+        "Its window and method",
+        "Only its color",
+        "Only the chart number",
+        "A database password",
+        "Smoothing can hide short-term variation and introduces choices such as window length and trailing versus centered alignment."
+      ]
+    ],
+    "subjectId": "data-visualization",
+    "slug": "data-visualization-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Accessible Charts & Insight Communication",
+    "summary": "Present evidence with limitations and clear next steps.",
+    "duration": "20 min",
+    "objectives": [
+      "Use accessible encodings",
+      "Write evidence-based takeaways",
+      "Review chart integrity"
+    ],
+    "notes": [
+      "Use labels, position, shapes, or patterns so information remains understandable without color discrimination.",
+      "Sufficient contrast and sensible text size improve readability across displays and users.",
+      "A useful description communicates the main comparison and important context to readers who cannot see the graphic.",
+      "Describe the observed result and scope without turning an association into a universal prediction.",
+      "Readers need scope and provenance to judge what the chart supports.",
+      "Stable ordering helps readers track the same groups across views.",
+      "Unnecessary 3D effects and visual clutter can make quantitative comparisons harder.",
+      "Validate calculations and interpretation as well as appearance before sharing.",
+      "Recommendations should follow the available evidence and acknowledge what remains uncertain.",
+      "Static images hide interactive state unless the relevant filters and scope are disclosed.",
+      "Practice: Write a three-sentence insight: observed result, relevant caveat, and an evidence-supported next action; add a text description of the chart."
+    ],
+    "example": {
+      "title": "Accessible Charts & Insight Communication worked example",
+      "code": "import matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.barh([\"North\", \"South\"], [120, 30], color=[\"#2463a6\", \"#d17819\"])\nax.set(xlabel=\"Revenue (currency units)\", title=\"Example: North revenue is higher in this sample\")\nax.set_xlim(0, 150)\nfor row, value in enumerate([120, 30]):\n    ax.text(value + 2, row, str(value), va=\"center\")\nfig.tight_layout()\nplt.show()",
+      "explanation": "Requires Matplotlib. Category labels and printed values communicate the comparison without relying on color alone."
+    },
+    "questions": [
+      [
+        "Accessible Charts & Insight Communication",
+        "Why avoid relying on color alone?",
+        "Some readers cannot distinguish the colors",
+        "All color is forbidden",
+        "Labels make values incorrect",
+        "Charts cannot contain numbers",
+        "Use labels, position, shapes, or patterns so information remains understandable without color discrimination."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What should chart text contrast support?",
+        "Readable labels against the background",
+        "A hidden source",
+        "Unlabeled axes",
+        "Automatic source validation",
+        "Sufficient contrast and sensible text size improve readability across displays and users."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What should a text alternative describe?",
+        "The chart purpose and key evidence",
+        "Only the image filename",
+        "Only the color codes",
+        "Every font installed",
+        "A useful description communicates the main comparison and important context to readers who cannot see the graphic."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "Which takeaway is appropriately limited?",
+        "North had higher recorded revenue in this sample",
+        "North will always outperform",
+        "The chart proves the cause",
+        "All future sales are known",
+        "Describe the observed result and scope without turning an association into a universal prediction."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What belongs beside an important chart?",
+        "Source, period, units, and relevant caveats",
+        "Only a company logo",
+        "An unexplained ranking",
+        "An invisible filter",
+        "Readers need scope and provenance to judge what the chart supports."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "Why keep category order consistent across related charts?",
+        "To reduce comparison effort",
+        "To guarantee equal values",
+        "To eliminate all nulls",
+        "To remove axis labels",
+        "Stable ordering helps readers track the same groups across views."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What is a risk of excessive decoration?",
+        "It can obscure the actual comparison",
+        "It improves every decision",
+        "It replaces source validation",
+        "It proves significance",
+        "Unnecessary 3D effects and visual clutter can make quantitative comparisons harder."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What should a dashboard review include?",
+        "Metric definitions, filters, totals, and accessibility",
+        "Only matching colors",
+        "Only the number of pages",
+        "Only the logo placement",
+        "Validate calculations and interpretation as well as appearance before sharing."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What makes a proposed action defensible?",
+        "A link to evidence, uncertainty, and decision context",
+        "A dramatic title alone",
+        "A preferred conclusion before analysis",
+        "The largest font",
+        "Recommendations should follow the available evidence and acknowledge what remains uncertain."
+      ],
+      [
+        "Accessible Charts & Insight Communication",
+        "What should accompany a filtered screenshot?",
+        "The active filters and reporting period",
+        "Only the export format",
+        "No explanation",
+        "A different denominator",
+        "Static images hide interactive state unless the relevant filters and scope are disclosed."
+      ]
+    ],
+    "subjectId": "data-visualization",
+    "slug": "data-visualization-lesson-5",
+    "order": 5
+  }
+]

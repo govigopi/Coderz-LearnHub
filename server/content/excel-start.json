@@ -1,0 +1,228 @@
+{
+  "slug": "ms-excel-workbooks-and-cells",
+  "title": "Workbooks, Worksheets & Cells",
+  "duration": "18 min",
+  "summary": "Understand the spreadsheet grid, enter data, and save your first workbook.",
+  "objectives": [
+    "Distinguish a workbook from a worksheet",
+    "Read cell addresses and ranges",
+    "Enter data and save an .xlsx workbook"
+  ],
+  "notes": [
+    "Microsoft Excel is a spreadsheet application for organizing data, calculating results, and creating charts. These lessons focus on common Windows desktop commands; web and Mac menus can differ.",
+    "A workbook is an Excel file that can contain several worksheets. A worksheet is a grid of rows and columns. Sheet tabs let you move between worksheets in the same workbook.",
+    "In the standard A1 reference style used here, columns use letters and rows use numbers. B3 means column B, row 3. A cell is the intersection of a row and column.",
+    "A range is a group of cells. A1:C3 identifies the rectangle from A1 through C3, including both endpoints; it contains nine cells.",
+    "Click a cell to make it active, then enter text, a number, or a formula. The formula bar shows or lets you edit the active cell content. Check the active cell before typing over data.",
+    "Use clear column headers such as Item, Quantity, and Unit Price. Keep one record per row and one type of information per column so later sorting and calculation are easier.",
+    "Use Save or Ctrl+S and choose a meaningful filename and location. Keep an editable .xlsx copy. CSV is a text format and does not preserve a whole workbook with multiple sheets, formatting, and all workbook features.",
+    "Practice: create a blank workbook, rename a sheet Supplies, enter Item, Quantity, and Unit Price as headers in A1:C1, add three sample items in rows 2-4, and save supplies.xlsx."
+  ],
+  "example": {
+    "title": "A simple supplies sheet",
+    "code": "A1: Item     B1: Quantity  C1: Unit Price\nA2: Notebook B2: 2         C2: 50\nA3: Pen      B3: 3         C3: 10\nA4: Folder   B4: 1         C4: 20",
+    "explanation": "Enter each value in its indicated cell. Use numbers for quantities and prices, not numbers mixed with labels."
+  },
+  "questions": [
+    [
+      "Purpose",
+      "Excel is mainly what kind of application?",
+      "A spreadsheet application",
+      "A video editor",
+      "A physical input device",
+      "Only a text printer"
+    ],
+    [
+      "Workbook",
+      "What is a workbook?",
+      "An Excel file containing worksheets",
+      "Only one cell",
+      "A printer tray",
+      "A keyboard shortcut"
+    ],
+    [
+      "Worksheet",
+      "What is a worksheet?",
+      "A grid of rows and columns",
+      "Only a file extension",
+      "A physical disk",
+      "An audio file"
+    ],
+    [
+      "Sheets",
+      "What helps switch between worksheets?",
+      "Sheet tabs",
+      "Only the power button",
+      "Only column width",
+      "Only the printer dialog"
+    ],
+    [
+      "Columns",
+      "In A1 reference style, columns are identified by what?",
+      "Letters",
+      "Only dates",
+      "Only colors",
+      "Paragraph numbers"
+    ],
+    [
+      "Rows",
+      "In A1 reference style, rows are identified by what?",
+      "Numbers",
+      "Only letters",
+      "Only colors",
+      "Filenames"
+    ],
+    [
+      "Cells",
+      "What is a cell?",
+      "The intersection of a row and column",
+      "An entire printer",
+      "Only a sheet tab",
+      "Only a file icon"
+    ],
+    [
+      "Address",
+      "What does B3 identify?",
+      "Column B, row 3",
+      "Column 3, row B",
+      "The third workbook",
+      "A chart title"
+    ],
+    [
+      "Address",
+      "Which address means column C, row 4?",
+      "C4",
+      "4C",
+      "C:4",
+      "Sheet4 only"
+    ],
+    [
+      "Range",
+      "What does A1:C3 describe?",
+      "A rectangle from A1 through C3",
+      "Only cells A1 and C3",
+      "Only column D",
+      "Only row 4"
+    ],
+    [
+      "Range",
+      "How many cells are in A1:C3?",
+      "Nine",
+      "Three",
+      "Six",
+      "Twelve"
+    ],
+    [
+      "Range",
+      "Does A1:C3 include C3?",
+      "Yes",
+      "No",
+      "Only when printed",
+      "Only in a CSV file"
+    ],
+    [
+      "Active cell",
+      "What should you check before typing?",
+      "Which cell is active",
+      "Only the mouse color",
+      "Only printer toner",
+      "Only the window title"
+    ],
+    [
+      "Content",
+      "What can a cell contain?",
+      "Text, a number, or a formula",
+      "Only pictures in every case",
+      "Only passwords",
+      "Only paragraph styles"
+    ],
+    [
+      "Formula bar",
+      "What does the formula bar help display or edit?",
+      "Active cell content",
+      "Only printer paper size",
+      "Only the desktop wallpaper",
+      "Only a workbook icon"
+    ],
+    [
+      "Headers",
+      "Which is a useful column heading?",
+      "Quantity",
+      "An unrelated password",
+      "A blank header for every column",
+      "A random system command"
+    ],
+    [
+      "Records",
+      "How should a simple list organize records?",
+      "One record per row",
+      "All records in a single title",
+      "One workbook per letter",
+      "Only in chart legends"
+    ],
+    [
+      "Columns",
+      "A useful data column should contain what?",
+      "One type of information",
+      "Unrelated information in every cell",
+      "Only mixed private passwords",
+      "Only empty cells"
+    ],
+    [
+      "Saving",
+      "Which shortcut saves in Windows desktop Excel?",
+      "Ctrl+S",
+      "Ctrl+P",
+      "Ctrl+F",
+      "Ctrl+H"
+    ],
+    [
+      "Format",
+      "Which is an editable modern Excel workbook format?",
+      ".xlsx",
+      ".docx",
+      ".mp3",
+      ".jpg"
+    ],
+    [
+      "CSV",
+      "Does CSV preserve a multi-sheet formatted workbook completely?",
+      "No",
+      "Yes, always",
+      "Only if renamed .xlsx",
+      "Only if printed"
+    ],
+    [
+      "Practice",
+      "What is the practice sheet called?",
+      "Supplies",
+      "Passwords",
+      "System",
+      "Video"
+    ],
+    [
+      "Practice",
+      "What filename is used for the exercise?",
+      "supplies.xlsx",
+      "supplies.mp3",
+      "driver.dll",
+      "image.jpg"
+    ],
+    [
+      "Practice",
+      "Which cell contains the Quantity header?",
+      "B1",
+      "A2",
+      "C4",
+      "D5"
+    ],
+    [
+      "Verification",
+      "After saving, what is useful to verify?",
+      "The filename, location, and reopened content",
+      "Only screen brightness",
+      "Only the speaker brand",
+      "Only the mouse speed"
+    ]
+  ]
+}

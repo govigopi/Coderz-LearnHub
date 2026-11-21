@@ -1,0 +1,6 @@
+module.exports = [
+ {id:"core",title:"Core Learning",description:"Your existing computer, office, language, and database courses.",subjectIds:["python","computer-basics","notepad","ms-word","ms-excel","c","cpp","java","mysql"]},
+ {id:"full-stack",title:"Full Stack Development",description:"Learn frontend, backend, and databases through ten subjects. MySQL shares the existing course and progress.",subjectIds:["html","css","javascript","react","mysql","mongodb","springboot","express","nodejs","django"]},
+ {id:"data-analyst",title:"Data Analyst",description:"Analyze data with spreadsheets, SQL, Python, statistics, visualization, and projects. Python, Excel, and MySQL share your existing progress.",subjectIds:["ms-excel","mysql","python","statistics","advanced-excel","numpy-pandas","data-visualization","power-bi","sql-analytics","analysis-projects"]},
+ {id:"data-science",title:"Data Science",description:"Build on Python, SQL, statistics, and visualization to learn feature engineering, machine learning, evaluation, and reproducible projects. Foundation courses share your existing progress.",subjectIds:["python","mysql","statistics","numpy-pandas","data-visualization","science-math","feature-engineering","machine-learning","model-evaluation","science-projects"]}
+];

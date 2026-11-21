@@ -1,0 +1,228 @@
+{
+  "slug": "cpp-classes",
+  "title": "Classes & Objects",
+  "duration": "25 min",
+  "summary": "Model a small object with state and member functions.",
+  "objectives": [
+    "Define a class",
+    "Initialize state through a constructor",
+    "Use access control and member functions"
+  ],
+  "notes": [
+    "A class defines a type combining state and behavior. An object is an instance of that type; different objects can hold different state.",
+    "Class definitions end with a semicolon. In a class, members are private by default. Use public: to expose the intended interface.",
+    "A constructor has the class name and no return type. It initializes a new object. Member initializer lists initialize fields before the constructor body runs.",
+    "Call a public member function with object.function(). Private members are not directly accessible from unrelated code; expose deliberate operations instead.",
+    "A const member function promises not to change ordinary data members through that object. It is useful for read-only operations such as returning a score.",
+    "Objects with automatic storage are destroyed when their scope ends. Prefer ordinary scoped objects and standard containers here rather than manual new/delete.",
+    "Practice: create a Student class with a private score, a constructor, and a public const getter. Make two objects and verify their independent scores."
+  ],
+  "example": {
+    "title": "Classes & Objects worked example",
+    "code": "#include <iostream>\nclass Student {\n    int score;\npublic:\n    explicit Student(int value) : score{value} {}\n    int getScore() const { return score; }\n};\nint main() {\n    Student first{84};\n    Student second{91};\n    std::cout << first.getScore() << \"\\n\" << second.getScore() << \"\\n\";\n    return 0;\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\n84\n91\n"
+  },
+  "expectedOutput": "84\n91\n",
+  "questions": [
+    [
+      "Classes",
+      "What does a class define?",
+      "A type combining state and behavior",
+      "Only a source filename",
+      "Only a loop",
+      "Only a printer setting"
+    ],
+    [
+      "Objects",
+      "What is an object?",
+      "An instance of a type",
+      "Only a header",
+      "Only a comment",
+      "Only a return value always"
+    ],
+    [
+      "State",
+      "Can two Student objects have different scores?",
+      "Yes",
+      "No always",
+      "Only if stored in different programs",
+      "Only if both are global"
+    ],
+    [
+      "Syntax",
+      "What follows a class definition?",
+      "Semicolon",
+      "Only a colon",
+      "Only a comma",
+      "Only a newline"
+    ],
+    [
+      "Access",
+      "What is the default access for class members?",
+      "private",
+      "public",
+      "protected always",
+      "global"
+    ],
+    [
+      "Access",
+      "Which exposes the intended interface?",
+      "public:",
+      "private always",
+      "return:",
+      "include:"
+    ],
+    [
+      "Constructors",
+      "What is a constructor named?",
+      "The class name",
+      "Always main",
+      "Always create",
+      "Always int"
+    ],
+    [
+      "Constructors",
+      "Does a constructor declare a return type?",
+      "No",
+      "Yes always int",
+      "Yes always void",
+      "Yes always bool"
+    ],
+    [
+      "Initialization",
+      "What is the initializer list used for?",
+      "Initializing members before the body",
+      "Only printing",
+      "Only sorting",
+      "Only declaring headers"
+    ],
+    [
+      "Calls",
+      "How do you call a member on object first?",
+      "first.getScore()",
+      "getScore:first",
+      "first::new always",
+      "def first"
+    ],
+    [
+      "Encapsulation",
+      "Can unrelated code directly access the private score?",
+      "No",
+      "Yes always",
+      "Only if it knows the variable name",
+      "Only when printing"
+    ],
+    [
+      "Encapsulation",
+      "Why keep state private?",
+      "Control how other code accesses or changes it",
+      "To prevent every method call",
+      "To force global variables",
+      "To remove all state"
+    ],
+    [
+      "const methods",
+      "What does getScore() const indicate?",
+      "A read-only member operation for ordinary fields",
+      "A required mutation",
+      "A constructor",
+      "A global function"
+    ],
+    [
+      "Example",
+      "What does first.getScore() return?",
+      "84",
+      "91",
+      "0",
+      "1"
+    ],
+    [
+      "Example",
+      "What does second.getScore() return?",
+      "91",
+      "84",
+      "0",
+      "1"
+    ],
+    [
+      "Independence",
+      "Does creating second change first's score in the example?",
+      "No",
+      "Yes always",
+      "Only if both have the same class",
+      "Only when printed"
+    ],
+    [
+      "Scope",
+      "When is a normal automatic object destroyed?",
+      "When its scope ends",
+      "Only after manual delete always",
+      "Only before construction",
+      "Only if printed"
+    ],
+    [
+      "Style",
+      "What allocation style is used for these objects?",
+      "Ordinary scoped objects",
+      "Manual new/delete everywhere",
+      "Only global raw pointers",
+      "Only malloc"
+    ],
+    [
+      "Fields",
+      "Which member stores the score?",
+      "int score",
+      "public:",
+      "main",
+      "iostream"
+    ],
+    [
+      "Methods",
+      "Which member reads the score?",
+      "getScore",
+      "The source extension",
+      "An unrelated loop",
+      "A filename"
+    ],
+    [
+      "Constructors",
+      "What initializes first's score?",
+      "Student first{84}",
+      "Only printing first",
+      "Only include iostream",
+      "return 0"
+    ],
+    [
+      "Interface",
+      "Which is part of the public interface here?",
+      "getScore",
+      "Direct external access to score",
+      "Every private field",
+      "The source filename"
+    ],
+    [
+      "Objects",
+      "How many Student instances are created in main?",
+      "Two",
+      "One",
+      "Three",
+      "Zero"
+    ],
+    [
+      "Safety",
+      "Is manual delete needed for first in this example?",
+      "No",
+      "Yes always",
+      "Only for int fields",
+      "Only if the score is 84"
+    ],
+    [
+      "Practice",
+      "What should the two-object exercise verify?",
+      "Independent object state",
+      "Only filename changes",
+      "Only comments",
+      "Only window size"
+    ]
+  ]
+}

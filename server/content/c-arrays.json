@@ -1,0 +1,229 @@
+{
+  "slug": "c-arrays-strings-and-pointers",
+  "title": "Arrays, Strings & Pointers",
+  "duration": "25 min",
+  "summary": "Work with indexed collections, null-terminated strings, and simple valid pointers.",
+  "objectives": [
+    "Access array elements within bounds",
+    "Recognize a null-terminated C string",
+    "Use address-of and dereference with a valid pointer"
+  ],
+  "notes": [
+    "An array stores a fixed number of elements of one element type. int values[3] = {1, 2, 3}; creates three int elements. Indexing begins at zero, so valid indexes here are 0, 1, and 2.",
+    "Use values[i] to access an element. A loop condition i < 3 keeps the example indexes in range. C does not provide automatic bounds checking for ordinary array indexing; out-of-bounds access is not a valid way to extend the array.",
+    "A C string is a sequence of characters ending with a null character, written as \\0 in an escape. char name[] = \"Asha\"; stores four visible characters and the terminating null, so its array has five char elements.",
+    "Use %s to print a valid null-terminated string. Include <string.h> for strlen and strcmp. strlen excludes the terminating null and returns size_t; use %zu to print that size in C11.",
+    "For strings, == compares pointer values in typical pointer expressions, not the contents. strcmp compares valid strings and returns zero when their contents are equal. Do not modify a string literal; a writable char array is a different object.",
+    "A pointer stores an address. int *p = &x; makes p point to the int object x. & obtains an object address and *p accesses the pointed-to object. The pointer must be valid before dereferencing.",
+    "If int x = 5; int *p = &x; then *p = 7; changes x to 7. Do not dereference an uninitialized or null pointer. Buffer capacity must include room for a string terminator when storing a string.",
+    "Practice: sum a three-element int array using an in-bounds loop. Create a writable char name array, print its string length, and use a pointer to read its own initialized int object. Expected sample sum: 6."
+  ],
+  "example": {
+    "title": "Use an array, string, and valid pointer",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    int values[3] = {1, 2, 3};\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        total += values[i];\n    }\n    char name[] = \"Asha\";\n    int *first = &values[0];\n    printf(\"Total: %d\\nName: %s\\nLength: %zu\\nFirst: %d\\n\", total, name, strlen(name), *first);\n    return 0;\n}\n",
+    "explanation": "The sum is 6, the name is Asha, strlen is 4, and the pointer reads the first element 1. The array also has room for the string terminator."
+  },
+  "expectedOutput": "Total: 6\nName: Asha\nLength: 4\nFirst: 1\n",
+  "questions": [
+    [
+      "Arrays",
+      "What does int values[3] declare?",
+      "An array of three int elements",
+      "One int with value 3",
+      "A string of any length",
+      "Three functions"
+    ],
+    [
+      "Indexes",
+      "What is the first valid index of a C array?",
+      "0",
+      "1",
+      "-1",
+      "The array length"
+    ],
+    [
+      "Bounds",
+      "For int values[3], which indexes are valid?",
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3",
+      "Only 3"
+    ],
+    [
+      "Elements",
+      "For int values[3]={1,2,3}, what is values[0]?",
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    [
+      "Elements",
+      "For that array, what is values[2]?",
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    [
+      "Bounds",
+      "Which loop test fits indexes starting at 0 for a three-element array?",
+      "i < 3",
+      "i <= 3",
+      "i < 4",
+      "i >= 3"
+    ],
+    [
+      "Safety",
+      "Does ordinary C array indexing automatically check bounds?",
+      "No",
+      "Yes, always",
+      "Only when the array name is short",
+      "Only for int"
+    ],
+    [
+      "Bounds",
+      "What should you do with values[3] for a three-element array?",
+      "Avoid accessing it; it is outside the valid elements",
+      "Treat it as the third element",
+      "Assume it creates a new element",
+      "Assume it always reads zero"
+    ],
+    [
+      "Strings",
+      "What terminates a C string?",
+      "A null character",
+      "A mandatory space",
+      "An exclamation mark",
+      "A filename extension"
+    ],
+    [
+      "Strings",
+      "How many char elements are in char name[]=\"Asha\"?",
+      "5",
+      "4",
+      "3",
+      "8"
+    ],
+    [
+      "strlen",
+      "What is strlen(\"Asha\")?",
+      "4",
+      "5",
+      "3",
+      "0"
+    ],
+    [
+      "Header",
+      "Which header declares strlen and strcmp?",
+      "string.h",
+      "stdio.txt",
+      "array.xlsx",
+      "pointer.c always"
+    ],
+    [
+      "Formats",
+      "Which printf format prints a valid C string?",
+      "%s",
+      "%d",
+      "%f",
+      "%p"
+    ],
+    [
+      "Formats",
+      "Which C11 printf format matches size_t from strlen?",
+      "%zu",
+      "%d",
+      "%f",
+      "%c"
+    ],
+    [
+      "Comparison",
+      "Which function compares C string contents?",
+      "strcmp",
+      "strlen",
+      "printf only",
+      "main only"
+    ],
+    [
+      "Comparison",
+      "What does strcmp return when valid string contents are equal?",
+      "0",
+      "1 always",
+      "The string length always",
+      "A pointer always"
+    ],
+    [
+      "Comparison",
+      "Does == on string pointers compare the characters automatically?",
+      "No",
+      "Yes, always",
+      "Only if both are short",
+      "Only after printf"
+    ],
+    [
+      "Literals",
+      "May a program modify a string literal?",
+      "No; use a writable array for editable characters",
+      "Yes, always",
+      "Only with a shorter replacement",
+      "Only when it has four letters"
+    ],
+    [
+      "Pointers",
+      "What does a pointer store?",
+      "An address",
+      "Only a filename",
+      "Only a string length",
+      "Only a loop count"
+    ],
+    [
+      "Address",
+      "Which expression obtains the address of x?",
+      "&x",
+      "x&",
+      "@x",
+      "address:x"
+    ],
+    [
+      "Dereference",
+      "If p points to a valid int, what does *p access?",
+      "The pointed-to int object",
+      "The source filename",
+      "A new array always",
+      "Only a string terminator"
+    ],
+    [
+      "Pointers",
+      "Which initializes p to point to int x?",
+      "int *p = &x;",
+      "int p = *x;",
+      "pointer p: x",
+      "int *p = x;"
+    ],
+    [
+      "Updates",
+      "After int x=5; int *p=&x; *p=7; what is x?",
+      "7",
+      "5",
+      "0",
+      "An unknown value in this valid example"
+    ],
+    [
+      "Capacity",
+      "What room is needed to store four visible characters as a C string?",
+      "At least five char elements including the null",
+      "Exactly four with no null",
+      "Only one element",
+      "No storage"
+    ],
+    [
+      "Safety",
+      "Which pointer is safe to dereference in the example?",
+      "One initialized to an existing valid int object",
+      "An uninitialized pointer",
+      "A null pointer",
+      "A pointer guessed from a random number"
+    ]
+  ]
+}

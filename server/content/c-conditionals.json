@@ -1,0 +1,229 @@
+{
+  "slug": "c-operators-and-conditionals",
+  "title": "Operators & Conditionals",
+  "duration": "22 min",
+  "summary": "Calculate with values and choose branches using conditions.",
+  "objectives": [
+    "Use arithmetic and comparison operators",
+    "Distinguish assignment from equality",
+    "Write if/else and combine conditions"
+  ],
+  "notes": [
+    "Arithmetic uses +, -, *, /, and % for integer remainder. For positive integers, 7 / 2 is 3 and 7 % 2 is 1. Integer division truncates toward zero; 7.0 / 2 produces 3.5.",
+    "Multiplication, division, and remainder bind more tightly than addition and subtraction. Parentheses make the intended grouping clear: 2 + 3 * 4 is 14, while (2 + 3) * 4 is 20.",
+    "= assigns a value; == compares equality. Other comparisons include !=, <, <=, >, and >=. A comparison yields 0 for false or 1 for true.",
+    "Conditions treat zero as false and nonzero as true. if (condition) selects its block when true; else is the fallback. Use braces to keep intended statement groups clear.",
+    "Use && for logical AND, || for logical OR, and ! for logical NOT. && and || short-circuit, so their right operand is evaluated only when needed.",
+    "An if/else if/else chain chooses the first matching branch; separate if statements can each run. Put more restrictive tests first when their ranges overlap.",
+    "For an even number test with an integer n, n % 2 == 0 checks whether the remainder is zero. Avoid integer division by zero and signed integer overflow; do not guess a numeric output for undefined behavior.",
+    "Practice: initialize an integer score, print Distinction for scores at least 90, Pass for scores at least 80, and Retake otherwise. Try 79, 80, and 90."
+  ],
+  "example": {
+    "title": "Choose the correct result label",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int score = 84;\n    if (score >= 90) {\n        printf(\"Distinction\\n\");\n    } else if (score >= 80) {\n        printf(\"Pass\\n\");\n    } else {\n        printf(\"Retake\\n\");\n    }\n    return 0;\n}\n",
+    "explanation": "The first test is false and the second is true, so the program prints Pass."
+  },
+  "expectedOutput": "Pass\n",
+  "questions": [
+    [
+      "Integer division",
+      "For integer operands, what is 7 / 2?",
+      "3",
+      "3.5",
+      "4",
+      "1"
+    ],
+    [
+      "Remainder",
+      "What is 7 % 2?",
+      "1",
+      "3",
+      "3.5",
+      "0"
+    ],
+    [
+      "Floating division",
+      "What is 7.0 / 2?",
+      "3.5",
+      "3",
+      "4",
+      "1"
+    ],
+    [
+      "Order",
+      "What is 2 + 3 * 4?",
+      "14",
+      "20",
+      "24",
+      "9"
+    ],
+    [
+      "Parentheses",
+      "What is (2 + 3) * 4?",
+      "20",
+      "14",
+      "24",
+      "9"
+    ],
+    [
+      "Operators",
+      "Which operator multiplies values?",
+      "*",
+      "x always",
+      ":",
+      "**"
+    ],
+    [
+      "Assignment",
+      "What does x = 5; do?",
+      "Assigns 5 to x",
+      "Compares x to 5",
+      "Prints 5",
+      "Creates a loop"
+    ],
+    [
+      "Equality",
+      "Which tests equality?",
+      "==",
+      "=",
+      "!=",
+      ":="
+    ],
+    [
+      "Comparison",
+      "Which means not equal?",
+      "!=",
+      "==",
+      "<=",
+      "&&"
+    ],
+    [
+      "Comparison",
+      "Which tests score is at least 80?",
+      "score >= 80",
+      "score > 80",
+      "score = 80",
+      "score <= 80"
+    ],
+    [
+      "Comparison",
+      "What is the value of 5 == 5?",
+      "1",
+      "0",
+      "5",
+      "Undefined in every case"
+    ],
+    [
+      "Comparison",
+      "What is the value of 5 < 2?",
+      "0",
+      "1",
+      "5",
+      "2"
+    ],
+    [
+      "Conditions",
+      "Which value is false in a C condition?",
+      "0",
+      "1",
+      "-1",
+      "2"
+    ],
+    [
+      "Conditions",
+      "Which value is true in a C condition?",
+      "Any nonzero value",
+      "Only zero",
+      "Only the word true without a declaration in C11",
+      "Only a string name"
+    ],
+    [
+      "Branches",
+      "When does an if block run?",
+      "When its condition is nonzero",
+      "Only when its condition is zero",
+      "Always before main",
+      "Only after return"
+    ],
+    [
+      "Branches",
+      "What is else used for?",
+      "A fallback when the if condition is false",
+      "A mandatory loop update",
+      "A header include",
+      "A function prototype"
+    ],
+    [
+      "Logical AND",
+      "Which is logical AND?",
+      "&&",
+      "||",
+      "!",
+      "=="
+    ],
+    [
+      "Logical OR",
+      "Which is logical OR?",
+      "||",
+      "&&",
+      "!",
+      "!="
+    ],
+    [
+      "Logical NOT",
+      "Which is logical NOT?",
+      "!",
+      "||",
+      "&&",
+      "%"
+    ],
+    [
+      "Short-circuit",
+      "What is true about && and ||?",
+      "They can skip evaluating the right operand",
+      "They always evaluate both operands",
+      "They are only assignment operators",
+      "They print results automatically"
+    ],
+    [
+      "Even numbers",
+      "Which tests whether integer n is even?",
+      "n % 2 == 0",
+      "n / 2 == 0",
+      "n = 2",
+      "n + 2 == 0"
+    ],
+    [
+      "Branch order",
+      "An if/else if chain runs which matching branch?",
+      "The first matching branch",
+      "Every matching branch",
+      "Only the last branch always",
+      "No branch when true"
+    ],
+    [
+      "Example",
+      "For score 84 in the worked example, what is printed?",
+      "Pass",
+      "Distinction",
+      "Retake",
+      "84 only"
+    ],
+    [
+      "Example",
+      "For score 79 in the same example, what is printed?",
+      "Retake",
+      "Pass",
+      "Distinction",
+      "Nothing"
+    ],
+    [
+      "Undefined behavior",
+      "What should you do with integer division by zero?",
+      "Avoid it; do not assume a defined numeric result",
+      "Assume the result is zero",
+      "Assume the result is one",
+      "Assume it always prints infinity"
+    ]
+  ]
+}

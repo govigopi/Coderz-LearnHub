@@ -1,0 +1,228 @@
+{
+  "slug": "ms-excel-entry-and-formatting",
+  "title": "Data Entry & Formatting",
+  "duration": "18 min",
+  "summary": "Enter reliable values and make the worksheet readable without changing what numbers mean.",
+  "objectives": [
+    "Edit and copy cell data",
+    "Apply sensible number formats",
+    "Adjust column width and text display"
+  ],
+  "notes": [
+    "Enter plain numbers for quantities and amounts. Keep labels such as Quantity in headers rather than typing units into every numeric cell. Check that numeric values are not accidentally stored as text.",
+    "Select a cell and edit its contents in the cell or formula bar. Copy and paste duplicate content; Cut and paste move it. Check the destination so you do not overwrite existing work.",
+    "Use bold headers, clear alignment, and restrained borders to make a simple sheet readable. Formatting is not a substitute for accurate values and meaningful headings.",
+    "Number formats control how values are displayed, for example as numbers, currency, dates, or percentages. Ordinary number formatting does not itself change the stored numeric value.",
+    "For a percentage, enter 25% or enter 0.25 and apply Percentage format. Applying Percentage format to an already-entered value of 25 displays 2500%, not 25%.",
+    "Reducing displayed decimal places is not the same as rounding the stored value used by calculations. Inspect the formula bar and use an appropriate rounding formula when the calculation itself must be rounded.",
+    "Adjust column width to see long labels or values. Wrap Text displays long text on multiple lines inside a cell. A ##### display can mean a numeric or date value does not fit; inspect the value and width before assuming data was deleted.",
+    "Practice: format Supplies headers in bold, widen the Item column, keep Quantity as numbers, and format Unit Price as currency. In a separate cell, enter 0.25 and display it as 25%. Save a copy."
+  ],
+  "example": {
+    "title": "Stored value versus display",
+    "code": "Stored value: 0.25  | Percentage display: 25%\nStored value: 25    | Percentage display: 2500%\nStored value: 12.345 | Display with 2 decimal places: 12.35",
+    "explanation": "The first two rows show why the value matters. Showing 12.35 does not by itself replace the underlying 12.345."
+  },
+  "questions": [
+    [
+      "Data",
+      "How should a quantity be entered for easy calculation?",
+      "As a numeric value",
+      "As a sentence in every cell",
+      "Only as an image",
+      "Only in a filename"
+    ],
+    [
+      "Headers",
+      "Where is a label such as Quantity best placed?",
+      "In the column header",
+      "Inside every numeric formula",
+      "Only in the printer name",
+      "Only in a workbook password"
+    ],
+    [
+      "Editing",
+      "Where can active cell content be edited?",
+      "In the cell or formula bar",
+      "Only in a chart legend",
+      "Only in the printer tray",
+      "Only in the ribbon title"
+    ],
+    [
+      "Copy",
+      "What does Copy followed by Paste normally do?",
+      "Duplicates the copied content",
+      "Always deletes the source",
+      "Only prints the cell",
+      "Only changes zoom"
+    ],
+    [
+      "Cut",
+      "What is Cut followed by Paste useful for?",
+      "Moving content",
+      "Only showing decimals",
+      "Only changing column labels",
+      "Only printing"
+    ],
+    [
+      "Safety",
+      "Before pasting, what should you inspect?",
+      "The destination cells",
+      "Only the mouse brand",
+      "Only the monitor stand",
+      "Only the speaker lights"
+    ],
+    [
+      "Formatting",
+      "Which treatment makes headers clearer?",
+      "Consistent bold headers",
+      "Random colors on each character",
+      "Blank headings",
+      "Only changing the filename"
+    ],
+    [
+      "Accuracy",
+      "Does attractive formatting guarantee correct data?",
+      "No",
+      "Yes, always",
+      "Only if currency is used",
+      "Only if printed"
+    ],
+    [
+      "Number formats",
+      "What do number formats mainly control?",
+      "How values are displayed",
+      "Physical RAM size",
+      "The number of worksheets allowed",
+      "Only the filename"
+    ],
+    [
+      "Currency",
+      "Which format suits unit prices?",
+      "Currency",
+      "An unrelated date format",
+      "A paragraph style",
+      "An audio format"
+    ],
+    [
+      "Percentage",
+      "How can you enter a value intended as 25 percent?",
+      "Enter 25%",
+      "Enter 25 and assume Percentage shows 25%",
+      "Enter the word quarter in a price cell",
+      "Rename the sheet 25%"
+    ],
+    [
+      "Percentage",
+      "How does 0.25 display with Percentage format?",
+      "25%",
+      "0.25%",
+      "2500%",
+      "250%"
+    ],
+    [
+      "Percentage",
+      "How does an already-entered value of 25 display with Percentage format?",
+      "2500%",
+      "25%",
+      "0.25%",
+      "2.5%"
+    ],
+    [
+      "Stored values",
+      "Does ordinary number formatting itself change a numeric value?",
+      "No",
+      "Yes, always",
+      "Only when bold is used",
+      "Only when borders are added"
+    ],
+    [
+      "Decimals",
+      "What is true after displaying 12.345 with two decimal places?",
+      "It displays 12.35 but the stored value can remain 12.345",
+      "It always becomes exactly 12",
+      "It becomes text automatically",
+      "It is deleted"
+    ],
+    [
+      "Decimals",
+      "What may be needed to round a calculated value itself?",
+      "An appropriate rounding formula",
+      "Only a narrower column",
+      "Only bold",
+      "Only a different sheet color"
+    ],
+    [
+      "Width",
+      "What helps show a long item name?",
+      "Widen the column",
+      "Delete the workbook",
+      "Change every value to a date",
+      "Print repeatedly"
+    ],
+    [
+      "Wrap Text",
+      "What does Wrap Text do?",
+      "Displays long text on multiple lines in a cell",
+      "Creates a new workbook",
+      "Deletes extra words",
+      "Always inserts a formula"
+    ],
+    [
+      "Display",
+      "What can ##### indicate?",
+      "A numeric or date value does not fit",
+      "The file is always deleted",
+      "A guaranteed correct total",
+      "A new worksheet"
+    ],
+    [
+      "Display",
+      "Before treating ##### as lost data, check what?",
+      "The value and column width",
+      "Only the printer cable",
+      "Only the desktop theme",
+      "Only the app icon"
+    ],
+    [
+      "Practice",
+      "Which column should be widened in the exercise?",
+      "Item",
+      "An unrelated hidden column",
+      "Only the sheet tab",
+      "Only the filename"
+    ],
+    [
+      "Practice",
+      "How should Quantity be formatted?",
+      "As numbers",
+      "As unrelated dates",
+      "As audio",
+      "As a picture"
+    ],
+    [
+      "Practice",
+      "Which separate sample value is displayed as 25%?",
+      "0.25",
+      "25",
+      "250",
+      "2.5"
+    ],
+    [
+      "Consistency",
+      "Which is a good basic formatting approach?",
+      "Readable headings with restrained borders",
+      "Different formatting in every cell without a reason",
+      "No labels anywhere",
+      "Only merged data records"
+    ],
+    [
+      "Verification",
+      "What should you check after formatting?",
+      "Both displayed values and their intended meaning",
+      "Only the ribbon color",
+      "Only cursor shape",
+      "Only the keyboard age"
+    ]
+  ]
+}

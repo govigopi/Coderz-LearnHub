@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Documents, Collections & IDs",
+    "summary": "Model sample records as BSON documents.",
+    "duration": "15 min",
+    "objectives": [
+      "Distinguish documents and collections",
+      "Use field types deliberately",
+      "Recognize unique _id values"
+    ],
+    "notes": [
+      "MongoDB stores BSON documents in collections. A database groups collections. Documents can contain named fields, arrays, and nested documents.",
+      "_id uniquely identifies a document within a collection. If omitted during normal insertion, an identifier is usually generated. Do not assume every identifier is an integer.",
+      "Flexible documents do not eliminate the need for a consistent model and validation. Store quantities as numeric values when calculations are required.",
+      "Practice: connect to a disposable academy_practice database and insert one sample student document. Do not run practice changes against the assessment app database."
+    ],
+    "example": {
+      "title": "Documents, Collections & IDs example",
+      "code": "const practice = db.getSiblingDB(\"academy_practice\");\npractice.sample_students.insertOne({ _id: \"sample-1\", name: \"Asha\", score: 84, skills: [\"HTML\"] });",
+      "explanation": "This is mongosh syntax for a separate practice database. Repeating the same _id insertion without resetting your sample collection causes a duplicate-key error."
+    },
+    "questions": [
+      [
+        "Storage",
+        "What does MongoDB store in collections?",
+        "BSON documents",
+        "Only spreadsheet cells",
+        "Only source files",
+        "Only SQL rows with fixed columns always"
+      ],
+      [
+        "Collections",
+        "What groups documents?",
+        "A collection",
+        "Only a Java class",
+        "Only a page",
+        "Only a file extension"
+      ],
+      [
+        "Database",
+        "What groups collections?",
+        "A database",
+        "Only a component",
+        "Only a stylesheet",
+        "Only a stream"
+      ],
+      [
+        "Fields",
+        "Can a document contain an array?",
+        "Yes",
+        "No",
+        "Only if it has no ID",
+        "Only after indexing"
+      ],
+      [
+        "IDs",
+        "What does _id identify uniquely?",
+        "A document within a collection",
+        "Every database server globally always",
+        "Only a field type",
+        "Only a query order"
+      ],
+      [
+        "Generation",
+        "Can an ID be generated when _id is omitted?",
+        "Yes",
+        "No",
+        "Only if SQL is used",
+        "Only for strings"
+      ],
+      [
+        "Types",
+        "Should numeric quantities be modeled as numbers for calculations?",
+        "Yes",
+        "No",
+        "Only as formatted text",
+        "Only in filenames"
+      ],
+      [
+        "Validation",
+        "Does flexible structure remove the need for validation?",
+        "No",
+        "Yes",
+        "Only for arrays",
+        "Only for strings"
+      ],
+      [
+        "Example",
+        "Which database does the sample target?",
+        "academy_practice",
+        "The assessment database automatically",
+        "Every database",
+        "The admin database necessarily"
+      ],
+      [
+        "Duplicates",
+        "What happens when the same _id is inserted twice into one collection?",
+        "A duplicate-key failure",
+        "A guaranteed second document",
+        "Automatic renaming always",
+        "A sorted result"
+      ]
+    ],
+    "slug": "mongodb-lesson-1",
+    "subjectId": "mongodb",
+    "order": 1
+  },
+  {
+    "title": "Create, Read, Update & Delete",
+    "summary": "Use explicit operations on sample records.",
+    "duration": "15 min",
+    "objectives": [
+      "Insert and read documents",
+      "Update with operators",
+      "Delete only intended matches"
+    ],
+    "notes": [
+      "insertOne adds a document and find retrieves matching documents. findOne returns one matching document or null if no document matches.",
+      "updateOne with $set changes selected fields without replacing the whole document. Distinguish an update operator from a complete replacement operation.",
+      "deleteOne removes one matching document. A broad or empty filter can target unintended records; preview the filter and prefer a known sample identifier.",
+      "Practice: read sample-1, update only its score, verify unchanged fields, and remove only the disposable record you created."
+    ],
+    "example": {
+      "title": "Create, Read, Update & Delete example",
+      "code": "const practice = db.getSiblingDB(\"academy_practice\");\npractice.sample_students.updateOne({ _id: \"sample-1\" }, { $set: { score: 90 } });\npractice.sample_students.findOne({ _id: \"sample-1\" });",
+      "explanation": "Requires the sample document from the first module. Only its score is updated; verify its name and skills remain."
+    },
+    "questions": [
+      [
+        "Create",
+        "Which inserts one document?",
+        "insertOne",
+        "findOne",
+        "deleteOne",
+        "sort"
+      ],
+      [
+        "Read",
+        "Which reads one matching document?",
+        "findOne",
+        "insertOne",
+        "drop",
+        "updateMany only"
+      ],
+      [
+        "No match",
+        "What does findOne return for no match?",
+        "null",
+        "Always an empty document",
+        "Always zero",
+        "A new document"
+      ],
+      [
+        "Updates",
+        "Which operator changes specified fields?",
+        "$set",
+        "$group",
+        "$sort",
+        "$project only"
+      ],
+      [
+        "Preservation",
+        "Does $set of score replace every other field?",
+        "No",
+        "Yes",
+        "Only the name always",
+        "Only arrays always"
+      ],
+      [
+        "Deletion",
+        "Which removes one matching document?",
+        "deleteOne",
+        "find",
+        "insertOne",
+        "countDocuments"
+      ],
+      [
+        "Filters",
+        "Why avoid broad deletion filters?",
+        "They can affect unintended records",
+        "They always improve accuracy",
+        "They only sort",
+        "They never change data"
+      ],
+      [
+        "Example",
+        "What score is assigned?",
+        "90",
+        "84",
+        "0",
+        "100"
+      ],
+      [
+        "Preview",
+        "What should be checked before an update?",
+        "The matching filter and intended record",
+        "Only font color",
+        "Only file size",
+        "Only a UI label"
+      ],
+      [
+        "Practice",
+        "What should remain after updating score?",
+        "Unchanged fields such as name",
+        "Only the score field always",
+        "No document",
+        "A new collection always"
+      ]
+    ],
+    "slug": "mongodb-lesson-2",
+    "subjectId": "mongodb",
+    "order": 2
+  },
+  {
+    "title": "Filters, Projections & Sorting",
+    "summary": "Retrieve the fields and records you need.",
+    "duration": "15 min",
+    "objectives": [
+      "Use comparison filters",
+      "Limit returned fields",
+      "Specify deterministic ordering"
+    ],
+    "notes": [
+      "Filters describe matching documents. For example, {score:{$gte:80}} selects scores at least 80; $gt means strictly greater.",
+      "A projection controls returned fields. In a simple inclusion projection, fields set to 1 are included; _id can be excluded with _id:0. Projection does not delete stored fields.",
+      "sort specifies result order; limit restricts result count. Include a suitable unique tie-breaker when predictable ordering among equal values matters.",
+      "Practice: query scores at least 80, return names and scores, sort highest first with _id as a tie-breaker, and limit the output to three."
+    ],
+    "example": {
+      "title": "Filters, Projections & Sorting example",
+      "code": "const practice = db.getSiblingDB(\"academy_practice\");\npractice.sample_students.find(\n  { score: { $gte: 80 } },\n  { name: 1, score: 1, _id: 0 }\n).sort({ score: -1, _id: 1 }).limit(3);",
+      "explanation": "This mongosh query depends on sample documents in the practice collection. It requests only the projected fields."
+    },
+    "questions": [
+      [
+        "Comparison",
+        "Which means greater than or equal?",
+        "$gte",
+        "$gt",
+        "$lt",
+        "$eq only"
+      ],
+      [
+        "Strict comparison",
+        "Which means strictly greater?",
+        "$gt",
+        "$gte",
+        "$lte",
+        "$set"
+      ],
+      [
+        "Projection",
+        "What does projection control?",
+        "Returned fields",
+        "Stored field deletion",
+        "Server ports",
+        "Index ownership"
+      ],
+      [
+        "Inclusion",
+        "What does name:1 mean in this inclusion projection?",
+        "Include name",
+        "Delete name",
+        "Set the stored name to 1",
+        "Sort name descending"
+      ],
+      [
+        "IDs",
+        "What does _id:0 do in the shown projection?",
+        "Excludes _id from output",
+        "Deletes the stored ID",
+        "Sets every ID to zero",
+        "Drops the collection"
+      ],
+      [
+        "Sort",
+        "What does score:-1 specify?",
+        "Descending score",
+        "Ascending score",
+        "Only negative scores",
+        "A deleted score"
+      ],
+      [
+        "Limit",
+        "What does limit(3) restrict?",
+        "Returned document count",
+        "Stored collection size",
+        "Number of fields always",
+        "Server connections"
+      ],
+      [
+        "Order",
+        "Why add a unique tie-breaker?",
+        "Predictable ordering among equal scores",
+        "To change scores",
+        "To remove projections",
+        "To create a database"
+      ],
+      [
+        "Example",
+        "Which threshold is selected?",
+        "At least 80",
+        "Only above 80",
+        "Below 80",
+        "Only zero"
+      ],
+      [
+        "Practice",
+        "Does this query change stored records?",
+        "No",
+        "Yes",
+        "Only IDs",
+        "Only names"
+      ]
+    ],
+    "slug": "mongodb-lesson-3",
+    "subjectId": "mongodb",
+    "order": 3
+  },
+  {
+    "title": "Aggregation Pipelines",
+    "summary": "Transform and summarize documents in stages.",
+    "duration": "15 min",
+    "objectives": [
+      "Use $match",
+      "Group values",
+      "Order summary results"
+    ],
+    "notes": [
+      "An aggregation pipeline passes documents through stages. $match filters documents and $group creates grouped results.",
+      "Within $group, _id defines the grouping key. $sum:1 can count documents and $avg can average numeric values.",
+      "Pipeline order matters. Filter early when appropriate and inspect the result of each stage. Aggregation output is not automatically persisted unless you use a writing stage.",
+      "Practice: group sample students by course, count each group, and calculate average scores. Sort the groups explicitly."
+    ],
+    "example": {
+      "title": "Aggregation Pipelines example",
+      "code": "const practice = db.getSiblingDB(\"academy_practice\");\npractice.sample_students.aggregate([\n  { $match: { score: { $gte: 0 } } },\n  { $group: { _id: \"$course\", students: { $sum: 1 }, average: { $avg: \"$score\" } } },\n  { $sort: { _id: 1 } }\n]);",
+      "explanation": "This contextual query needs numeric scores and course fields in sample records. It does not write the summary back to the collection."
+    },
+    "questions": [
+      [
+        "Pipelines",
+        "What does a pipeline contain?",
+        "Ordered stages",
+        "Only source filenames",
+        "Only table definitions",
+        "Only styles"
+      ],
+      [
+        "Filtering",
+        "Which stage filters documents?",
+        "$match",
+        "$group",
+        "$sort",
+        "$sum alone"
+      ],
+      [
+        "Grouping",
+        "Which stage groups records?",
+        "$group",
+        "$match",
+        "$limit only",
+        "$set only"
+      ],
+      [
+        "Key",
+        "What does _id define inside this $group?",
+        "The grouping key",
+        "A mandatory new stored document ID",
+        "Only a sort direction",
+        "A server name"
+      ],
+      [
+        "Counting",
+        "What can $sum:1 count in a group?",
+        "Documents",
+        "Only text characters",
+        "Only collections",
+        "Only indexes"
+      ],
+      [
+        "Average",
+        "Which calculates the average here?",
+        "$avg",
+        "$sum only",
+        "$sort",
+        "$match"
+      ],
+      [
+        "Order",
+        "Does stage order matter?",
+        "Yes",
+        "No",
+        "Only for filenames",
+        "Only on desktop"
+      ],
+      [
+        "Persistence",
+        "Does this read-only pipeline persist results automatically?",
+        "No",
+        "Yes",
+        "Only if sorted",
+        "Only if named average"
+      ],
+      [
+        "Sort",
+        "Which stage orders summary results?",
+        "$sort",
+        "$match only",
+        "$group only",
+        "$avg"
+      ],
+      [
+        "Practice",
+        "What should be inspected while building the pipeline?",
+        "Each stage's output",
+        "Only icons",
+        "Only file colors",
+        "Only comments"
+      ]
+    ],
+    "slug": "mongodb-lesson-4",
+    "subjectId": "mongodb",
+    "order": 4
+  },
+  {
+    "title": "Indexes, Validation & Query Review",
+    "summary": "Keep queries deliberate as data grows.",
+    "duration": "15 min",
+    "objectives": [
+      "Explain index tradeoffs",
+      "Use explain results",
+      "Validate application input"
+    ],
+    "notes": [
+      "Indexes can speed matching and sorting, but consume space and add work during writes. Do not create indexes without understanding query patterns.",
+      "A unique index enforces uniqueness for its indexed keys under its rules. It is different from an ordinary performance index.",
+      "explain helps inspect a query plan. A fast-looking sample with three records does not prove a production query is efficient. Validate application input before building filters.",
+      "Practice: add a score index to the disposable collection, inspect a query plan, and compare the intended filter with the returned records. Keep assessment data untouched."
+    ],
+    "example": {
+      "title": "Indexes, Validation & Query Review example",
+      "code": "const practice = db.getSiblingDB(\"academy_practice\");\npractice.sample_students.createIndex({ score: 1 });\npractice.sample_students.find({ score: { $gte: 80 } }).explain(\"executionStats\");",
+      "explanation": "Run only in the separate practice collection. The plan depends on data size, indexes, and optimizer choices; an index is not guaranteed to be selected."
+    },
+    "questions": [
+      [
+        "Indexes",
+        "What can an index improve?",
+        "Matching and sorting performance",
+        "Every possible workload without cost",
+        "Only CSS",
+        "Only source naming"
+      ],
+      [
+        "Tradeoffs",
+        "What cost can indexes add?",
+        "Storage and write work",
+        "Only faster writes always",
+        "No cost at all",
+        "Only a browser tab"
+      ],
+      [
+        "Unique",
+        "What does a unique index enforce?",
+        "Uniqueness under its key rules",
+        "Every field must be text",
+        "Every query is sorted",
+        "Every document has equal values"
+      ],
+      [
+        "Explain",
+        "What does explain inspect?",
+        "A query plan",
+        "Only a UI component",
+        "Only a Java class",
+        "Only a filesystem"
+      ],
+      [
+        "Scale",
+        "Does a three-record test prove production efficiency?",
+        "No",
+        "Yes",
+        "Only if indexed",
+        "Only if sorted"
+      ],
+      [
+        "Filters",
+        "Should application inputs be validated before filters are built?",
+        "Yes",
+        "No",
+        "Only for strings",
+        "Only for arrays"
+      ],
+      [
+        "Example",
+        "Which field is indexed?",
+        "score",
+        "name only",
+        "course only",
+        "Every field"
+      ],
+      [
+        "Optimizer",
+        "Is the new index guaranteed to be used?",
+        "No",
+        "Yes",
+        "Only if a title is short",
+        "Only on localhost"
+      ],
+      [
+        "Isolation",
+        "Where should this exercise run?",
+        "A separate practice collection",
+        "The real assessment data without review",
+        "Every system collection",
+        "Private production records"
+      ],
+      [
+        "Review",
+        "What should query review consider?",
+        "Correctness and workload performance",
+        "Only speed in a tiny example",
+        "Only colors",
+        "Only filenames"
+      ]
+    ],
+    "slug": "mongodb-lesson-5",
+    "subjectId": "mongodb",
+    "order": 5
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "slug": "ms-excel-charts-print-and-project",
+  "title": "Charts, Printing & Final Practice",
+  "duration": "22 min",
+  "summary": "Visualize a small data set, inspect print settings, and finish a supplies workbook.",
+  "objectives": [
+    "Create a chart from appropriate labels and values",
+    "Check print scope and page readability",
+    "Complete and verify the practice workbook"
+  ],
+  "notes": [
+    "Select the intended labels and numeric values before inserting a chart. Use Insert and choose an appropriate chart type. The chart must represent the data you intend, not an accidentally selected summary row.",
+    "A column or bar chart can compare amounts across items. Give the chart a meaningful title such as Supplies Amounts and inspect category labels and values.",
+    "A chart is a visual representation, not proof that the underlying numbers are correct. Check the source range and formulas. If you edit data, verify the chart still represents the intended records.",
+    "Use File > Print or Ctrl+P in Windows desktop Excel. Check whether you are printing the active sheet, an entire workbook, or a selected range. These scopes are different.",
+    "Inspect print preview for cut-off columns, blank pages, and tiny text. Adjust the print area, orientation, or scaling where available, then inspect again. Forcing a large sheet onto one page can make it unreadable.",
+    "Keep the editable .xlsx workbook. If a PDF is required, use an available PDF output option and reopen it for inspection. Printing or exporting does not replace the editable workbook.",
+    "Final project: complete the sample supplies sheet with Quantity, Unit Price, and calculated Amount columns. Include total 150, a summary of the amounts, and a chart comparing item amounts. Keep summary cells outside the records you sort.",
+    "Practice: save supplies-final.xlsx, reopen it, verify amounts 100, 30, and 20, total 150, chart labels, and print preview. Cancel printing unless your trainer requests output. Practical work is done in Excel; the portal tests knowledge rather than automatically grading your local workbook."
+  ],
+  "example": {
+    "title": "Final supplies workbook checklist",
+    "code": "Notebook: 2 x 50 = 100\nPen: 3 x 10 = 30\nFolder: 1 x 20 = 20\nTotal: 150\nChart: compare the three item amounts\nFinal file: supplies-final.xlsx",
+    "explanation": "Verify formulas, labels, saved values, and output readability. These are fictional practice quantities and prices."
+  },
+  "questions": [
+    [
+      "Charts",
+      "What should you select before inserting a chart?",
+      "The intended labels and numeric values",
+      "Only blank cells",
+      "Only unrelated filenames",
+      "Only the printer name"
+    ],
+    [
+      "Charts",
+      "Which tab commonly provides chart commands?",
+      "Insert",
+      "File only",
+      "Review only",
+      "Page Setup only"
+    ],
+    [
+      "Charts",
+      "Which chart can compare amounts across items?",
+      "Column or bar chart",
+      "Only a text cursor",
+      "Only a filename",
+      "Only a page margin"
+    ],
+    [
+      "Chart title",
+      "Which is a useful title for the exercise chart?",
+      "Supplies Amounts",
+      "Untitled data with no context",
+      "A private password",
+      "Printer Driver"
+    ],
+    [
+      "Categories",
+      "What should the chart category labels identify?",
+      "The items being compared",
+      "Only the file extension",
+      "Only random row colors",
+      "Only page margins"
+    ],
+    [
+      "Accuracy",
+      "Does a chart prove its source data is correct?",
+      "No",
+      "Yes, always",
+      "Only with colors",
+      "Only when printed"
+    ],
+    [
+      "Source range",
+      "If a chart looks wrong, what should you check?",
+      "Its source range and data",
+      "Only the app icon",
+      "Only the wallpaper",
+      "Only the mouse brand"
+    ],
+    [
+      "Updates",
+      "After editing worksheet data, what should you verify?",
+      "That the chart still represents the intended records",
+      "Only the speaker volume",
+      "Only the keyboard lights",
+      "Only the window border"
+    ],
+    [
+      "Printing",
+      "Which Windows desktop shortcut opens printing?",
+      "Ctrl+P",
+      "Ctrl+S",
+      "Ctrl+F",
+      "Ctrl+H"
+    ],
+    [
+      "Print scope",
+      "What does printing the active sheet mean?",
+      "Printing the selected worksheet scope",
+      "Necessarily printing every workbook",
+      "Printing only the filename",
+      "Deleting other sheets"
+    ],
+    [
+      "Print scope",
+      "Which option is different from printing just an active sheet?",
+      "Printing the entire workbook",
+      "Only changing a font",
+      "Only moving the cursor",
+      "Only copying a cell"
+    ],
+    [
+      "Preview",
+      "What should you look for in print preview?",
+      "Cut-off columns, blank pages, and unreadable text",
+      "Only the keyboard color",
+      "Only the app badge",
+      "Only the mouse speed"
+    ],
+    [
+      "Scaling",
+      "What can happen if a large sheet is forced onto one page?",
+      "Text can become too small to read",
+      "Every formula becomes correct",
+      "All data is backed up automatically",
+      "A new keyboard appears"
+    ],
+    [
+      "Print area",
+      "What can a print area help specify?",
+      "Which cell region is intended for output",
+      "Only the spreadsheet password",
+      "Only the file format",
+      "Only the chart color"
+    ],
+    [
+      "Practice",
+      "If no printout is requested, what should you do?",
+      "Inspect the preview and cancel printing",
+      "Print unlimited copies",
+      "Delete the workbook",
+      "Overwrite another student's file"
+    ],
+    [
+      "Editable copy",
+      "Which file should you retain for editing?",
+      "The .xlsx workbook",
+      "Only a paper copy",
+      "Only a screenshot",
+      "Only an unsaved print dialog"
+    ],
+    [
+      "PDF",
+      "After producing a PDF, what should you do?",
+      "Reopen and inspect its content and layout",
+      "Assume it is perfect",
+      "Delete every editable source",
+      "Rename it .exe"
+    ],
+    [
+      "Project",
+      "What are the three expected sample amounts?",
+      "100, 30, and 20",
+      "50, 10, and 20",
+      "2, 3, and 1",
+      "100, 20, and 10"
+    ],
+    [
+      "Project",
+      "What is the expected sample total?",
+      "150",
+      "120",
+      "130",
+      "160"
+    ],
+    [
+      "Project",
+      "What is the final practice filename?",
+      "supplies-final.xlsx",
+      "supplies-final.mp3",
+      "driver.dll",
+      "picture.jpg"
+    ],
+    [
+      "Project",
+      "What should the exercise chart compare?",
+      "The three item amounts",
+      "Unrelated private records",
+      "Only blank cells",
+      "Only filenames"
+    ],
+    [
+      "Organization",
+      "Where should summary cells be kept when sorting records?",
+      "Outside the data rows being sorted",
+      "Mixed into every item name",
+      "Only in the print dialog",
+      "Only in the workbook filename"
+    ],
+    [
+      "Verification",
+      "What should be checked after reopening the final workbook?",
+      "Formulas, amounts, total, and chart labels",
+      "Only the desktop theme",
+      "Only the computer model",
+      "Only the ribbon color"
+    ],
+    [
+      "Practice data",
+      "Are the sample quantities and prices real purchase instructions?",
+      "No; they are fictional practice data",
+      "Yes, a confirmed order",
+      "Yes, an invoice",
+      "Only when printed"
+    ],
+    [
+      "Assessment",
+      "Does the portal automatically grade the local Excel workbook?",
+      "No; complete practical work separately and take the quiz",
+      "Yes, it reads every local file",
+      "Yes, it controls Excel automatically",
+      "Only after printing"
+    ]
+  ]
+}

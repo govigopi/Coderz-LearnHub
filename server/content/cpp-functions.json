@@ -1,0 +1,228 @@
+{
+  "slug": "cpp-functions-and-references",
+  "title": "Functions & References",
+  "duration": "22 min",
+  "summary": "Return reusable results and distinguish copies from reference parameters.",
+  "objectives": [
+    "Define and call functions",
+    "Use parameters and return values",
+    "Explain value versus reference parameters"
+  ],
+  "notes": [
+    "A function groups reusable work. Its definition gives a return type, name, parameter list, and body. Define it before a call or provide a matching declaration first.",
+    "Parameters are input variables in the definition; arguments are values supplied by the caller. return provides a result and exits that function. Returning a result differs from printing it.",
+    "A value parameter such as int value receives a copy. Changing the copy does not change the caller variable. Local variables are limited to their scope.",
+    "A reference parameter such as int& value can refer to the caller object. Assigning through it changes that object. A reference must bind to an appropriate existing object.",
+    "Use const std::string& for a read-only reference to a string when avoiding a copy. const prevents modifying the object through that reference.",
+    "void as a return type indicates no returned value. Function declarations and definitions must agree. C++ permits features such as overloading, but this module starts with distinct simple functions.",
+    "Practice: write a square function returning 25 for 5, and a separate increment(int& value) function that changes a caller value from 3 to 4."
+  ],
+  "example": {
+    "title": "Copy and reference parameters",
+    "code": "#include <iostream>\nint square(int value) { return value * value; }\nvoid increment(int& value) { ++value; }\nint main() {\n    int count{3};\n    increment(count);\n    std::cout << square(5) << \"\\n\" << count << \"\\n\";\n    return 0;\n}\n",
+    "explanation": "square returns 25. increment modifies count through a reference, so count becomes 4."
+  },
+  "expectedOutput": "25\n4\n",
+  "questions": [
+    [
+      "Functions",
+      "Why define a function?",
+      "To group reusable behavior",
+      "To remove all type checking",
+      "To avoid every return type",
+      "To change the file extension"
+    ],
+    [
+      "Definition",
+      "Which is a valid definition header?",
+      "int add(int a, int b)",
+      "function add(a,b):",
+      "def add(a,b)",
+      "add integer a b"
+    ],
+    [
+      "Return type",
+      "In int add(int a, int b), what is the return type?",
+      "int",
+      "add",
+      "a",
+      "b"
+    ],
+    [
+      "Name",
+      "In int add(int a, int b), what is the function name?",
+      "add",
+      "int",
+      "a",
+      "b"
+    ],
+    [
+      "Parameters",
+      "What are a and b in that definition?",
+      "Parameters",
+      "Printed results",
+      "Source filenames",
+      "Headers"
+    ],
+    [
+      "Arguments",
+      "What are 3 and 4 in add(3, 4)?",
+      "Arguments",
+      "Function names",
+      "Prototypes",
+      "Headers"
+    ],
+    [
+      "Calls",
+      "Which calls a function named start with no arguments?",
+      "start()",
+      "start",
+      "def start",
+      "call:start"
+    ],
+    [
+      "Return",
+      "What does return a + b; do?",
+      "Returns the sum and exits the function",
+      "Prints the sum automatically",
+      "Repeats the function forever",
+      "Creates a new header"
+    ],
+    [
+      "Printing",
+      "Is returning a value the same as printing it?",
+      "No",
+      "Yes, always",
+      "Only for int",
+      "Only inside main"
+    ],
+    [
+      "Results",
+      "What can a caller do with a returned int?",
+      "Store it or use it in a calculation",
+      "Only ignore it in every case",
+      "Only rename it",
+      "Only turn it into a source file"
+    ],
+    [
+      "Declaration",
+      "What should be visible before a function call?",
+      "A matching declaration or earlier definition",
+      "Only a comment with its name",
+      "Only a filename",
+      "Only its output"
+    ],
+    [
+      "Prototype",
+      "Which is a prototype for this add function?",
+      "int add(int a, int b);",
+      "int add = 3;",
+      "add(a,b):",
+      "return add;"
+    ],
+    [
+      "Prototype",
+      "What is true of a prototype?",
+      "It declares the function without its body",
+      "It always executes the body",
+      "It prints the result",
+      "It is a loop"
+    ],
+    [
+      "Pass-by-value",
+      "How does C++ pass an ordinary int argument?",
+      "By value",
+      "By automatically sharing the variable name",
+      "By changing the caller value always",
+      "By removing its type"
+    ],
+    [
+      "Pass-by-value",
+      "Changing a plain int parameter affects what directly?",
+      "That local parameter copy",
+      "Every caller variable always",
+      "The source filename",
+      "Every parameter in the program"
+    ],
+    [
+      "Scope",
+      "Where is a block-local variable visible?",
+      "Within its applicable block scope",
+      "Automatically in every other function",
+      "Only in comments",
+      "Only in filenames"
+    ],
+    [
+      "Scope",
+      "Does a variable name in one function automatically exist in another?",
+      "No",
+      "Yes, always",
+      "Only if short",
+      "Only when printed"
+    ],
+    [
+      "void",
+      "What does a void return type indicate?",
+      "No returned value",
+      "An int result always",
+      "A text file",
+      "An infinite loop"
+    ],
+    [
+      "Parameters",
+      "In C++, what does (void) in a function parameter list state?",
+      "No parameters",
+      "Any number of parameters always",
+      "One int parameter",
+      "A pointer parameter"
+    ],
+    [
+      "Language",
+      "Do these C examples use Python-style default parameters?",
+      "No",
+      "Yes, every function must",
+      "Only if main calls them",
+      "Only when compiled with warnings"
+    ],
+    [
+      "Example",
+      "What does square(5) return in the example?",
+      "25",
+      "5",
+      "10",
+      "0"
+    ],
+    [
+      "Example",
+      "Which caller variable is changed through a reference?",
+      "count",
+      "A source filename",
+      "A header",
+      "An unrelated global"
+    ],
+    [
+      "References",
+      "Which parameter can modify the caller int directly?",
+      "int& value",
+      "int value",
+      "const int value",
+      "void value"
+    ],
+    [
+      "References",
+      "After increment(count) in the example, what is count?",
+      "4",
+      "3",
+      "0",
+      "25"
+    ],
+    [
+      "const references",
+      "What does const std::string& provide?",
+      "Read-only access through a string reference",
+      "A writable independent int",
+      "A string that must be copied every call",
+      "A filename"
+    ]
+  ]
+}

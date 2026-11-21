@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Rules, Selectors & Stylesheets",
+    "summary": "Apply styles to the intended elements.",
+    "duration": "15 min",
+    "objectives": [
+      "Write CSS rules",
+      "Use type, class, and ID selectors",
+      "Link an external stylesheet"
+    ],
+    "notes": [
+      "A CSS rule combines a selector and a declaration block. A declaration uses property: value; inside braces.",
+      "A type selector such as p selects paragraph elements. .notice selects a class, while #intro selects an ID. An element can have multiple classes.",
+      "Link an external file with <link rel=\"stylesheet\" href=\"styles.css\"> in the HTML head. Use browser tools to inspect matching and overridden declarations.",
+      "Practice: link styles.css to your HTML page and style only a notice class. Check that unrelated paragraphs keep their own styles."
+    ],
+    "example": {
+      "title": "Rules, Selectors & Stylesheets example",
+      "code": ".notice {\n  color: #243b53;\n  background-color: #e8f1fb;\n  padding: 1rem;\n}",
+      "explanation": "Apply class=\"notice\" to a suitable element in the HTML document. This is a stylesheet fragment."
+    },
+    "questions": [
+      [
+        "Rules",
+        "What does a CSS rule combine?",
+        "A selector and declarations",
+        "Only HTML text",
+        "Only a database",
+        "Only a function call"
+      ],
+      [
+        "Properties",
+        "Which declaration syntax is correct?",
+        "color: blue;",
+        "color = blue",
+        "color blue()",
+        "<color>blue"
+      ],
+      [
+        "Classes",
+        "Which selects class notice?",
+        ".notice",
+        "#notice",
+        "notice()",
+        "@notice"
+      ],
+      [
+        "IDs",
+        "Which selects ID intro?",
+        "#intro",
+        ".intro",
+        "intro()",
+        "$intro"
+      ],
+      [
+        "Types",
+        "Which selects paragraph elements?",
+        "p",
+        ".p always",
+        "#p always",
+        "paragraph()"
+      ],
+      [
+        "Stylesheets",
+        "Where does a normal external stylesheet link belong?",
+        "HTML head",
+        "Only the database",
+        "Only a paragraph",
+        "Only an image alt"
+      ],
+      [
+        "Linking",
+        "Which rel value identifies a stylesheet?",
+        "stylesheet",
+        "script",
+        "image",
+        "database"
+      ],
+      [
+        "Classes",
+        "Can an element have several classes?",
+        "Yes",
+        "No",
+        "Only if hidden",
+        "Only on a server"
+      ],
+      [
+        "Inspection",
+        "Which helps inspect matched CSS rules?",
+        "Browser developer tools",
+        "Only javac",
+        "Only SQL",
+        "Only a text filename"
+      ],
+      [
+        "Practice",
+        "How should the notice style be limited?",
+        "Use the intended selector",
+        "Change every element indiscriminately",
+        "Remove all labels",
+        "Disable the page"
+      ]
+    ],
+    "slug": "css-lesson-1",
+    "subjectId": "css",
+    "order": 1
+  },
+  {
+    "title": "Cascade, Specificity & Inheritance",
+    "summary": "Understand why one declaration wins.",
+    "duration": "15 min",
+    "objectives": [
+      "Trace the cascade",
+      "Compare selector specificity",
+      "Recognize inherited values"
+    ],
+    "notes": [
+      "When declarations compete, the cascade considers origin, importance, layers, specificity, and source order. Do not assume the last rule always wins regardless of these factors.",
+      "For comparable ordinary author rules in the same layer, an ID selector has higher specificity than a class selector; a class is more specific than a type selector. Equal-specificity competing rules use source order.",
+      "Some properties, such as color, normally inherit from a parent. Others, such as margin, do not normally inherit. !important changes priority but is not a substitute for understanding the cascade.",
+      "Practice: apply competing type and class color rules, inspect the winning declaration, and then compare inheritance for a child span."
+    ],
+    "example": {
+      "title": "Cascade, Specificity & Inheritance example",
+      "code": "p { color: navy; }\n.notice { color: darkgreen; }\n.notice span { font-weight: bold; }",
+      "explanation": "For a paragraph with class notice, the class color wins over the type rule under these comparable conditions."
+    },
+    "questions": [
+      [
+        "Cascade",
+        "Does the final rule always win regardless of all other factors?",
+        "No",
+        "Yes",
+        "Only on mobile",
+        "Only for paragraphs"
+      ],
+      [
+        "Specificity",
+        "For comparable rules, which is more specific?",
+        "An ID selector than a class",
+        "A type selector than an ID",
+        "Every selector is equal",
+        "Only source order exists"
+      ],
+      [
+        "Classes",
+        "Which is more specific under comparable conditions?",
+        "A class selector than a type",
+        "A type selector than a class",
+        "All selectors always tie",
+        "Only inherited values matter"
+      ],
+      [
+        "Ties",
+        "What breaks equal-specificity ties under otherwise comparable rules?",
+        "Source order",
+        "Filename length",
+        "Screen width always",
+        "The number of comments"
+      ],
+      [
+        "Inheritance",
+        "Which commonly inherits?",
+        "color",
+        "margin always",
+        "padding always",
+        "border width always"
+      ],
+      [
+        "Inheritance",
+        "Does margin normally inherit automatically?",
+        "No",
+        "Yes",
+        "Only in a div",
+        "Only in a p"
+      ],
+      [
+        "Importance",
+        "What does !important affect?",
+        "Cascade priority",
+        "HTML meaning",
+        "Database constraints",
+        "JavaScript types"
+      ],
+      [
+        "Debugging",
+        "Where can you inspect overridden declarations?",
+        "Computed and matched styles in developer tools",
+        "Only a compiler",
+        "Only SQL logs",
+        "Only image metadata"
+      ],
+      [
+        "Example",
+        "Which color wins for p.notice here?",
+        "darkgreen",
+        "navy",
+        "black always",
+        "transparent always"
+      ],
+      [
+        "Practice",
+        "What should you do when a rule fails to apply?",
+        "Inspect the matching rules and cascade",
+        "Add !important everywhere first",
+        "Delete every stylesheet",
+        "Assume CSS is random"
+      ]
+    ],
+    "slug": "css-lesson-2",
+    "subjectId": "css",
+    "order": 2
+  },
+  {
+    "title": "Box Model, Sizing & Spacing",
+    "summary": "Control element dimensions and spacing.",
+    "duration": "15 min",
+    "objectives": [
+      "Distinguish padding and margin",
+      "Use border-box sizing",
+      "Prevent unwanted overflow"
+    ],
+    "notes": [
+      "The box model includes content, padding, border, and margin. Padding is inside the border; margin is outside it.",
+      "With content-box, a specified width normally describes the content box. With border-box, the width includes padding and border. Margin remains outside that width.",
+      "Use max-width for flexible content limits. Overflow can occur when content exceeds its container; long text and fixed widths deserve testing on small screens.",
+      "Practice: create a card with padding, a border, and margin. Compare content-box and border-box, then resize the browser and check the layout."
+    ],
+    "example": {
+      "title": "Box Model, Sizing & Spacing example",
+      "code": ".card {\n  box-sizing: border-box;\n  width: 100%;\n  max-width: 32rem;\n  padding: 1rem;\n  border: 1px solid #ccd;\n  margin: 1rem auto;\n}",
+      "explanation": "The card can shrink with its parent while keeping a maximum width. Padding and border are included in its border-box width."
+    },
+    "questions": [
+      [
+        "Padding",
+        "Where is padding?",
+        "Inside the border",
+        "Outside margin",
+        "Only between pages",
+        "Only in text content"
+      ],
+      [
+        "Margin",
+        "Where is margin?",
+        "Outside the border",
+        "Inside content only",
+        "Inside padding only",
+        "Only in a font"
+      ],
+      [
+        "Box model",
+        "Which is part of the box model?",
+        "Content, padding, border, margin",
+        "Only color",
+        "Only z-index",
+        "Only font family"
+      ],
+      [
+        "Sizing",
+        "What does border-box width include?",
+        "Content, padding, and border",
+        "Margin too always",
+        "Only margin",
+        "Only text length"
+      ],
+      [
+        "Sizing",
+        "What does content-box width normally specify?",
+        "Content width",
+        "Total including margins always",
+        "Only border width",
+        "Only padding"
+      ],
+      [
+        "Limits",
+        "What does max-width set?",
+        "An upper width limit",
+        "A required minimum width always",
+        "Only font size",
+        "Only a color"
+      ],
+      [
+        "Responsiveness",
+        "Why test narrow screens?",
+        "To catch overflow and fixed-width problems",
+        "To alter database records",
+        "To compile CSS",
+        "To rename classes"
+      ],
+      [
+        "Width",
+        "What does width:100% refer to in this context?",
+        "The relevant containing width",
+        "Always the whole physical screen",
+        "Always 100 pixels",
+        "Only text length"
+      ],
+      [
+        "Example",
+        "Does the example margin belong inside the border-box width?",
+        "No",
+        "Yes always",
+        "Only if blue",
+        "Only on desktop"
+      ],
+      [
+        "Practice",
+        "Which comparison should the card exercise make?",
+        "Content-box versus border-box",
+        "Only filename length",
+        "Only image colors",
+        "Only SQL output"
+      ]
+    ],
+    "slug": "css-lesson-3",
+    "subjectId": "css",
+    "order": 3
+  },
+  {
+    "title": "Flexbox & Grid Layout",
+    "summary": "Arrange elements without spacing hacks.",
+    "duration": "15 min",
+    "objectives": [
+      "Choose a layout model",
+      "Control gaps and alignment",
+      "Create a simple grid"
+    ],
+    "notes": [
+      "Flexbox is useful for arranging items along a main axis. display:flex creates a flex container; flex-direction chooses the main axis.",
+      "justify-content operates along the flex main axis and align-items along the cross axis. gap supplies space between items without adding fake text spaces.",
+      "Grid arranges content in rows and columns. grid-template-columns defines column tracks; minmax and fractional units can help flexible layouts.",
+      "Practice: make a navigation bar using Flexbox and a two-column card section with Grid. Ensure the reading order remains logical."
+    ],
+    "example": {
+      "title": "Flexbox & Grid Layout example",
+      "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}",
+      "explanation": "Apply cards to the parent of several cards. Each column receives a share of available space."
+    },
+    "questions": [
+      [
+        "Flex",
+        "Which creates a flex container?",
+        "display:flex",
+        "layout:flex()",
+        "position:flex",
+        "font:flex"
+      ],
+      [
+        "Axis",
+        "Which sets the flex main axis direction?",
+        "flex-direction",
+        "font-weight",
+        "border-style",
+        "grid-area always"
+      ],
+      [
+        "Alignment",
+        "Where does justify-content operate in Flexbox?",
+        "Along the main axis",
+        "Only the cross axis",
+        "Only text baselines",
+        "Only page margins"
+      ],
+      [
+        "Alignment",
+        "Where does align-items operate in Flexbox?",
+        "Along the cross axis",
+        "Only the main axis",
+        "Only the viewport",
+        "Only font files"
+      ],
+      [
+        "Gap",
+        "What does gap provide?",
+        "Space between layout items",
+        "A database key",
+        "A text character",
+        "A hidden element"
+      ],
+      [
+        "Grid",
+        "Which creates a grid container?",
+        "display:grid",
+        "position:grid",
+        "font:grid",
+        "layout:grid()"
+      ],
+      [
+        "Tracks",
+        "Which defines grid column tracks?",
+        "grid-template-columns",
+        "flex-direction only",
+        "font-size",
+        "border-color"
+      ],
+      [
+        "Example",
+        "How many columns are defined in the example?",
+        "Two",
+        "One",
+        "Three",
+        "Zero"
+      ],
+      [
+        "Semantics",
+        "Should visual layout replace logical document order?",
+        "No",
+        "Yes always",
+        "Only with Grid",
+        "Only with Flexbox"
+      ],
+      [
+        "Practice",
+        "Which layout suits the two-dimensional card section?",
+        "Grid",
+        "Repeated spaces",
+        "A hidden image",
+        "Only a larger font"
+      ]
+    ],
+    "slug": "css-lesson-4",
+    "subjectId": "css",
+    "order": 4
+  },
+  {
+    "title": "Responsive Design & Accessible Styling",
+    "summary": "Keep the interface usable at different sizes.",
+    "duration": "15 min",
+    "objectives": [
+      "Use media queries",
+      "Keep focus visible",
+      "Check contrast and readable text"
+    ],
+    "notes": [
+      "Responsive design adapts layout to available space. Media queries such as @media (max-width: 40rem) conditionally apply rules.",
+      "Use flexible widths and test real content rather than assuming one device width. The viewport meta element helps mobile browsers use the intended viewport.",
+      "Keyboard focus must remain visible. Do not remove outlines without a usable replacement. Color alone should not be the only way to communicate meaning.",
+      "Practice: make the two-column grid become one column on a narrow viewport. Check zoomed text, keyboard focus, and long content without horizontal overflow."
+    ],
+    "example": {
+      "title": "Responsive Design & Accessible Styling example",
+      "code": "@media (max-width: 40rem) {\n  .cards { grid-template-columns: 1fr; }\n}\nbutton:focus-visible { outline: 3px solid #3157b7; outline-offset: 3px; }",
+      "explanation": "The media query changes the card grid at narrow widths; the focus style supports keyboard navigation."
+    },
+    "questions": [
+      [
+        "Responsive",
+        "What does responsive layout adapt to?",
+        "Available space",
+        "Only database size",
+        "Only source filenames",
+        "Only server ports"
+      ],
+      [
+        "Media queries",
+        "Which condition targets narrow viewports here?",
+        "max-width:40rem",
+        "color:blue",
+        "font:bold",
+        "display:none always"
+      ],
+      [
+        "Example",
+        "How many columns remain in the narrow rule?",
+        "One",
+        "Two",
+        "Three",
+        "Zero"
+      ],
+      [
+        "Viewport",
+        "Which HTML metadata supports intended mobile sizing?",
+        "Viewport meta",
+        "Only title",
+        "Only alt",
+        "Only a footer"
+      ],
+      [
+        "Focus",
+        "Should keyboard focus remain visible?",
+        "Yes",
+        "No",
+        "Only for mouse users",
+        "Only on desktop"
+      ],
+      [
+        "Outlines",
+        "Should outlines be removed without replacement?",
+        "No",
+        "Yes always",
+        "Only for buttons",
+        "Only for links"
+      ],
+      [
+        "Color",
+        "Should color alone communicate every status?",
+        "No",
+        "Yes",
+        "Only red",
+        "Only green"
+      ],
+      [
+        "Text",
+        "What should be tested with zoom?",
+        "Readability and layout",
+        "Only a database name",
+        "Only a compiler flag",
+        "Only the image filename"
+      ],
+      [
+        "Overflow",
+        "What often reveals layout problems?",
+        "Long content and narrow widths",
+        "Only short empty pages",
+        "Only large screens",
+        "Only comments"
+      ],
+      [
+        "Practice",
+        "What should the final style review include?",
+        "Focus, contrast, zoom, and overflow",
+        "Only colors",
+        "Only class names",
+        "Only file dates"
+      ]
+    ],
+    "slug": "css-lesson-5",
+    "subjectId": "css",
+    "order": 5
+  }
+]

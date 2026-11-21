@@ -1,0 +1,29 @@
+{
+  "name": "coderz-academy-assessment-portal",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "test": "npm run test --workspaces --if-present",
+    "seed:computer": "npm run seed:computer -w server",
+    "seed:notepad": "npm run seed:notepad -w server",
+    "seed:word": "npm run seed:word -w server",
+    "seed:excel": "npm run seed:excel -w server",
+    "seed:c": "npm run seed:c -w server",
+    "seed:cpp": "npm run seed:cpp -w server",
+    "seed:java": "npm run seed:java -w server",
+    "seed:mysql": "npm run seed:mysql -w server",
+    "seed:fullstack": "npm run seed:fullstack -w server",
+    "seed:data-analyst": "npm run seed:data-analyst -w server",
+    "seed:data-science": "npm run seed:data-science -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

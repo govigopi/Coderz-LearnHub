@@ -1,0 +1,231 @@
+{
+  "slug": "computer-files-and-folders",
+  "title": "Files & Folders",
+  "duration": "20 min",
+  "sourcePages": "21-27",
+  "summary": "Organize documents, recognize file extensions, and practise folder operations.",
+  "objectives": [
+    "Distinguish files, folders, and subfolders",
+    "Recognize common file extensions",
+    "Create, rename, and delete a practice folder"
+  ],
+  "notes": [
+    "A file is a named collection of stored data: a document, picture, sound recording, or program. Files are stored on storage media and can be organized into folders.",
+    "A folder, also called a directory, organizes files and other folders. A folder inside another folder is a subfolder.",
+    "A filename extension is a suffix such as .txt or .jpg that helps identify file type. Extensions are not limited to three characters; .docx and .html are valid examples.",
+    "Picture formats include .bmp, .gif, and .jpg. Audio formats include .mp3 and .wav. Text and document formats include .txt, .rtf, .doc, and .docx.",
+    "Spreadsheet-related formats include .xls, .xlsx, and .csv. CSV stores text-based tabular data, not a full workbook with all spreadsheet features. Web pages often use .htm or .html.",
+    "On Windows, .exe usually identifies an executable program and .dll a dynamic-link library used by programs. Renaming an extension does not convert the contents.",
+    "To create a folder in Windows File Explorer, open the intended location, right-click empty space, choose New -> Folder, type a name, and press Enter. Menu appearance varies by version.",
+    "To rename a selected folder, choose Rename or press F2, type the new name, and press Enter. Renaming changes the name, not the contents.",
+    "To delete a selected practice folder, use Delete. Ordinary deletion on a local Windows drive usually uses the Recycle Bin, but removable or network locations and other settings can behave differently. Delete only your own practice items.",
+    "Practice: create Computer Practice in a safe personal location. Create a Notes subfolder, rename it Lessons, then delete only that empty Lessons folder."
+  ],
+  "example": {
+    "title": "A simple folder structure",
+    "code": "Computer Practice/\n  Lessons/\n    introduction.txt\n  Pictures/\n    keyboard.jpg\n  marks.csv",
+    "explanation": "Folders group related files. The extensions identify different data formats."
+  },
+  "questions": [
+    [
+      "Files",
+      "What is a file?",
+      "A named collection of stored data",
+      "Only a physical keyboard",
+      "Only an empty desk",
+      "Only a monitor button"
+    ],
+    [
+      "Folders",
+      "What is another name for a folder?",
+      "Directory",
+      "Microprocessor",
+      "Compiler",
+      "Speaker"
+    ],
+    [
+      "Folders",
+      "What can a folder contain?",
+      "Files and other folders",
+      "Only one text character",
+      "Only RAM chips",
+      "Only printer ink"
+    ],
+    [
+      "Folders",
+      "A folder inside another is called what?",
+      "Subfolder",
+      "File extension",
+      "Mainframe",
+      "Compiler"
+    ],
+    [
+      "Organization",
+      "Why use folders?",
+      "To organize related files",
+      "To increase RAM automatically",
+      "To turn pictures into sound",
+      "To replace an OS"
+    ],
+    [
+      "Extensions",
+      "What is the extension in notes.txt?",
+      ".txt",
+      "notes",
+      ".notes",
+      "txt.notes"
+    ],
+    [
+      "Extensions",
+      "Which statement is correct?",
+      "Extensions can exceed three characters",
+      "Extensions are always one character",
+      "Extensions are always exactly three characters",
+      "Extensions never use a period separator"
+    ],
+    [
+      "Pictures",
+      "Which is a common image extension?",
+      ".jpg",
+      ".mp3",
+      ".txt",
+      ".exe"
+    ],
+    [
+      "Pictures",
+      "Which pair contains image extensions?",
+      ".bmp and .gif",
+      ".mp3 and .wav",
+      ".exe and .dll",
+      ".txt and .rtf"
+    ],
+    [
+      "Audio",
+      "Which commonly identifies audio?",
+      ".mp3",
+      ".jpg",
+      ".docx",
+      ".html"
+    ],
+    [
+      "Audio",
+      "Which pair contains audio extensions?",
+      ".mp3 and .wav",
+      ".gif and .bmp",
+      ".doc and .docx",
+      ".htm and .html"
+    ],
+    [
+      "Documents",
+      "Which identifies a Word document?",
+      ".docx",
+      ".jpg",
+      ".mp3",
+      ".dll"
+    ],
+    [
+      "Documents",
+      "Which identifies a plain-text file?",
+      ".txt",
+      ".exe",
+      ".wav",
+      ".bmp"
+    ],
+    [
+      "Documents",
+      "Which means Rich Text Format?",
+      ".rtf",
+      ".mp3",
+      ".jpg",
+      ".dll"
+    ],
+    [
+      "Spreadsheets",
+      "Which is a spreadsheet workbook extension?",
+      ".xlsx",
+      ".wav",
+      ".bmp",
+      ".exe"
+    ],
+    [
+      "Spreadsheets",
+      "CSV is mainly used for what?",
+      "Text-based tabular data",
+      "Only sound recordings",
+      "Only executable programs",
+      "Only monitor firmware"
+    ],
+    [
+      "Web pages",
+      "Which pair identifies web pages?",
+      ".htm and .html",
+      ".mp3 and .wav",
+      ".bmp and .jpg",
+      ".xls and .xlsx"
+    ],
+    [
+      "Programs",
+      "On Windows, .exe usually identifies what?",
+      "An executable program",
+      "A plain-text note",
+      "A music recording",
+      "A JPEG picture"
+    ],
+    [
+      "Programs",
+      "What does .dll commonly identify?",
+      "A dynamic-link library",
+      "A WAV recording",
+      "An HTML page",
+      "A paper printout"
+    ],
+    [
+      "Extensions",
+      "Renaming photo.jpg to photo.txt does what?",
+      "Changes the name without converting the contents",
+      "Converts the picture to text",
+      "Always deletes all image data",
+      "Creates an audio file"
+    ],
+    [
+      "Creating folders",
+      "Which File Explorer action creates a folder?",
+      "New -> Folder",
+      "Print -> Speaker",
+      "Rename -> RAM",
+      "Output -> Keyboard"
+    ],
+    [
+      "Creating folders",
+      "What normally confirms a new folder name?",
+      "Enter",
+      "Moving the mouse only",
+      "Muting audio",
+      "Turning off power"
+    ],
+    [
+      "Renaming",
+      "Which Windows key commonly renames a selected folder?",
+      "F2",
+      "F5",
+      "Escape",
+      "Space alone"
+    ],
+    [
+      "Renaming",
+      "Renaming a folder normally changes what?",
+      "Its name",
+      "All its file contents",
+      "Physical RAM size",
+      "OS type"
+    ],
+    [
+      "Deleting",
+      "What should you delete in the practice exercise?",
+      "Only your own empty practice folder",
+      "Every folder on the drive",
+      "System folders",
+      "Another student's files"
+    ]
+  ]
+}

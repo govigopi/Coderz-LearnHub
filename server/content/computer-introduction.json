@@ -1,0 +1,231 @@
+{
+  "slug": "computer-introduction-and-generations",
+  "title": "Introduction & Generations",
+  "duration": "18 min",
+  "sourcePages": "2-9",
+  "summary": "Learn what a computer does and how its core technology developed.",
+  "objectives": [
+    "Describe input, processing, storage, and output",
+    "Explain computer capabilities and limitations",
+    "Recognize the technologies of computer generations"
+  ],
+  "notes": [
+    "A computer is an electronic device that accepts data, follows instructions to process it, stores it, and produces results. It can do far more than arithmetic.",
+    "Data is the raw material entered into a computer; processing works on that data; useful results are information. Stored data can be retrieved later.",
+    "The abacus, calculator, and computer illustrate approaches to calculation. General-purpose computers run many programs; calculator features vary by model.",
+    "Charles Babbage designed the Difference Engine for mathematical tables and the Analytical Engine as a general-purpose mechanical computing design.",
+    "Computer features include speed, accuracy, versatility, automation, diligence, and storage capacity. Accuracy depends on correct data and instructions.",
+    "Automation runs instructions with reduced manual intervention. Diligence means repeating tasks consistently. Computers do not have human feelings or judgment.",
+    "A common generation framework associates the first generation with vacuum tubes, the second with transistors, the third with integrated circuits, and the fourth with microprocessors and large-scale integration.",
+    "ENIAC, EDVAC, and EDSAC are early computers. An integrated circuit combines circuit elements on a chip. SSI, MSI, LSI, and VLSI describe increasing scales of integration.",
+    "Fifth-generation discussions focus on AI and knowledge processing. The handbook describes this as future work, but AI systems already exist. Generation date boundaries vary; focus on technologies.",
+    "Practice: describe how a marksheet uses input, processing, storage, and output. List the technologies of the first four generations."
+  ],
+  "example": {
+    "title": "Prepare a marksheet",
+    "code": "INPUT: student marks\nPROCESS: calculate total and average\nSTORE: save the marksheet\nOUTPUT: display or print the result",
+    "explanation": "The computer processes data, saves it for later retrieval, and presents results."
+  },
+  "questions": [
+    [
+      "Fundamentals",
+      "A computer is best described as what?",
+      "An electronic device that processes data",
+      "A paper cabinet",
+      "Only an adding machine",
+      "A printer cartridge"
+    ],
+    [
+      "Input",
+      "Entering student marks is which operation?",
+      "Input",
+      "Output",
+      "Deletion",
+      "Printing"
+    ],
+    [
+      "Processing",
+      "Calculating an average is which operation?",
+      "Processing",
+      "Storage only",
+      "Input only",
+      "Folder naming"
+    ],
+    [
+      "Output",
+      "Displaying a result on a monitor is what?",
+      "Output",
+      "Input",
+      "A programming language",
+      "Primary memory"
+    ],
+    [
+      "Storage",
+      "What allows saved marks to be used tomorrow?",
+      "Storage and retrieval",
+      "Deleting the file",
+      "Turning off the monitor only",
+      "Changing the keyboard"
+    ],
+    [
+      "Data",
+      "Raw marks before calculation are what?",
+      "Data",
+      "A generation",
+      "Hardware only",
+      "An operating system"
+    ],
+    [
+      "Information",
+      "A calculated class average is an example of what?",
+      "Processed information",
+      "An input device",
+      "A vacuum tube",
+      "A file extension"
+    ],
+    [
+      "History",
+      "Who designed the Difference Engine?",
+      "Charles Babbage",
+      "A printer manufacturer",
+      "A keyboard controller",
+      "A spreadsheet user"
+    ],
+    [
+      "History",
+      "The Difference Engine was intended for what?",
+      "Mathematical tables",
+      "Audio recordings",
+      "Web pages",
+      "Photographs"
+    ],
+    [
+      "History",
+      "Which design aimed at general-purpose mechanical computing?",
+      "Analytical Engine",
+      "Joystick",
+      "Laser printer",
+      "Pen drive"
+    ],
+    [
+      "Speed",
+      "Which feature describes rapid operations?",
+      "Speed",
+      "Feelings",
+      "File extension",
+      "Manual entry"
+    ],
+    [
+      "Accuracy",
+      "Incorrect input can lead to what?",
+      "Incorrect results",
+      "Guaranteed correct results",
+      "A new generation",
+      "More RAM automatically"
+    ],
+    [
+      "Versatility",
+      "Using a computer for accounts, music, and writing illustrates what?",
+      "Versatility",
+      "Only calculation",
+      "Volatility",
+      "A single fixed task"
+    ],
+    [
+      "Automation",
+      "A program running a repeated task illustrates what?",
+      "Automation",
+      "Manual calculation only",
+      "Folder deletion",
+      "Analog measurement only"
+    ],
+    [
+      "Diligence",
+      "Consistently repeating a task without human fatigue illustrates what?",
+      "Diligence",
+      "Human emotion",
+      "A file format",
+      "A printer fault"
+    ],
+    [
+      "Limitations",
+      "Which statement is appropriate?",
+      "Computers do not have human feelings",
+      "Computers always understand intentions",
+      "Computers never need instructions",
+      "Computers cannot store data"
+    ],
+    [
+      "Generations",
+      "Vacuum tubes characterize which generation?",
+      "First",
+      "Second",
+      "Third",
+      "Fourth"
+    ],
+    [
+      "Generations",
+      "Transistors characterize which generation?",
+      "Second",
+      "First",
+      "Third",
+      "Fourth"
+    ],
+    [
+      "Generations",
+      "Integrated circuits characterize which generation?",
+      "Third",
+      "First",
+      "Second",
+      "The abacus era"
+    ],
+    [
+      "Generations",
+      "Microprocessors characterize which generation?",
+      "Fourth",
+      "First",
+      "Second",
+      "The abacus era"
+    ],
+    [
+      "Integration",
+      "What does IC stand for?",
+      "Integrated Circuit",
+      "Input Calculator",
+      "Internal Cabinet",
+      "Information Column"
+    ],
+    [
+      "Integration",
+      "What does VLSI stand for?",
+      "Very Large Scale Integration",
+      "Visual Local Storage Input",
+      "Variable Light Signal Interface",
+      "Virtual List System Index"
+    ],
+    [
+      "History",
+      "Which is an early electronic computer?",
+      "ENIAC",
+      "USB pen drive",
+      "Folder",
+      "File extension"
+    ],
+    [
+      "AI",
+      "What is a focus of fifth-generation computing discussions?",
+      "Artificial intelligence",
+      "Paper storage only",
+      "Removing all software",
+      "Numeric keys only"
+    ],
+    [
+      "Applications",
+      "What makes a computer general-purpose?",
+      "Running programs for many tasks",
+      "Only adding numbers",
+      "Having no storage",
+      "Being unable to process text"
+    ]
+  ]
+}

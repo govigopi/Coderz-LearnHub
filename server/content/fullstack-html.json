@@ -1,0 +1,532 @@
+[
+  {
+    "title": "HTML Documents & Elements",
+    "summary": "Structure a readable web document.",
+    "duration": "15 min",
+    "objectives": [
+      "Build a minimal document",
+      "Distinguish elements and attributes",
+      "Set language and metadata"
+    ],
+    "notes": [
+      "HTML describes document structure and meaning; CSS styles it and JavaScript adds behavior. A browser parses HTML into a document tree.",
+      "A normal document begins with <!doctype html>, followed by html, head, and body. Put metadata in head and visible page content in body. Set lang on html and use a meaningful title.",
+      "Elements can contain text and other elements. Attributes provide additional information in the opening tag. Nest and close elements correctly; void elements such as img do not have closing tags.",
+      "Practice: create index.html with lang=\"en\", a UTF-8 charset, a page title, one heading, and two paragraphs. Open it in a browser and inspect its structure."
+    ],
+    "example": {
+      "title": "HTML Documents & Elements example",
+      "code": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Learning</title></head>\n<body><h1>My learning plan</h1><p>Practise every day.</p></body>\n</html>",
+      "explanation": "Save as index.html and open in a browser. The title labels the browser tab; the heading and paragraph appear in the document."
+    },
+    "questions": [
+      [
+        "Purpose",
+        "What does HTML mainly describe?",
+        "Document structure and meaning",
+        "Only page colors",
+        "Database transactions",
+        "Server processes"
+      ],
+      [
+        "Doctype",
+        "Which begins the normal document here?",
+        "<!doctype html>",
+        "<start>",
+        "<?java>",
+        "<css>"
+      ],
+      [
+        "Head",
+        "Where does page metadata belong?",
+        "head",
+        "Only a paragraph",
+        "Only a footer",
+        "Only a form button"
+      ],
+      [
+        "Body",
+        "Where does visible page content normally belong?",
+        "body",
+        "title only",
+        "meta only",
+        "doctype"
+      ],
+      [
+        "Language",
+        "Which attribute declares the document language?",
+        "lang",
+        "src",
+        "href",
+        "method"
+      ],
+      [
+        "Title",
+        "What does title provide?",
+        "The document's title",
+        "Only a body heading",
+        "A database name",
+        "A CSS selector"
+      ],
+      [
+        "Elements",
+        "What adds information to an opening element tag?",
+        "Attributes",
+        "Only comments",
+        "Only closing slashes",
+        "Only stylesheets"
+      ],
+      [
+        "Nesting",
+        "How should nested elements be closed?",
+        "In a correctly nested order",
+        "In any random order",
+        "Only at page reload",
+        "Only with JavaScript"
+      ],
+      [
+        "Void elements",
+        "Which is a void element?",
+        "img",
+        "p",
+        "div",
+        "section"
+      ],
+      [
+        "Practice",
+        "What should the first page include?",
+        "A title, heading, and paragraphs",
+        "Only an empty file",
+        "A production password",
+        "Only a database query"
+      ]
+    ],
+    "slug": "html-lesson-1",
+    "subjectId": "html",
+    "order": 1
+  },
+  {
+    "title": "Semantic Text & Page Regions",
+    "summary": "Use meaningful text and landmark elements.",
+    "duration": "15 min",
+    "objectives": [
+      "Organize headings",
+      "Use lists and emphasis",
+      "Choose semantic page regions"
+    ],
+    "notes": [
+      "Headings h1 through h6 express hierarchy, not just font size. Choose a logical outline. Paragraphs use p; unordered lists use ul and list items use li.",
+      "Use strong for importance and em for stress emphasis. Choose elements for meaning rather than selecting them only for default appearance.",
+      "header, nav, main, section, article, and footer can describe page regions. A div is a generic container when no more specific semantic element fits.",
+      "Practice: build a course page with navigation, a main region, section headings, an unordered skills list, and a footer. Read it without CSS and check the outline."
+    ],
+    "example": {
+      "title": "Semantic Text & Page Regions example",
+      "code": "<main>\n  <h1>Course plan</h1>\n  <section><h2>Skills</h2><ul><li>HTML</li><li>CSS</li></ul></section>\n</main>",
+      "explanation": "This is a body fragment. Place it inside the body of the first lesson document."
+    },
+    "questions": [
+      [
+        "Headings",
+        "What do heading levels express?",
+        "Content hierarchy",
+        "Only font size",
+        "Database order",
+        "Image dimensions"
+      ],
+      [
+        "Paragraphs",
+        "Which marks a paragraph?",
+        "p",
+        "img",
+        "meta",
+        "input"
+      ],
+      [
+        "Lists",
+        "Which is an unordered list container?",
+        "ul",
+        "li alone",
+        "p",
+        "title"
+      ],
+      [
+        "List items",
+        "Which marks each list item?",
+        "li",
+        "ul only",
+        "head",
+        "link"
+      ],
+      [
+        "Emphasis",
+        "Which expresses strong importance?",
+        "strong",
+        "div always",
+        "span always",
+        "br"
+      ],
+      [
+        "Regions",
+        "Which identifies the main content?",
+        "main",
+        "meta",
+        "title",
+        "style only"
+      ],
+      [
+        "Navigation",
+        "Which marks navigation links?",
+        "nav",
+        "img",
+        "input",
+        "thead"
+      ],
+      [
+        "Generic container",
+        "When is div useful?",
+        "When a generic container is needed",
+        "As a replacement for every heading",
+        "Only inside head",
+        "Only for images"
+      ],
+      [
+        "Meaning",
+        "Should semantics be chosen only for default appearance?",
+        "No",
+        "Yes always",
+        "Only for lists",
+        "Only for paragraphs"
+      ],
+      [
+        "Practice",
+        "How can you check the document structure?",
+        "Read the heading outline without CSS",
+        "Only inspect colors",
+        "Only rename the file",
+        "Only zoom"
+      ]
+    ],
+    "slug": "html-lesson-2",
+    "subjectId": "html",
+    "order": 2
+  },
+  {
+    "title": "Links, Images & Paths",
+    "summary": "Connect pages and provide useful image alternatives.",
+    "duration": "15 min",
+    "objectives": [
+      "Create links",
+      "Resolve relative paths",
+      "Describe meaningful images"
+    ],
+    "notes": [
+      "Use a with href for a link. Link text should describe the destination. Relative paths depend on the current document URL; an absolute URL includes its full location.",
+      "Images use img with src and alt. Useful alt text communicates the relevant meaning; decorative images can use an empty alt attribute.",
+      "Dimensions can reserve image space, but do not stretch an image without preserving its proportions. A broken path is different from a missing alt description.",
+      "Practice: link to a local about.html page, add a permitted image with descriptive alt text, and check both paths. Use a button rather than a fake link for a page action."
+    ],
+    "example": {
+      "title": "Links, Images & Paths example",
+      "code": "<a href=\"about.html\">About the academy</a>\n<img src=\"images/keyboard.jpg\" alt=\"Keyboard used in the training lab\" width=\"320\">",
+      "explanation": "These are body fragments. The local files must exist at the referenced paths; use your own permitted image."
+    },
+    "questions": [
+      [
+        "Links",
+        "Which attribute gives a link destination?",
+        "href",
+        "src",
+        "alt",
+        "type"
+      ],
+      [
+        "Images",
+        "Which attribute provides an image resource path?",
+        "src",
+        "href",
+        "action",
+        "method"
+      ],
+      [
+        "Alternative text",
+        "What does alt communicate for a meaningful image?",
+        "Its relevant meaning",
+        "Only its file size",
+        "Only its extension",
+        "Only its pixel color"
+      ],
+      [
+        "Decorative images",
+        "What can a purely decorative image use?",
+        "alt=\"\"",
+        "No src ever",
+        "A fake password as alt",
+        "Only title instead of alt"
+      ],
+      [
+        "Paths",
+        "What determines a relative URL's resolution?",
+        "The current document URL",
+        "Only the image color",
+        "Only the file size",
+        "Only a CSS class"
+      ],
+      [
+        "Link text",
+        "Which is clearer link text?",
+        "About the academy",
+        "Click here without context",
+        "A blank label",
+        "Only a period"
+      ],
+      [
+        "Actions",
+        "Which suits an action rather than navigation?",
+        "button",
+        "a without a real destination",
+        "meta",
+        "title"
+      ],
+      [
+        "Images",
+        "Should an image be stretched arbitrarily?",
+        "No",
+        "Yes always",
+        "Only for JPEG",
+        "Only with alt"
+      ],
+      [
+        "Debugging",
+        "If a local image does not load, first check what?",
+        "Its path and file availability",
+        "Only the heading font",
+        "Only the database",
+        "Only the Java version"
+      ],
+      [
+        "Practice",
+        "What must exist for the sample local link?",
+        "about.html at the resolved path",
+        "Only a CSS rule",
+        "Only an SQL row",
+        "Only a server password"
+      ]
+    ],
+    "slug": "html-lesson-3",
+    "subjectId": "html",
+    "order": 3
+  },
+  {
+    "title": "Forms & Input Labels",
+    "summary": "Build understandable forms with browser input controls.",
+    "duration": "15 min",
+    "objectives": [
+      "Associate labels and controls",
+      "Choose field types",
+      "Understand submission and validation"
+    ],
+    "notes": [
+      "A form groups controls for submission. Labels should be programmatically associated with inputs, for example label for=\"email\" and input id=\"email\".",
+      "The name attribute identifies a submitted field. type=\"email\" enables email-specific browser behavior; required asks the browser to reject a missing value during normal form validation.",
+      "GET commonly encodes form data in the URL query; POST sends a request body. Client-side validation is helpful but the server must also validate untrusted input.",
+      "Practice: make a sample enquiry form with a labelled name, required email, and submit button. Do not send real personal information or post to an unknown endpoint."
+    ],
+    "example": {
+      "title": "Forms & Input Labels example",
+      "code": "<form>\n<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<button type=\"submit\">Send enquiry</button>\n</form>",
+      "explanation": "Place this fragment in a test document. Without a configured action, this is a browser form demonstration, not a working enquiry service."
+    },
+    "questions": [
+      [
+        "Labels",
+        "Which connects label for=\"email\" to its control?",
+        "input id=\"email\"",
+        "Only its placeholder",
+        "Only its color",
+        "Only its filename"
+      ],
+      [
+        "Submission",
+        "Which attribute supplies the field's submission key?",
+        "name",
+        "class only",
+        "alt",
+        "lang"
+      ],
+      [
+        "Email",
+        "Which input type enables email-specific browser behavior?",
+        "email",
+        "paragraph",
+        "image only",
+        "database"
+      ],
+      [
+        "Required",
+        "What does required ask the browser to check?",
+        "That a value is provided",
+        "That the server trusts it",
+        "That it is unique in a database",
+        "That it is always safe"
+      ],
+      [
+        "Validation",
+        "Must the server also validate input?",
+        "Yes",
+        "No, HTML is sufficient",
+        "Only if CSS is absent",
+        "Only for labels"
+      ],
+      [
+        "GET",
+        "Where is GET form data commonly encoded?",
+        "In the URL query",
+        "Only in an image",
+        "Only in a stylesheet",
+        "Only in a Java class"
+      ],
+      [
+        "POST",
+        "Where does POST commonly send form data?",
+        "In a request body",
+        "Only in alt text",
+        "Only in a filename",
+        "Only in CSS"
+      ],
+      [
+        "Button",
+        "Which explicitly submits a form?",
+        "button type=\"submit\"",
+        "meta",
+        "title",
+        "img"
+      ],
+      [
+        "Privacy",
+        "What should be used in the exercise?",
+        "Sample values",
+        "Real passwords",
+        "Unapproved private records",
+        "Production credentials"
+      ],
+      [
+        "Service",
+        "Does the fragment alone create an enquiry backend?",
+        "No",
+        "Yes always",
+        "Only if required is set",
+        "Only if named email"
+      ]
+    ],
+    "slug": "html-lesson-4",
+    "subjectId": "html",
+    "order": 4
+  },
+  {
+    "title": "Tables, Accessibility & Page Review",
+    "summary": "Present tabular data and check a complete page.",
+    "duration": "15 min",
+    "objectives": [
+      "Build a data table",
+      "Identify table headers",
+      "Review structure and keyboard access"
+    ],
+    "notes": [
+      "Use tables for tabular data, not as the default page layout system. Rows use tr; data cells use td; header cells use th. A caption can name the table.",
+      "For a simple table, scope=\"col\" or scope=\"row\" can identify what a header applies to. Keep headers clear and the table structure understandable.",
+      "Check keyboard access, visible focus, labels, meaningful links, image alternatives, and heading order. Browser developer tools help inspect the document tree.",
+      "Practice: add a small timetable to the course page, then review it using only the keyboard. Check file paths and confirm the page remains understandable without styling."
+    ],
+    "example": {
+      "title": "Tables, Accessibility & Page Review example",
+      "code": "<table>\n<caption>Study timetable</caption>\n<tr><th scope=\"col\">Day</th><th scope=\"col\">Topic</th></tr>\n<tr><td>Monday</td><td>HTML</td></tr>\n</table>",
+      "explanation": "This table fragment presents one sample timetable record with column headers."
+    },
+    "questions": [
+      [
+        "Tables",
+        "What is the main purpose of this table?",
+        "Tabular data",
+        "Every page layout",
+        "Executing JavaScript",
+        "Storing passwords"
+      ],
+      [
+        "Rows",
+        "Which creates a table row?",
+        "tr",
+        "td only",
+        "th only",
+        "caption only"
+      ],
+      [
+        "Cells",
+        "Which marks an ordinary data cell?",
+        "td",
+        "tr",
+        "meta",
+        "title"
+      ],
+      [
+        "Headers",
+        "Which marks a header cell?",
+        "th",
+        "td always",
+        "p",
+        "div"
+      ],
+      [
+        "Caption",
+        "What can caption provide?",
+        "A table title",
+        "Only cell color",
+        "Only row height",
+        "Only a filename"
+      ],
+      [
+        "Scope",
+        "What does scope=\"col\" describe?",
+        "A column header's association",
+        "A database collection",
+        "Only image size",
+        "Only page language"
+      ],
+      [
+        "Keyboard",
+        "What should keyboard users be able to see?",
+        "Where focus is",
+        "Only hidden pointer position",
+        "Only image metadata",
+        "Only table source names"
+      ],
+      [
+        "Inspection",
+        "Which helps inspect the document tree?",
+        "Browser developer tools",
+        "Only a SQL client",
+        "Only javac",
+        "Only a compiler flag"
+      ],
+      [
+        "Review",
+        "Which is an accessibility check?",
+        "Label and heading review",
+        "Only choosing more colors",
+        "Only removing alt",
+        "Only disabling focus"
+      ],
+      [
+        "Practice",
+        "Should the page remain understandable without styling?",
+        "Yes",
+        "No",
+        "Only if it contains no text",
+        "Only on a server"
+      ]
+    ],
+    "slug": "html-lesson-5",
+    "subjectId": "html",
+    "order": 5
+  }
+]

@@ -1,0 +1,228 @@
+{
+  "slug": "cpp-start",
+  "title": "C++ Syntax, Variables & Streams",
+  "duration": "20 min",
+  "summary": "Compile a C++ program and work with initialized values and standard streams.",
+  "objectives": [
+    "Recognize a C++ program",
+    "Initialize typed variables",
+    "Use streams and check input"
+  ],
+  "notes": [
+    "These examples use portable C++17. Save source as .cpp and compile with a C++ compiler. For GCC tools: g++ -std=c++17 -Wall -Wextra example.cpp -o example. Then run the generated program.",
+    "int main() is the entry function. Braces enclose its body and many statements end with semicolons. return 0; indicates successful completion.",
+    "Include <iostream> for std::cout and std::cin. std::cout << value writes output; std::cin >> variable reads formatted input. Check success, for example if (std::cin >> count), before using input.",
+    "Initialize variables such as int count{3}; double price{12.5}; bool ready{true}; char grade{'A'};. Reading an uninitialized local fundamental variable is unsafe.",
+    "Include <string> for std::string, an owning text type. Names are case-sensitive. const prevents modification through that name; auto deduces a static type from an initializer.",
+    "Use \\n for a newline. These examples use explicit std:: names. C and C++ are different languages despite sharing some syntax.",
+    "Practice: print an initialized quantity and price, compile with warnings, then try a small numeric input prompt that checks extraction success."
+  ],
+  "example": {
+    "title": "C++ Syntax, Variables & Streams worked example",
+    "code": "#include <iostream>\n#include <string>\nint main() {\n    int quantity{3};\n    std::string name{\"Notebook\"};\n    std::cout << name << \": \" << quantity << \"\\n\";\n    return 0;\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\nNotebook: 3\n"
+  },
+  "expectedOutput": "Notebook: 3\n",
+  "questions": [
+    [
+      "Language",
+      "What language is used in this course?",
+      "C++",
+      "Only C",
+      "Java",
+      "A spreadsheet language"
+    ],
+    [
+      "Files",
+      "Which is a common C++ source extension?",
+      ".cpp",
+      ".xlsx",
+      ".mp3",
+      ".docx"
+    ],
+    [
+      "Compiler",
+      "Which GCC driver normally builds C++ programs?",
+      "g++",
+      "javac",
+      "java",
+      "printf"
+    ],
+    [
+      "Standard",
+      "Which standard do these examples target?",
+      "C++17",
+      "C89 only",
+      "Java 17",
+      "A browser-only language"
+    ],
+    [
+      "Entry",
+      "Which is the entry function used here?",
+      "int main()",
+      "void start.xlsx",
+      "public class Main only",
+      "def main:"
+    ],
+    [
+      "Blocks",
+      "What encloses the function body?",
+      "Braces",
+      "Only brackets",
+      "Only quotes",
+      "Only angle brackets"
+    ],
+    [
+      "Statements",
+      "What ends many statements?",
+      "Semicolon",
+      "Colon always",
+      "Exclamation mark",
+      "File extension"
+    ],
+    [
+      "Header",
+      "Which header declares standard streams?",
+      "iostream",
+      "string.txt",
+      "stdio.xlsx",
+      "console.docx"
+    ],
+    [
+      "Output",
+      "Which stream provides normal output?",
+      "std::cout",
+      "std::cin",
+      "System.out",
+      "scanf"
+    ],
+    [
+      "Input",
+      "Which stream reads formatted input?",
+      "std::cin",
+      "std::cout",
+      "System.in only",
+      "printf"
+    ],
+    [
+      "Operators",
+      "Which operator writes to std::cout?",
+      "<<",
+      ">>",
+      ":=",
+      "==="
+    ],
+    [
+      "Operators",
+      "Which operator reads from std::cin?",
+      ">>",
+      "<<",
+      ":=",
+      "==="
+    ],
+    [
+      "Input",
+      "Before using numeric input, check what?",
+      "Extraction succeeded",
+      "Only the filename",
+      "Only the screen color",
+      "Only the compiler icon"
+    ],
+    [
+      "Initialization",
+      "Which initializes an int?",
+      "int count{3};",
+      "integer count:3",
+      "count := 3",
+      "int = count 3"
+    ],
+    [
+      "Types",
+      "Which type represents Boolean values?",
+      "bool",
+      "string.txt",
+      "worksheet",
+      "decimalfile"
+    ],
+    [
+      "Types",
+      "Which is a Boolean literal?",
+      "true",
+      "True",
+      "TRUE always",
+      "yes always"
+    ],
+    [
+      "Strings",
+      "Which is an owning text type?",
+      "std::string",
+      "int only",
+      "char always",
+      "std::cout"
+    ],
+    [
+      "Header",
+      "Which header declares std::string?",
+      "string",
+      "iostream.txt",
+      "vector.docx",
+      "array.mp3"
+    ],
+    [
+      "const",
+      "What does const on an initialized int do?",
+      "Prevents modification through that name",
+      "Makes a text file",
+      "Always makes it global",
+      "Removes its type"
+    ],
+    [
+      "auto",
+      "What does auto do with an initializer?",
+      "Deduces a static type",
+      "Makes all values dynamically typed",
+      "Always creates a pointer",
+      "Always reads input"
+    ],
+    [
+      "Case",
+      "Are count and Count the same identifier?",
+      "No",
+      "Yes always",
+      "Only in main",
+      "Only with braces"
+    ],
+    [
+      "Initialization",
+      "What should you avoid?",
+      "Reading an uninitialized local fundamental variable",
+      "Giving a clear name",
+      "Initializing a variable",
+      "Printing an initialized value"
+    ],
+    [
+      "Output",
+      "How can you put a new output item on another line?",
+      "Output a newline",
+      "Rename the source",
+      "Change the type to int",
+      "Recompile without changing output"
+    ],
+    [
+      "Example",
+      "What does the example print?",
+      "Notebook: 3",
+      "Notebook: 0",
+      "3: Notebook",
+      "Nothing"
+    ],
+    [
+      "Return",
+      "What does return 0; indicate here?",
+      "Successful completion",
+      "A printed zero automatically",
+      "A new loop",
+      "A new variable"
+    ]
+  ]
+}

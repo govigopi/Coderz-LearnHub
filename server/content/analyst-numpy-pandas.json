@@ -1,0 +1,617 @@
+[
+  {
+    "title": "NumPy Arrays, Shapes & Vector Operations",
+    "summary": "Represent numeric data and apply elementwise calculations.",
+    "duration": "20 min",
+    "objectives": [
+      "Create arrays",
+      "Inspect shapes and axes",
+      "Use masks and reductions"
+    ],
+    "notes": [
+      "np.array creates a NumPy ndarray from suitable sequence data.",
+      "An array with three rows and two columns has shape (3, 2).",
+      "An ndarray has one dtype; NumPy may coerce mixed inputs to a compatible common type.",
+      "The * operator multiplies corresponding elements when shapes are compatible.",
+      "A sum reduction combines the numeric elements into their total.",
+      "An expression such as amounts >= 30 produces a Boolean selection mask.",
+      "Reducing axis 0 collapses the row dimension and leaves a total for each column.",
+      "Reducing axis 1 collapses the columns and leaves a total for each row.",
+      "Broadcasting allows compatible scalar arithmetic across array elements.",
+      "Broadcasting requires compatible trailing dimensions; incompatible shapes raise an error.",
+      "Practice: Create a two-column numeric array, inspect its shape, and compare a column total with a row total."
+    ],
+    "example": {
+      "title": "NumPy Arrays, Shapes & Vector Operations worked example",
+      "code": "import numpy as np\nunits = np.array([2, 3, 1])\nprices = np.array([50, 10, 20])\namounts = units * prices\nprint(amounts.tolist())\nprint(int(amounts.sum()))\nprint(amounts[amounts >= 30].tolist())",
+      "explanation": "Requires NumPy in a separate Python environment. Prints [100, 30, 20], 150, and [100, 30]."
+    },
+    "questions": [
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "Which function constructs an array from a Python list?",
+        "np.array",
+        "np.document",
+        "np.sheet",
+        "np.database",
+        "np.array creates a NumPy ndarray from suitable sequence data."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "What does shape describe?",
+        "The length of each array dimension",
+        "A chart color",
+        "The filename",
+        "Only the maximum",
+        "An array with three rows and two columns has shape (3, 2)."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "What does a standard NumPy numeric array usually have?",
+        "One common dtype",
+        "A separate arbitrary schema per cell",
+        "Only text",
+        "Only one element",
+        "An ndarray has one dtype; NumPy may coerce mixed inputs to a compatible common type."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "For arrays [2,3,1] and [50,10,20], what does * do?",
+        "Elementwise multiplication",
+        "A database join",
+        "String concatenation always",
+        "Matrix multiplication always",
+        "The * operator multiplies corresponding elements when shapes are compatible."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "What is the sum of [100,30,20]?",
+        "150",
+        "120",
+        "3",
+        "100",
+        "A sum reduction combines the numeric elements into their total."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "What is a Boolean mask used for?",
+        "Selecting elements satisfying a condition",
+        "Encrypting a file",
+        "Changing a variable name",
+        "Creating a worksheet tab",
+        "An expression such as amounts >= 30 produces a Boolean selection mask."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "For a 2D array, sum(axis=0) produces what?",
+        "Column totals",
+        "Only a row label",
+        "A file export",
+        "Every value unchanged",
+        "Reducing axis 0 collapses the row dimension and leaves a total for each column."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "For a 2D array, sum(axis=1) produces what?",
+        "Row totals",
+        "Column names",
+        "A database schema",
+        "A chart title",
+        "Reducing axis 1 collapses the columns and leaves a total for each row."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "What happens when adding scalar 10 to a numeric array?",
+        "10 is added to each element",
+        "Only the first element changes",
+        "A row is deleted",
+        "The array becomes a dictionary",
+        "Broadcasting allows compatible scalar arithmetic across array elements."
+      ],
+      [
+        "NumPy Arrays, Shapes & Vector Operations",
+        "Can incompatible array shapes always be broadcast?",
+        "No",
+        "Yes",
+        "Only if the array is named data",
+        "Only after printing",
+        "Broadcasting requires compatible trailing dimensions; incompatible shapes raise an error."
+      ]
+    ],
+    "subjectId": "numpy-pandas",
+    "slug": "numpy-pandas-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "DataFrames, Inspection & Selection",
+    "summary": "Inspect labeled tables and select records deliberately.",
+    "duration": "20 min",
+    "objectives": [
+      "Create a DataFrame",
+      "Inspect types and missing values",
+      "Select columns and rows"
+    ],
+    "notes": [
+      "A pandas DataFrame organizes rows and named columns that may have different types.",
+      "Selecting a single DataFrame column commonly returns a pandas Series.",
+      "head provides a quick preview, not proof that all records are valid.",
+      "DataFrame shape is a tuple of row count and column count.",
+      "Inspect types before calculations because imported numeric data may arrive as text.",
+      "Column labels identify Series or subsets of a DataFrame.",
+      "loc selects by labels or suitable Boolean masks; label slices usually include both endpoints.",
+      "iloc uses zero-based integer positions; its slices follow Python stop-exclusive behavior.",
+      "Boolean Series require elementwise operators such as & and parentheses to avoid precedence problems.",
+      "read_csv imports tabular text; types, encodings, delimiters, and identifiers may need explicit settings.",
+      "Practice: Load a small local CSV, inspect head, dtypes, shape and null counts, then select one region."
+    ],
+    "example": {
+      "title": "DataFrames, Inspection & Selection worked example",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\"region\": [\"North\", \"South\", \"North\"], \"amount\": [100, 30, 20]})\nprint(df.shape)\nprint(df.loc[df[\"amount\"] >= 30, \"region\"].tolist())\nprint(df.iloc[0][\"amount\"])",
+      "explanation": "Requires pandas. Prints (3, 2), [North, South] as a Python string list, and 100."
+    },
+    "questions": [
+      [
+        "DataFrames, Inspection & Selection",
+        "What is a DataFrame?",
+        "A labeled two-dimensional table",
+        "Only a chart",
+        "A database password",
+        "A one-character string",
+        "A pandas DataFrame organizes rows and named columns that may have different types."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What is a Series?",
+        "A one-dimensional labeled array",
+        "A whole folder",
+        "Only a SQL join",
+        "A Power BI page",
+        "Selecting a single DataFrame column commonly returns a pandas Series."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does df.head() show by default?",
+        "The first five rows",
+        "Only the last row",
+        "Every file on disk",
+        "Only column types",
+        "head provides a quick preview, not proof that all records are valid."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does df.shape return for three rows and two columns?",
+        "(3, 2)",
+        "(2, 3)",
+        "(6, 1)",
+        "(1, 6)",
+        "DataFrame shape is a tuple of row count and column count."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does df.dtypes help inspect?",
+        "Column data types",
+        "Only missing file paths",
+        "Chart titles",
+        "Only duplicate keys",
+        "Inspect types before calculations because imported numeric data may arrive as text."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does df['amount'] select?",
+        "The amount column",
+        "Every numeric column automatically",
+        "Only the last row",
+        "A filesystem directory",
+        "Column labels identify Series or subsets of a DataFrame."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does loc primarily use?",
+        "Labels and Boolean masks",
+        "Only integer positions",
+        "Chart colors",
+        "SQL credentials",
+        "loc selects by labels or suitable Boolean masks; label slices usually include both endpoints."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does iloc primarily use?",
+        "Integer positions",
+        "Only column spelling",
+        "A date locale",
+        "Chart annotations",
+        "iloc uses zero-based integer positions; its slices follow Python stop-exclusive behavior."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "How should two Series comparisons be combined elementwise?",
+        "Use & with parentheses around comparisons",
+        "Use Python and directly",
+        "Use a comma only",
+        "Use a filename",
+        "Boolean Series require elementwise operators such as & and parentheses to avoid precedence problems."
+      ],
+      [
+        "DataFrames, Inspection & Selection",
+        "What does pd.read_csv do?",
+        "Reads CSV data into a DataFrame",
+        "Creates a database automatically",
+        "Compiles a dashboard",
+        "Proves source accuracy",
+        "read_csv imports tabular text; types, encodings, delimiters, and identifiers may need explicit settings."
+      ]
+    ],
+    "subjectId": "numpy-pandas",
+    "slug": "numpy-pandas-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Missing Values, Types & Duplicate Rules",
+    "summary": "Clean values while keeping the original evidence.",
+    "duration": "20 min",
+    "objectives": [
+      "Detect missingness",
+      "Convert types explicitly",
+      "Define duplicate keys"
+    ],
+    "notes": [
+      "isna identifies pandas missing-value markers; empty strings need separate treatment.",
+      "Use isna or notna rather than relying on equality comparisons with NaN or other missing markers.",
+      "Trim surrounding whitespace before comparing text labels or keys.",
+      "Coercion makes invalid numeric strings missing; count and investigate those conversions.",
+      "Unknown values and genuine zeros have different meanings; imputation requires context.",
+      "Identifiers are labels rather than measures and may include significant formatting.",
+      "Specify the business key when detecting duplicates; repeated regions are not duplicate orders.",
+      "Choose which record to retain using a defensible rule such as a reliable latest update timestamp.",
+      "A working copy separates transformations from the in-memory source; still preserve source files separately.",
+      "Track nulls, rejected conversions, duplicates, and row-count changes so cleaning remains auditable.",
+      "Practice: Create a cleaning log listing invalid amounts, blank keys, duplicate keys, and chosen handling rules."
+    ],
+    "example": {
+      "title": "Missing Values, Types & Duplicate Rules worked example",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\"id\": [\"001\", \"002\", \"003\"], \"region\": [\" North \", \"South\", \"North\"], \"amount\": [\"100\", \"bad\", \"20\"]})\nclean = df.copy()\nclean[\"region\"] = clean[\"region\"].str.strip()\nclean[\"amount\"] = pd.to_numeric(clean[\"amount\"], errors=\"coerce\")\nprint(int(clean[\"amount\"].isna().sum()))\nprint(clean[\"region\"].tolist())",
+      "explanation": "Requires pandas. One invalid amount becomes missing; region labels become North, South, North. Missing values are flagged, not silently replaced."
+    },
+    "questions": [
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "Which method detects missing values?",
+        "isna()",
+        "sort_values()",
+        "head()",
+        "rename()",
+        "isna identifies pandas missing-value markers; empty strings need separate treatment."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "Why not compare missing values only with ==?",
+        "Missing markers can have special comparison behavior",
+        "Equality always finds every null",
+        "All blanks equal zero",
+        "Missingness is a chart option",
+        "Use isna or notna rather than relying on equality comparisons with NaN or other missing markers."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "What does str.strip() remove?",
+        "Leading and trailing whitespace",
+        "All internal letters",
+        "Every null row",
+        "Every repeated category",
+        "Trim surrounding whitespace before comparing text labels or keys."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "What does to_numeric(errors='coerce') do to invalid text?",
+        "Converts it to a missing numeric value",
+        "Always raises immediately",
+        "Changes it to 1",
+        "Keeps it as a valid integer",
+        "Coercion makes invalid numeric strings missing; count and investigate those conversions."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "Should every missing value be filled with zero?",
+        "No, use a justified rule",
+        "Yes always",
+        "Only if the column is wide",
+        "Only after sorting",
+        "Unknown values and genuine zeros have different meanings; imputation requires context."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "Why preserve identifiers as strings?",
+        "Leading zeros and label semantics may matter",
+        "They must be averaged",
+        "Strings guarantee uniqueness",
+        "Numbers cannot be imported",
+        "Identifiers are labels rather than measures and may include significant formatting."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "What does duplicated(subset=['id']) inspect?",
+        "Repeated id values",
+        "Repeated chart colors",
+        "All similar filenames",
+        "Only missing amounts",
+        "Specify the business key when detecting duplicates; repeated regions are not duplicate orders."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "What must precede drop_duplicates on a business key?",
+        "A documented retention rule",
+        "A random column rename",
+        "A new font",
+        "A chart export",
+        "Choose which record to retain using a defensible rule such as a reliable latest update timestamp."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "What does df.copy() help with here?",
+        "Keeping an unchanged source DataFrame",
+        "Automatically validating every value",
+        "Saving an external backup file",
+        "Deleting the input",
+        "A working copy separates transformations from the in-memory source; still preserve source files separately."
+      ],
+      [
+        "Missing Values, Types & Duplicate Rules",
+        "What should cleaning checks report?",
+        "Counts of affected records and reasons",
+        "Only the final row color",
+        "Only the Python version",
+        "Only the longest label",
+        "Track nulls, rejected conversions, duplicates, and row-count changes so cleaning remains auditable."
+      ]
+    ],
+    "subjectId": "numpy-pandas",
+    "slug": "numpy-pandas-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "GroupBy, Derived Columns & Summaries",
+    "summary": "Calculate business measures at the correct grain.",
+    "duration": "20 min",
+    "objectives": [
+      "Derive revenue",
+      "Aggregate by categories",
+      "Distinguish size from count"
+    ],
+    "notes": [
+      "Vectorized column arithmetic creates one amount per row.",
+      "GroupBy partitions rows by keys before applying an aggregation or transformation.",
+      "Summing an additive amount measure yields revenue for each group.",
+      "size counts group rows, while count counts nonmissing values in selected columns.",
+      "count ignores missing values, so it can differ from the row count.",
+      "nunique counts distinct values and excludes missing markers by default.",
+      "as_index=False keeps grouping keys as columns in the summary DataFrame.",
+      "Use aggregate numerators and denominators to respect differing group sizes.",
+      "pandas groupby normally drops null grouping keys unless dropna=False is used.",
+      "Named aggregation such as revenue=('amount','sum') documents the intended summary.",
+      "Practice: Calculate revenue and order count per region, then recompute overall average order value from totals."
+    ],
+    "example": {
+      "title": "GroupBy, Derived Columns & Summaries worked example",
+      "code": "import pandas as pd\ndf = pd.DataFrame({\"region\": [\"North\", \"South\", \"North\"], \"units\": [2, 3, 1], \"price\": [50, 10, 20]})\ndf[\"amount\"] = df[\"units\"] * df[\"price\"]\nsummary = df.groupby(\"region\", as_index=False).agg(revenue=(\"amount\", \"sum\"), orders=(\"amount\", \"size\"))\nprint(summary.to_dict(\"records\"))",
+      "explanation": "Requires pandas. Summary: North revenue 120 with 2 orders; South revenue 30 with 1 order."
+    },
+    "questions": [
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "How is a derived amount column calculated from units and price?",
+        "Multiply corresponding columns",
+        "Add column names",
+        "Count all labels",
+        "Sort by region",
+        "Vectorized column arithmetic creates one amount per row."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What does groupby('region') establish?",
+        "Groups of rows with the same region key",
+        "A database connection",
+        "A file deletion rule",
+        "A new Python installation",
+        "GroupBy partitions rows by keys before applying an aggregation or transformation."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "Which aggregation totals revenue?",
+        "sum",
+        "first always",
+        "size only",
+        "nunique only",
+        "Summing an additive amount measure yields revenue for each group."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What does GroupBy size count?",
+        "Rows in each group",
+        "Only nonmissing numeric amounts",
+        "Unique customers always",
+        "Only columns",
+        "size counts group rows, while count counts nonmissing values in selected columns."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What does GroupBy count exclude in its selected column?",
+        "Missing values",
+        "All zero values",
+        "All negative numbers",
+        "All integers",
+        "count ignores missing values, so it can differ from the row count."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What does nunique normally calculate?",
+        "Distinct nonmissing values",
+        "Total revenue",
+        "Number of characters in a title",
+        "Every repeated row",
+        "nunique counts distinct values and excludes missing markers by default."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What does as_index=False help produce?",
+        "Group keys as regular result columns",
+        "A guaranteed sorted source file",
+        "No aggregation",
+        "Only an image",
+        "as_index=False keeps grouping keys as columns in the summary DataFrame."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "How should overall average order value be computed?",
+        "Total revenue divided by total orders",
+        "An unweighted mean of regional averages always",
+        "Maximum price",
+        "Total region labels",
+        "Use aggregate numerators and denominators to respect differing group sizes."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What should be checked when group keys contain nulls?",
+        "Whether the grouping excludes them by default",
+        "That they always become zero",
+        "That they guarantee a duplicate",
+        "That they cannot occur",
+        "pandas groupby normally drops null grouping keys unless dropna=False is used."
+      ],
+      [
+        "GroupBy, Derived Columns & Summaries",
+        "What does named aggregation improve?",
+        "Explicit output column names and calculation intent",
+        "Automatic source truth",
+        "Mandatory rounding to integers",
+        "Elimination of all nulls",
+        "Named aggregation such as revenue=('amount','sum') documents the intended summary."
+      ]
+    ],
+    "subjectId": "numpy-pandas",
+    "slug": "numpy-pandas-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Merges, Reshaping & Dates",
+    "summary": "Combine related data without inflating records.",
+    "duration": "20 min",
+    "objectives": [
+      "Validate merge cardinality",
+      "Reshape summaries",
+      "Parse and summarize dates"
+    ],
+    "notes": [
+      "merge joins related tables using one or more key columns.",
+      "A left join preserves left records while unmatched right-side fields are missing.",
+      "Many left rows may match one right row; duplicate right keys violate this validation.",
+      "Multiple matches on both sides create combinations that can inflate totals.",
+      "The merge indicator helps identify left-only, right-only, and matched rows where applicable.",
+      "Concatenation stacks objects along an axis; verify column alignment and duplicate records.",
+      "melt reshapes measured columns into a long format useful for grouped analysis and plotting.",
+      "pivot_table can aggregate repeated combinations while arranging dimensions into rows and columns.",
+      "Explicit date formats make parsing intent clearer; invalid dates should be flagged and investigated.",
+      "pandas can match null keys together; inspect missing keys before merging to prevent unintended matches.",
+      "Practice: Merge a customer lookup into orders, inspect unmatched records, parse dates explicitly, and summarize revenue by month."
+    ],
+    "example": {
+      "title": "Merges, Reshaping & Dates worked example",
+      "code": "import pandas as pd\nsales = pd.DataFrame({\"id\": [1, 2, 3], \"region\": [\"North\", \"South\", \"North\"], \"amount\": [100, 30, 20]})\nregions = pd.DataFrame({\"region\": [\"North\", \"South\"], \"manager\": [\"Asha\", \"Ben\"]})\njoined = sales.merge(regions, on=\"region\", how=\"left\", validate=\"many_to_one\", indicator=True)\nprint(len(joined))\nprint(joined[\"amount\"].sum())\nprint(joined[\"_merge\"].astype(str).tolist())",
+      "explanation": "Requires pandas. Prints 3, 150, and three both labels. The many-to-one validation rejects duplicate lookup keys."
+    },
+    "questions": [
+      [
+        "Merges, Reshaping & Dates",
+        "Which pandas operation matches rows by keys?",
+        "merge",
+        "concat only",
+        "head",
+        "astype only",
+        "merge joins related tables using one or more key columns."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What does how='left' retain?",
+        "Every left-side record",
+        "Only matched records always",
+        "Only right-side records",
+        "No nulls",
+        "A left join preserves left records while unmatched right-side fields are missing."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What does validate='many_to_one' require?",
+        "Unique join keys on the right",
+        "Unique join keys on both sides always",
+        "No left rows",
+        "All amounts equal",
+        "Many left rows may match one right row; duplicate right keys violate this validation."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What can a many-to-many merge do to row counts?",
+        "Multiply matching combinations",
+        "Always preserve source count",
+        "Always remove duplicates",
+        "Always make a single row",
+        "Multiple matches on both sides create combinations that can inflate totals."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What does indicator=True add?",
+        "A column showing match origin",
+        "A password prompt",
+        "A chart legend only",
+        "An automatic key repair",
+        "The merge indicator helps identify left-only, right-only, and matched rows where applicable."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What does concat commonly do along axis 0?",
+        "Stacks rows",
+        "Matches business keys automatically",
+        "Creates an SQL server",
+        "Sorts dates into quarters always",
+        "Concatenation stacks objects along an axis; verify column alignment and duplicate records."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What is melt useful for?",
+        "Converting wide columns to long variable-value rows",
+        "Encrypting numeric data",
+        "Deleting every null",
+        "Creating unique keys automatically",
+        "melt reshapes measured columns into a long format useful for grouped analysis and plotting."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "What does pivot_table provide?",
+        "A reshaped summary with aggregation",
+        "Guaranteed unique raw keys",
+        "Only a text search",
+        "A file download",
+        "pivot_table can aggregate repeated combinations while arranging dimensions into rows and columns."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "Why use to_datetime with an explicit format when known?",
+        "To avoid ambiguous date interpretation",
+        "To force every date to today",
+        "To remove all timezones",
+        "To sort alphabetically only",
+        "Explicit date formats make parsing intent clearer; invalid dates should be flagged and investigated."
+      ],
+      [
+        "Merges, Reshaping & Dates",
+        "How do pandas merges treat null keys on both sides?",
+        "They can match each other, unlike typical SQL equality joins",
+        "They are always dropped",
+        "They become zero",
+        "They always raise",
+        "pandas can match null keys together; inspect missing keys before merging to prevent unintended matches."
+      ]
+    ],
+    "subjectId": "numpy-pandas",
+    "slug": "numpy-pandas-lesson-5",
+    "order": 5
+  }
+]

@@ -1,0 +1,243 @@
+{
+  "slug": "mysql-joins-null",
+  "title": "Joins, Relationships & NULL",
+  "duration": "25 min",
+  "summary": "Combine related tables while retaining or excluding unmatched rows deliberately.",
+  "objectives": [
+    "Write matching joins",
+    "Explain LEFT JOIN unmatched rows",
+    "Test missing values with IS NULL"
+  ],
+  "notes": [
+    "Keep related entities in separate tables, such as courses and students. A course_id in a student row can refer to the identifier of a course record.",
+    "A foreign key is a schema constraint, not a join command. With an appropriate engine such as InnoDB it can enforce that non-NULL child values refer to allowed parent keys. A nullable foreign key may still contain NULL.",
+    "INNER JOIN returns row combinations meeting its join condition. Join students to courses using the related course IDs, not merely because the columns have similar positions.",
+    "LEFT JOIN retains every row from the left input, supplying NULL values for right-side columns when no match exists. Conditions placed later in WHERE can remove those unmatched rows; choose their placement deliberately.",
+    "NULL represents missing or unknown information, not the number zero or the empty string. Use IS NULL or IS NOT NULL. Ordinary = NULL does not produce a true match test.",
+    "Use aliases such as s and c to qualify columns: s.course_id and c.course_id. This avoids ambiguity when both tables have a column with the same name.",
+    "A join can produce more than one row for a left record when several right rows match. A wrong or missing join condition can multiply rows; inspect keys and row counts rather than assuming one result per student.",
+    "Practice: create the two sample tables and use LEFT JOIN to list every student with a course name. Cara has no assigned course and should remain with NULL. Compare with INNER JOIN, which returns only Asha and Bala."
+  ],
+  "example": {
+    "title": "Joins, Relationships & NULL worked example",
+    "code": "CREATE TEMPORARY TABLE mysql_courses (course_id INT PRIMARY KEY,course_name VARCHAR(30));\nCREATE TEMPORARY TABLE mysql_enrollments (student_id INT PRIMARY KEY,name VARCHAR(50),course_id INT);\nINSERT INTO mysql_courses VALUES (1,'Python'),(2,'Java');\nINSERT INTO mysql_enrollments VALUES (1,'Asha',1),(2,'Bala',1),(3,'Cara',NULL);\nSELECT s.name,c.course_name FROM mysql_enrollments AS s\nLEFT JOIN mysql_courses AS c ON s.course_id=c.course_id\nORDER BY s.student_id;\n",
+    "explanation": "Run these statements in a disposable MySQL practice session. Expected result values:\nAsha | Python\nBala | Python\nCara | NULL\nNumeric display scale can depend on the client."
+  },
+  "expectedOutput": "Asha | Python\nBala | Python\nCara | NULL\n",
+  "questions": [
+    [
+      "Relationships",
+      "What can student.course_id refer to?",
+      "A course record's identifier",
+      "Only a source filename",
+      "Only a score",
+      "Only a row display position"
+    ],
+    [
+      "Foreign key",
+      "What is a foreign key?",
+      "A relationship constraint",
+      "A command that prints joined rows",
+      "Only an output alias",
+      "Only a text format"
+    ],
+    [
+      "Engines",
+      "Which engine can enforce the foreign key relationship described?",
+      "InnoDB",
+      "Only a text editor",
+      "A file extension",
+      "Every possible engine regardless of support"
+    ],
+    [
+      "NULL keys",
+      "May a nullable foreign key contain NULL?",
+      "Yes",
+      "No always",
+      "Only if it is a primary key",
+      "Only after printing"
+    ],
+    [
+      "INNER JOIN",
+      "What does INNER JOIN return?",
+      "Matching row combinations",
+      "Every left row regardless of matches",
+      "Only rows with NULL",
+      "Only table definitions"
+    ],
+    [
+      "Join condition",
+      "Which condition relates the sample tables?",
+      "s.course_id=c.course_id",
+      "s.student_id=c.course_id always",
+      "s.name=c.course_name",
+      "No condition is needed always"
+    ],
+    [
+      "LEFT JOIN",
+      "Which rows does LEFT JOIN retain?",
+      "All left-side rows",
+      "Only matched left rows",
+      "Only unmatched right rows",
+      "Only the first left row"
+    ],
+    [
+      "Unmatched",
+      "What fills right-side columns for an unmatched LEFT JOIN row?",
+      "NULL",
+      "Zero in every column",
+      "Empty text always",
+      "A new parent row automatically"
+    ],
+    [
+      "WHERE",
+      "Can a later WHERE condition remove unmatched LEFT JOIN rows?",
+      "Yes",
+      "No never",
+      "Only if names are short",
+      "Only for INT keys"
+    ],
+    [
+      "NULL",
+      "What does NULL represent here?",
+      "Missing or unknown information",
+      "Always zero",
+      "Always empty text",
+      "Always the string NULL"
+    ],
+    [
+      "NULL test",
+      "Which tests a missing course_id?",
+      "course_id IS NULL",
+      "course_id = NULL",
+      "course_id == NULL",
+      "course_id := NULL"
+    ],
+    [
+      "Non-NULL test",
+      "Which tests that a value is not NULL?",
+      "IS NOT NULL",
+      "!= NULL as a reliable ordinary comparison",
+      "EQUALS NULL",
+      "SET NULL"
+    ],
+    [
+      "Equality",
+      "Does ordinary = NULL provide a true-match test for missing values?",
+      "No",
+      "Yes always",
+      "Only for text",
+      "Only in a temporary table"
+    ],
+    [
+      "Aliases",
+      "What is s in FROM mysql_enrollments AS s?",
+      "A table alias",
+      "A new stored table",
+      "A transaction",
+      "A datatype"
+    ],
+    [
+      "Qualification",
+      "Why qualify s.course_id and c.course_id?",
+      "To identify which table each column comes from",
+      "To delete duplicated records",
+      "To change keys",
+      "To create a server"
+    ],
+    [
+      "Multiplicity",
+      "Can one left row produce several joined rows?",
+      "Yes, when multiple right rows match",
+      "No never",
+      "Only if printed",
+      "Only with NULL"
+    ],
+    [
+      "Safety",
+      "What can a wrong join condition cause?",
+      "Unintended row multiplication",
+      "Guaranteed correct results",
+      "Automatic normalization",
+      "A new primary key"
+    ],
+    [
+      "Example",
+      "Which student lacks a course assignment?",
+      "Cara",
+      "Asha",
+      "Bala",
+      "Every student"
+    ],
+    [
+      "Example",
+      "Which course is shown for Asha?",
+      "Python",
+      "Java",
+      "NULL",
+      "C++"
+    ],
+    [
+      "Example",
+      "How many sample rows does the LEFT JOIN return?",
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    [
+      "Example",
+      "How many sample rows does the INNER JOIN return?",
+      "2",
+      "3",
+      "1",
+      "0"
+    ],
+    [
+      "Example",
+      "Who is excluded by the sample INNER JOIN?",
+      "Cara",
+      "Asha",
+      "Bala",
+      "Nobody"
+    ],
+    [
+      "Verification",
+      "What should you inspect after joining?",
+      "Keys, expected matches, and row counts",
+      "Only client colors",
+      "Only column fonts",
+      "Only the filename"
+    ],
+    [
+      "Constraints",
+      "Does writing a JOIN automatically create a foreign key constraint?",
+      "No",
+      "Yes always",
+      "Only for LEFT JOIN",
+      "Only for INT"
+    ],
+    [
+      "Practice",
+      "What should happen to Cara in the sample LEFT JOIN?",
+      "Remain with a NULL course name",
+      "Be deleted from the stored table",
+      "Receive Java automatically",
+      "Change student_id to 0"
+    ]
+  ],
+  "expectedRows": [
+    [
+      "Asha",
+      "Python"
+    ],
+    [
+      "Bala",
+      "Python"
+    ],
+    [
+      "Cara",
+      null
+    ]
+  ]
+}

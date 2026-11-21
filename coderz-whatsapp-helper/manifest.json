@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Coderz WhatsApp Tab Helper",
+  "version": "2.1.0",
+  "description": "Prepare Coderz LearnHub and CRM WhatsApp messages for manual sending; reuse the existing WhatsApp tab.",
+  "minimum_chrome_version": "109",
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://coderz-mangement-app.vercel.app/*"
+      ],
+      "js": [
+        "config.js",
+        "bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp-draft.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Coderz WhatsApp Tab Helper",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  },
+  "permissions": [
+    "clipboardWrite"
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "slug": "computer-devices-and-memory",
+  "title": "Devices & Memory",
+  "duration": "20 min",
+  "sourcePages": "9-14",
+  "summary": "Identify input and output devices and compare primary and secondary storage.",
+  "objectives": [
+    "Classify input and output devices",
+    "Distinguish RAM from ROM",
+    "Identify secondary storage"
+  ],
+  "notes": [
+    "Input devices send data or commands to the computer: keyboard, mouse, joystick, light pen, microphone, and touch input.",
+    "A keyboard enters text and commands. A mouse selects on-screen objects. A joystick often controls games. A microphone captures sound.",
+    "A light pen is a historical pointing device for compatible displays. A touchscreen combines touch input with visual output.",
+    "Output devices present results: a monitor or VDU (Visual Display Unit) shows text and images, a printer produces paper output, and speakers produce sound.",
+    "RAM means Random Access Memory. It is read/write working memory and is normally volatile: its contents are lost when power is removed.",
+    "ROM means Read-Only Memory. It is nonvolatile memory commonly associated with firmware. Ordinary use does not treat it like editable working RAM.",
+    "Primary memory supports immediate work. Secondary storage retains files for later use: hard disks, optical discs, and USB pen drives are examples.",
+    "Floppy disks are legacy storage, CDs are optical media, and pen drives use flash memory. Saving a document is different from leaving it open in RAM.",
+    "Practice: identify two input devices, two output devices, and one storage device. Explain why saving matters before shutdown."
+  ],
+  "example": {
+    "title": "Write, save, and print a letter",
+    "code": "Keyboard -> enter text\nRAM -> hold the open document\nStorage drive -> save the file\nMonitor -> display the document\nPrinter -> produce a paper copy",
+    "explanation": "Input, working memory, persistent storage, and output have different roles."
+  },
+  "questions": [
+    [
+      "Input",
+      "Which device enters text?",
+      "Keyboard",
+      "Monitor",
+      "Printer",
+      "Speaker"
+    ],
+    [
+      "Input",
+      "Which device points to objects on screen?",
+      "Mouse",
+      "Speaker",
+      "Printer",
+      "ROM"
+    ],
+    [
+      "Input",
+      "Which input device is often used for games?",
+      "Joystick",
+      "Printer",
+      "Monitor",
+      "Hard disk"
+    ],
+    [
+      "Input",
+      "Which device captures speech?",
+      "Microphone",
+      "Speaker",
+      "Monitor",
+      "Printer"
+    ],
+    [
+      "Input",
+      "A light pen is what?",
+      "A pointing input device",
+      "A storage disc",
+      "An audio output device",
+      "An operating system"
+    ],
+    [
+      "Touch",
+      "A touchscreen provides which combination?",
+      "Input and output",
+      "Only secondary storage",
+      "Only audio output",
+      "Only ROM"
+    ],
+    [
+      "Output",
+      "Which device displays text and pictures?",
+      "Monitor",
+      "Keyboard",
+      "Mouse",
+      "Joystick"
+    ],
+    [
+      "Output",
+      "What does VDU stand for?",
+      "Visual Display Unit",
+      "Variable Data Utility",
+      "Virtual Disk User",
+      "Video Download Unit"
+    ],
+    [
+      "Output",
+      "Which device creates paper output?",
+      "Printer",
+      "Keyboard",
+      "Mouse",
+      "Microphone"
+    ],
+    [
+      "Output",
+      "Which device produces sound?",
+      "Speaker",
+      "Microphone",
+      "Keyboard",
+      "Joystick"
+    ],
+    [
+      "RAM",
+      "What does RAM stand for?",
+      "Random Access Memory",
+      "Read Automatic Monitor",
+      "Rapid Audio Machine",
+      "Read Access Mouse"
+    ],
+    [
+      "RAM",
+      "When does ordinary RAM lose its contents?",
+      "When power is removed",
+      "When a file is renamed",
+      "When a speaker is muted",
+      "When a mouse moves"
+    ],
+    [
+      "RAM",
+      "Which is normally read/write working memory?",
+      "RAM",
+      "A printed page",
+      "A keyboard",
+      "A monitor"
+    ],
+    [
+      "ROM",
+      "What does ROM stand for?",
+      "Read-Only Memory",
+      "Random Output Machine",
+      "Rapid Office Monitor",
+      "Read Open Mouse"
+    ],
+    [
+      "ROM",
+      "Which retains its contents without power?",
+      "ROM",
+      "Ordinary volatile RAM",
+      "An unsaved RAM buffer",
+      "Only a running calculation"
+    ],
+    [
+      "ROM",
+      "Firmware is commonly kept in what?",
+      "Nonvolatile memory",
+      "Only keyboard keys",
+      "Only paper output",
+      "An empty folder"
+    ],
+    [
+      "Storage",
+      "Which is secondary storage?",
+      "Hard disk",
+      "Keyboard",
+      "Speaker",
+      "Mouse"
+    ],
+    [
+      "Storage",
+      "A floppy disk is what?",
+      "Legacy secondary storage",
+      "An output speaker",
+      "An operating system",
+      "A pointing device"
+    ],
+    [
+      "Storage",
+      "What does CD stand for?",
+      "Compact Disc",
+      "Computer Directory",
+      "Control Display",
+      "Central Document"
+    ],
+    [
+      "Storage",
+      "Which commonly uses flash memory?",
+      "USB pen drive",
+      "Paper printer",
+      "Keyboard key",
+      "Speaker cone"
+    ],
+    [
+      "Saving",
+      "Which preserves a document after shutdown?",
+      "Saving to persistent storage",
+      "Leaving it only in RAM",
+      "Turning off only the monitor",
+      "Muting the speakers"
+    ],
+    [
+      "Memory",
+      "Where is active program working data normally held?",
+      "RAM",
+      "A printed page",
+      "A joystick",
+      "A folder name alone"
+    ],
+    [
+      "Classification",
+      "Which pair contains only input devices?",
+      "Keyboard and mouse",
+      "Monitor and printer",
+      "Speaker and monitor",
+      "Printer and speaker"
+    ],
+    [
+      "Classification",
+      "Which pair contains only output devices?",
+      "Monitor and speaker",
+      "Mouse and keyboard",
+      "Joystick and microphone",
+      "Keyboard and light pen"
+    ],
+    [
+      "Memory",
+      "Which comparison is correct?",
+      "RAM supports active work; storage retains saved files",
+      "RAM is a printer; storage is a mouse",
+      "Both are paper output",
+      "Neither can hold data"
+    ]
+  ]
+}

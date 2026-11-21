@@ -1,0 +1,228 @@
+{
+  "slug": "ms-word-start-and-save",
+  "title": "Getting Started & Saving Documents",
+  "duration": "18 min",
+  "summary": "Create a Word document, understand the ribbon, and save an editable copy.",
+  "objectives": [
+    "Recognize the ribbon and editing area",
+    "Create a blank document or use a template",
+    "Save and reopen a .docx file"
+  ],
+  "notes": [
+    "Microsoft Word is a word processor for documents such as letters, notices, and reports. It supports text formatting, page layout, tables, and pictures.",
+    "This course uses common Windows desktop Word commands. Word for the web, Mac, and different desktop versions can have different menus or shortcuts. Use the command names when your interface differs.",
+    "Open Word and choose a blank document to start from an empty page. A template gives you a prepared layout that you customize for your own content.",
+    "The ribbon groups commands into tabs. Home contains common formatting; Insert adds objects; Layout controls page settings; Review contains proofing tools. The File area handles document-level actions.",
+    "Click the editing area and type. The insertion point shows where text appears. Enter starts a new paragraph; Word automatically wraps text when it reaches the line edge.",
+    "Use Save or Ctrl+S. Check the filename and storage location, and keep the editable document in .docx format. Reopen it to verify its contents.",
+    "Use Save As, or Save a Copy when your version offers that command, to retain a separately named copy. Do not overwrite the original unless intended. Cloud AutoSave depends on your storage and app settings; verify the location and save status.",
+    "Practice: create a blank document with a title and a three-sentence introduction. Save it as word-practice.docx in a personal practice folder, reopen it, and verify the text."
+  ],
+  "example": {
+    "title": "First Word practice document",
+    "code": "Title: My Learning Plan\nParagraph: I am learning Microsoft Word.\nI will practise creating and saving documents.\nMy goal is a clear, readable report.",
+    "explanation": "This is sample text to type in Word. Save the editable document and check that the right file reopens."
+  },
+  "questions": [
+    [
+      "Purpose",
+      "What kind of application is Microsoft Word?",
+      "A word processor",
+      "A hardware component",
+      "Only an audio player",
+      "Only a calculator"
+    ],
+    [
+      "Documents",
+      "Which task fits Word?",
+      "Writing a formatted letter",
+      "Replacing physical RAM",
+      "Editing a movie timeline",
+      "Repairing a printer cable"
+    ],
+    [
+      "Starting",
+      "What starts a document from an empty page?",
+      "Blank document",
+      "Print",
+      "Find",
+      "Close"
+    ],
+    [
+      "Templates",
+      "What does a template provide?",
+      "A prepared layout to customize",
+      "A guaranteed finished personal report",
+      "A physical keyboard",
+      "A deleted document"
+    ],
+    [
+      "Ribbon",
+      "What groups Word commands into tabs?",
+      "The ribbon",
+      "Only the page margin",
+      "Only the filename",
+      "The printer tray"
+    ],
+    [
+      "Ribbon",
+      "Which tab has common text formatting?",
+      "Home",
+      "Mailings only",
+      "File only",
+      "References only"
+    ],
+    [
+      "Ribbon",
+      "Which tab adds objects such as tables?",
+      "Insert",
+      "Review",
+      "View only",
+      "File only"
+    ],
+    [
+      "Ribbon",
+      "Which tab handles common page settings?",
+      "Layout",
+      "Home only",
+      "Review only",
+      "Mailings only"
+    ],
+    [
+      "Ribbon",
+      "Which tab contains proofing tools?",
+      "Review",
+      "Layout only",
+      "Insert only",
+      "Design only"
+    ],
+    [
+      "File",
+      "Where are document-level actions such as Save?",
+      "File area",
+      "Only the page footer",
+      "Only the ruler",
+      "Only a table cell"
+    ],
+    [
+      "Cursor",
+      "What does the insertion point show?",
+      "Where typed text appears",
+      "The amount of disk space",
+      "The printer speed",
+      "The page count alone"
+    ],
+    [
+      "Typing",
+      "What does Enter normally start in Word?",
+      "A new paragraph",
+      "A new workbook",
+      "A printer job",
+      "A new font"
+    ],
+    [
+      "Wrapping",
+      "When text reaches the line edge, what normally happens?",
+      "Word wraps it automatically",
+      "You must always press Enter",
+      "Word deletes it",
+      "The document becomes a picture"
+    ],
+    [
+      "Saving",
+      "Which Windows desktop shortcut saves a document?",
+      "Ctrl+S",
+      "Ctrl+P",
+      "Ctrl+F",
+      "Ctrl+H"
+    ],
+    [
+      "Formats",
+      "Which is the usual editable modern Word format?",
+      ".docx",
+      ".mp3",
+      ".jpg",
+      ".exe"
+    ],
+    [
+      "Saving",
+      "What should you check when saving?",
+      "Filename and location",
+      "Only the screen color",
+      "Only the keyboard age",
+      "Only speaker volume"
+    ],
+    [
+      "Copies",
+      "How can you retain a separately named copy?",
+      "Save As or Save a Copy with a new name",
+      "Print without saving",
+      "Only change zoom",
+      "Only select the title"
+    ],
+    [
+      "Verification",
+      "How can you verify the saved content?",
+      "Reopen the file and inspect it",
+      "Only change the mouse position",
+      "Only minimize the window",
+      "Only rename the desktop"
+    ],
+    [
+      "Versions",
+      "Why might a shortcut differ in Word for the web?",
+      "The platform and interface can differ",
+      "Text cannot be saved online",
+      "All Word files are images",
+      "The computer has no memory"
+    ],
+    [
+      "Cloud saving",
+      "What should you verify instead of assuming AutoSave is active?",
+      "Storage location and save status",
+      "Only the title color",
+      "Only the mouse brand",
+      "Only a tab label"
+    ],
+    [
+      "Practice",
+      "What filename does the practice task use?",
+      "word-practice.docx",
+      "word-practice.wav",
+      "driver.dll",
+      "photo.jpg"
+    ],
+    [
+      "Practice",
+      "What should you write in the first practice document?",
+      "A title and a short introduction",
+      "Only a confidential password",
+      "Only an audio recording",
+      "Only a system command"
+    ],
+    [
+      "Safety",
+      "When should you overwrite an existing original?",
+      "Only when you intend to replace it",
+      "Whenever any dialog appears",
+      "Only when zooming",
+      "Whenever you select text"
+    ],
+    [
+      "Content",
+      "What is an appropriate practice data choice?",
+      "Sample student information",
+      "A real bank PIN",
+      "Another student's private record",
+      "A login password"
+    ],
+    [
+      "Selection",
+      "Before typing in an existing paragraph, check what?",
+      "The cursor position and any selection",
+      "Only the printer model",
+      "Only the monitor stand",
+      "Only the Windows wallpaper"
+    ]
+  ]
+}

@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Runtime, Scripts & the REPL",
+    "summary": "Run JavaScript outside a browser.",
+    "duration": "15 min",
+    "objectives": [
+      "Distinguish Node from a browser",
+      "Run a script",
+      "Inspect runtime diagnostics"
+    ],
+    "notes": [
+      "Node.js is a JavaScript runtime, not a browser UI framework. It provides APIs for files, processes, and networking; browser globals such as document are not normally available.",
+      "Run node app.cjs for the CommonJS examples here. console.log writes output. The REPL is an interactive environment for small expressions.",
+      "Use a supported runtime and check node --version. Error messages and stack traces identify the failing location; do not ignore failures because a process printed something first.",
+      "Practice: create app.cjs that calculates a sample total and prints it. Run it from the correct directory, then make and fix a deliberate syntax error."
+    ],
+    "example": {
+      "title": "Runtime, Scripts & the REPL example",
+      "code": "const prices = [50, 10, 20];\nconst total = prices.reduce((sum, value) => sum + value, 0);\nconsole.log(total);",
+      "explanation": "Save as app.cjs and run with node. It prints 80."
+    },
+    "questions": [
+      [
+        "Runtime",
+        "What is Node.js?",
+        "A JavaScript runtime",
+        "A browser DOM automatically",
+        "A CSS framework",
+        "A relational database"
+      ],
+      [
+        "Browser",
+        "Is document normally available in a plain Node script?",
+        "No",
+        "Yes",
+        "Only for numbers",
+        "Only with console.log"
+      ],
+      [
+        "Run",
+        "Which runs this CommonJS example?",
+        "node app.cjs",
+        "javac app.cjs",
+        "mysql app.cjs",
+        "css app.cjs"
+      ],
+      [
+        "Output",
+        "What does console.log do?",
+        "Writes diagnostic output",
+        "Creates a DOM",
+        "Always saves a file",
+        "Creates a database"
+      ],
+      [
+        "REPL",
+        "What is a REPL useful for?",
+        "Trying expressions interactively",
+        "Only deploying servers",
+        "Only printing PDFs",
+        "Only styling pages"
+      ],
+      [
+        "Version",
+        "Which checks the runtime version?",
+        "node --version",
+        "node --database",
+        "node --css",
+        "node --table"
+      ],
+      [
+        "Example",
+        "What is the sample total?",
+        "80",
+        "70",
+        "50",
+        "20"
+      ],
+      [
+        "Diagnostics",
+        "What helps locate a runtime failure?",
+        "A stack trace",
+        "Only a file color",
+        "Only the app icon",
+        "Only CSS"
+      ],
+      [
+        "Directory",
+        "Why does the working directory matter?",
+        "Relative script and file paths depend on context",
+        "It changes every number",
+        "It always creates npm packages",
+        "It replaces JavaScript"
+      ],
+      [
+        "Practice",
+        "What should the error exercise do?",
+        "Make and fix a controlled syntax error",
+        "Ignore every failure",
+        "Use real passwords",
+        "Delete unrelated files"
+      ]
+    ],
+    "slug": "nodejs-lesson-1",
+    "subjectId": "nodejs",
+    "order": 1
+  },
+  {
+    "title": "Modules, Packages & npm",
+    "summary": "Organize code and track dependencies.",
+    "duration": "15 min",
+    "objectives": [
+      "Separate modules",
+      "Recognize module systems",
+      "Use package metadata"
+    ],
+    "notes": [
+      "CommonJS uses require and module.exports. ECMAScript modules use import and export. File extensions and package configuration determine how Node interprets source.",
+      "Use explicit .cjs for these CommonJS examples and .mjs for explicit ESM examples. Do not mix syntaxes without understanding the module boundary.",
+      "package.json records package metadata and scripts; a lockfile records resolved dependency information. Built-in modules such as node:path do not require downloading an npm package.",
+      "Practice: export an add function from math.cjs and require it from app.cjs. Inspect scripts and dependency fields in a practice package.json before running commands."
+    ],
+    "example": {
+      "title": "Modules, Packages & npm example",
+      "code": "// math.cjs\nmodule.exports = (a, b) => a + b;\n\n// app.cjs, in a separate file\nconst add = require(\"./math.cjs\");\nconsole.log(add(3, 4));",
+      "explanation": "Split this listing into the two named files. Running app.cjs prints 7."
+    },
+    "questions": [
+      [
+        "CommonJS",
+        "Which imports a CommonJS module?",
+        "require",
+        "Only import in every file",
+        "SELECT",
+        "include always"
+      ],
+      [
+        "Exports",
+        "Which exposes a CommonJS value?",
+        "module.exports",
+        "Only export default in every file",
+        "document.export",
+        "npm.value"
+      ],
+      [
+        "ESM",
+        "Which pair belongs to ESM?",
+        "import and export",
+        "require and printf",
+        "SELECT and FROM",
+        "class and margin"
+      ],
+      [
+        "Extensions",
+        "Which explicitly marks CommonJS source?",
+        ".cjs",
+        ".mjs",
+        ".css",
+        ".sql"
+      ],
+      [
+        "Extensions",
+        "Which explicitly marks ESM source?",
+        ".mjs",
+        ".cjs",
+        ".html",
+        ".txt always"
+      ],
+      [
+        "Packages",
+        "What stores package scripts?",
+        "package.json",
+        "Only a screenshot",
+        "Only an HTML title",
+        "Only a database row"
+      ],
+      [
+        "Lockfile",
+        "What does a lockfile record?",
+        "Resolved dependency information",
+        "Only console output",
+        "Only source colors",
+        "Only server passwords"
+      ],
+      [
+        "Built-ins",
+        "Must node:path be downloaded from npm?",
+        "No",
+        "Yes",
+        "Only on Windows",
+        "Only in ESM"
+      ],
+      [
+        "Paths",
+        "What does ./math.cjs refer to?",
+        "A relative module file",
+        "A remote database",
+        "An HTML ID",
+        "A CSS class"
+      ],
+      [
+        "Example",
+        "What does the two-file example print?",
+        "7",
+        "3",
+        "4",
+        "12"
+      ]
+    ],
+    "slug": "nodejs-lesson-2",
+    "subjectId": "nodejs",
+    "order": 2
+  },
+  {
+    "title": "Asynchronous Work & Promises",
+    "summary": "Wait for I/O without blocking with synchronous calls.",
+    "duration": "15 min",
+    "objectives": [
+      "Use promise APIs",
+      "Handle rejected operations",
+      "Distinguish I/O from CPU work"
+    ],
+    "notes": [
+      "Node supports asynchronous I/O. async/await makes promise control flow readable, but does not make expensive CPU calculations magically stop blocking JavaScript execution.",
+      "Use promise-based APIs such as node:fs/promises. Catch errors such as missing files; do not assume an awaited operation always succeeds.",
+      "Synchronous blocking APIs can stall request handling when used on the request path. Learn when background workers or different designs are needed for heavy CPU work.",
+      "Practice: await a small promise that returns a sample value, then add a rejected promise and show a clear failure message."
+    ],
+    "example": {
+      "title": "Asynchronous Work & Promises example",
+      "code": "async function run() {\n  try {\n    const value = await Promise.resolve(7);\n    console.log(value);\n  } catch (error) { console.error(error.message); }\n}\nrun();",
+      "explanation": "This standalone script prints 7. Replace Promise.resolve with a rejected promise only in the separate error exercise."
+    },
+    "questions": [
+      [
+        "Async",
+        "What does await work with here?",
+        "A Promise",
+        "Only CSS",
+        "Only SQL",
+        "Only HTML"
+      ],
+      [
+        "Errors",
+        "What can catch a rejected awaited operation?",
+        "try/catch",
+        "Only a stylesheet",
+        "Only a module filename",
+        "Only a database name"
+      ],
+      [
+        "CPU",
+        "Does async automatically make heavy CPU work nonblocking?",
+        "No",
+        "Yes",
+        "Only for arrays",
+        "Only for functions"
+      ],
+      [
+        "Files",
+        "Which built-in provides promise file APIs?",
+        "node:fs/promises",
+        "node:css",
+        "node:html",
+        "node:sql always"
+      ],
+      [
+        "Synchronous work",
+        "What can synchronous blocking work do on a request path?",
+        "Delay other work on the JS thread",
+        "Always speed every request",
+        "Create a browser DOM",
+        "Change SQL types"
+      ],
+      [
+        "Example",
+        "What is printed by the sample promise?",
+        "7",
+        "0",
+        "undefined",
+        "Promise text always"
+      ],
+      [
+        "Rejection",
+        "Should promise failures be ignored?",
+        "No",
+        "Yes",
+        "Only missing files",
+        "Only JSON errors"
+      ],
+      [
+        "Control flow",
+        "What does async/await improve here?",
+        "Readability of promise control flow",
+        "Automatic database normalization",
+        "HTML semantics",
+        "Compiler syntax"
+      ],
+      [
+        "Practice",
+        "What should the error exercise include?",
+        "An intentionally rejected promise",
+        "Production credentials",
+        "Only success cases",
+        "Only screenshots"
+      ],
+      [
+        "Design",
+        "What may need a separate design for CPU-intensive work?",
+        "Background workers or appropriate processing architecture",
+        "Only a CSS rule",
+        "Only a package name",
+        "Only a URL fragment"
+      ]
+    ],
+    "slug": "nodejs-lesson-3",
+    "subjectId": "nodejs",
+    "order": 3
+  },
+  {
+    "title": "Files, Paths & Safe Input",
+    "summary": "Read sample files without trusting arbitrary paths.",
+    "duration": "15 min",
+    "objectives": [
+      "Use path helpers",
+      "Handle file errors",
+      "Separate trusted and untrusted input"
+    ],
+    "notes": [
+      "Use node:path helpers instead of guessing separators. Relative paths are resolved from a context such as the working directory; use an explicit base for important files.",
+      "File reads can fail because a file is missing or inaccessible. Specify an encoding when you expect text.",
+      "Never accept arbitrary user-supplied file paths as permission to read any file. Validate and restrict file access to intended locations; keep secrets out of logged output.",
+      "Practice: create sample.txt in a disposable practice folder and read it as UTF-8. Test a missing file and avoid accessing unrelated personal files."
+    ],
+    "example": {
+      "title": "Files, Paths & Safe Input example",
+      "code": "const fs = require(\"node:fs/promises\");\nconst path = require(\"node:path\");\nasync function run() {\n  try {\n    const file = path.join(__dirname, \"sample.txt\");\n    console.log(await fs.readFile(file, \"utf8\"));\n  } catch (error) { console.error(\"Could not read sample:\", error.message); }\n}\nrun();",
+      "explanation": "Save beside a sample.txt file you created. This program reads only that named practice file."
+    },
+    "questions": [
+      [
+        "Paths",
+        "Which built-in helps construct paths?",
+        "node:path",
+        "node:css",
+        "node:react",
+        "node:sql"
+      ],
+      [
+        "Text",
+        "Why specify utf8 for readFile here?",
+        "To read text using an encoding",
+        "To sort a database",
+        "To create JSX",
+        "To enforce every file permission"
+      ],
+      [
+        "Base",
+        "What does __dirname refer to in CommonJS?",
+        "The module directory",
+        "Always the disk root",
+        "Only the browser URL",
+        "Only a database"
+      ],
+      [
+        "Errors",
+        "Can reading a file fail?",
+        "Yes",
+        "No",
+        "Only if the filename is long",
+        "Only for UTF-8"
+      ],
+      [
+        "Input",
+        "Should arbitrary user paths be trusted?",
+        "No",
+        "Yes",
+        "Only on localhost",
+        "Only for short names"
+      ],
+      [
+        "Secrets",
+        "Should file contents containing secrets be logged?",
+        "No",
+        "Yes",
+        "Only at startup",
+        "Only in errors"
+      ],
+      [
+        "Example",
+        "Which file is intentionally read?",
+        "sample.txt",
+        "Every personal file",
+        "package-lock always",
+        "A database file"
+      ],
+      [
+        "Promise API",
+        "Which method reads the file here?",
+        "fs.readFile",
+        "path.read",
+        "document.open",
+        "JSON.fetch"
+      ],
+      [
+        "Practice",
+        "What failure should be tested?",
+        "A missing sample file",
+        "Only a successful file",
+        "Only CSS loading",
+        "Only an image"
+      ],
+      [
+        "Restriction",
+        "What should file access be limited to?",
+        "Intended allowed locations",
+        "Every path a user sends",
+        "Only the longest path",
+        "Only filenames with spaces"
+      ]
+    ],
+    "slug": "nodejs-lesson-4",
+    "subjectId": "nodejs",
+    "order": 4
+  },
+  {
+    "title": "HTTP Requests & Server Configuration",
+    "summary": "Return a small response and configure it explicitly.",
+    "duration": "15 min",
+    "objectives": [
+      "Create a local HTTP server",
+      "Set content type and status",
+      "Read environment configuration"
+    ],
+    "notes": [
+      "node:http can create a server without a framework. A request handler receives a request and response; it must complete the response to avoid leaving the client waiting.",
+      "Status codes communicate outcomes, and Content-Type describes the response body. JSON text is commonly sent with application/json.",
+      "Use environment values for configuration and validate them. Do not hardcode secrets. A development server is not automatically ready for public production traffic.",
+      "Practice: run the local server, request it, and stop it with Ctrl+C when finished. Use a free practice port rather than replacing another running app."
+    ],
+    "example": {
+      "title": "HTTP Requests & Server Configuration example",
+      "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => {\n  res.writeHead(200, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ message: \"Ready to learn\" }));\n});\nserver.listen(3101, \"127.0.0.1\");",
+      "explanation": "This separate practice server listens only on localhost port 3101. Open it in a client, then stop the process when done."
+    },
+    "questions": [
+      [
+        "HTTP",
+        "Which built-in creates this server?",
+        "node:http",
+        "node:html",
+        "node:css",
+        "node:sql"
+      ],
+      [
+        "Handlers",
+        "What does the handler receive?",
+        "Request and response",
+        "Only a CSS selector",
+        "Only a filename",
+        "Only a database ID"
+      ],
+      [
+        "Completion",
+        "Why call res.end?",
+        "To complete the response",
+        "To delete the server",
+        "To compile JavaScript",
+        "To start another request"
+      ],
+      [
+        "Status",
+        "Which status is used for this successful example?",
+        "200",
+        "404",
+        "500",
+        "401"
+      ],
+      [
+        "Type",
+        "Which Content-Type describes JSON?",
+        "application/json",
+        "text/css",
+        "image/png",
+        "application/sql"
+      ],
+      [
+        "JSON",
+        "Which serializes the response object?",
+        "JSON.stringify",
+        "JSON.parse",
+        "http.read",
+        "res.compile"
+      ],
+      [
+        "Binding",
+        "Which address keeps the example local?",
+        "127.0.0.1",
+        "A public wildcard always",
+        "An SQL hostname",
+        "Only a file URL"
+      ],
+      [
+        "Port",
+        "What should be checked before using a practice port?",
+        "That it is available",
+        "Only its color",
+        "Only its filename",
+        "Only package size"
+      ],
+      [
+        "Configuration",
+        "Where can environment settings be read in Node?",
+        "process.env",
+        "document.env",
+        "JSON.env",
+        "window.env always"
+      ],
+      [
+        "Production",
+        "Is this tiny development server automatically production-ready?",
+        "No",
+        "Yes",
+        "Only because it returns JSON",
+        "Only because it uses HTTP"
+      ]
+    ],
+    "slug": "nodejs-lesson-5",
+    "subjectId": "nodejs",
+    "order": 5
+  }
+]

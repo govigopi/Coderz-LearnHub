@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Project Plan, Reproducibility & Data Contracts",
+    "summary": "Specify a modeling experiment before fitting anything.",
+    "duration": "20 min",
+    "objectives": [
+      "Define target and prediction time",
+      "Record a reproducible plan",
+      "Choose a validation strategy"
+    ],
+    "notes": [
+      "A modeling brief aligns the learning task and evaluation with the intended decision.",
+      "A contract describes what the learning and prediction workflow expects from its data.",
+      "A baseline reveals whether complexity adds value under the same evaluation design.",
+      "Metric choice should reflect the decision and be recorded before comparing candidates.",
+      "Reserve independent data for assessing the selected process after development.",
+      "Reproducibility requires enough information to rerun the full path from inputs to results.",
+      "Synthetic examples help demonstrate a workflow but do not establish real-world performance.",
+      "Logging failed and successful experiments helps explain how a final candidate was chosen.",
+      "A prediction workflow must use information genuinely available when needed.",
+      "Teaching projects require explicit limits and do not substitute for task-specific validation.",
+      "Practice: Write a project brief including feature availability, label definition, split design, baseline, primary metric, and success criteria before fitting."
+    ],
+    "example": {
+      "title": "Project Plan, Reproducibility & Data Contracts worked example",
+      "code": "plan = {\n \"task\": \"numeric prediction on synthetic teaching data\",\n \"prediction_unit\": \"one observation\",\n \"features\": 6,\n \"split_seed\": 7,\n \"test_fraction\": 0.2,\n \"primary_metric\": \"MAE\",\n \"baseline\": \"training-target mean\",\n \"limits\": \"synthetic data; no deployment claims\"\n}\nprint(plan[\"primary_metric\"])\nprint(plan[\"features\"])",
+      "explanation": "Standard Python 3 prints MAE and 6. Download the starter project pack from the course resource link; its projects use generated or bundled datasets without network downloads."
+    },
+    "questions": [
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What should be defined before fitting a project model?",
+        "Task, target, prediction unit, and intended use",
+        "The preferred final score",
+        "A deployment claim",
+        "Only a chart theme",
+        "A modeling brief aligns the learning task and evaluation with the intended decision."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What is a data contract?",
+        "An explicit expectation for inputs, types, units, and availability",
+        "A guarantee of accuracy",
+        "Only a CSV filename",
+        "A model leaderboard",
+        "A contract describes what the learning and prediction workflow expects from its data."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "Why define a baseline?",
+        "To provide a simple reference for improvement",
+        "To guarantee the complex model wins",
+        "To replace validation",
+        "To choose colors",
+        "A baseline reveals whether complexity adds value under the same evaluation design."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What should determine the primary metric?",
+        "The prediction task and meaningful error costs",
+        "Only the largest available number",
+        "Only the package default",
+        "Only model popularity",
+        "Metric choice should reflect the decision and be recorded before comparing candidates."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What should be kept independent during selection?",
+        "The final test set",
+        "All training features",
+        "The random seed",
+        "The project title",
+        "Reserve independent data for assessing the selected process after development."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What makes a project reproducible?",
+        "Recorded data generation or version, code, dependencies, seeds, and settings",
+        "Only a screenshot",
+        "Only a fitted filename",
+        "Only a high score",
+        "Reproducibility requires enough information to rerun the full path from inputs to results."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "Why use synthetic data for a teaching regression project?",
+        "It permits reproducible practice without real personal data",
+        "It proves business usefulness",
+        "It guarantees all real patterns",
+        "It removes evaluation needs",
+        "Synthetic examples help demonstrate a workflow but do not establish real-world performance."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What should a project log record?",
+        "Experiments, settings, results, and selection reasons",
+        "Only the best run",
+        "Only the final filename",
+        "Only chart colors",
+        "Logging failed and successful experiments helps explain how a final candidate was chosen."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What should happen if a required feature is unavailable at prediction time?",
+        "Revise the feature set or task",
+        "Use a future label instead",
+        "Hide the issue",
+        "Assume it will appear",
+        "A prediction workflow must use information genuinely available when needed."
+      ],
+      [
+        "Project Plan, Reproducibility & Data Contracts",
+        "What is an appropriate claim for these starter projects?",
+        "They demonstrate a learning and evaluation workflow",
+        "They are production-ready systems",
+        "They establish causality",
+        "They guarantee future accuracy",
+        "Teaching projects require explicit limits and do not substitute for task-specific validation."
+      ]
+    ],
+    "subjectId": "science-projects",
+    "slug": "science-projects-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Regression Project: A Pipeline & Baseline Comparison",
+    "summary": "Complete a reproducible numeric prediction experiment.",
+    "duration": "20 min",
+    "objectives": [
+      "Generate teaching data",
+      "Compare pipeline and baseline",
+      "Report held-out errors with scope"
+    ],
+    "notes": [
+      "The project calls make_regression with n_samples=200 and six input features.",
+      "A 20% holdout from 200 observations contains 40 rows.",
+      "A mean DummyRegressor learns its constant prediction from training targets only.",
+      "Common evaluation records and metrics support a fairer candidate-versus-baseline comparison.",
+      "Mean absolute error evaluates the magnitude of numeric prediction errors in target units.",
+      "Hyperparameter changes belong inside development validation to preserve final-test independence.",
+      "The pipeline keeps fitted preprocessing and the regressor together.",
+      "Synthetic independent rows do not reproduce every business process, temporal structure, or operational constraint.",
+      "A meaningful report explains how the score was obtained and what it can support.",
+      "Development feedback consumes test independence for the revised workflow.",
+      "Practice: Run the starter project, record both errors, inspect residuals, and describe why this synthetic result does not establish a real forecasting system."
+    ],
+    "example": {
+      "title": "Regression Project: A Pipeline & Baseline Comparison worked example",
+      "code": "from sklearn.datasets import make_regression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.metrics import mean_absolute_error\nX, y = make_regression(n_samples=200, n_features=6, noise=10, random_state=7)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=7)\nmodel = make_pipeline(StandardScaler(), Ridge(alpha=1.0)).fit(X_train, y_train)\nbaseline = DummyRegressor(strategy=\"mean\").fit(X_train, y_train)\nprint(len(y_test))\nprint(round(mean_absolute_error(y_test, model.predict(X_test)), 3))\nprint(round(mean_absolute_error(y_test, baseline.predict(X_test)), 3))",
+      "explanation": "Requires scikit-learn. Uses 200 generated observations and 40 held-out rows. Reports model MAE and baseline MAE for the same split. Alpha is fixed in advance; use training-side validation for any tuning."
+    },
+    "questions": [
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "How many generated observations are used?",
+        "200",
+        "40",
+        "6",
+        "7",
+        "The project calls make_regression with n_samples=200 and six input features."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "How many test observations are held out?",
+        "40",
+        "20",
+        "160",
+        "200",
+        "A 20% holdout from 200 observations contains 40 rows."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "What does the regression baseline learn?",
+        "The mean training target",
+        "The mean test target",
+        "Every test answer",
+        "The target filename",
+        "A mean DummyRegressor learns its constant prediction from training targets only."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "Why compare both models on the same held-out records?",
+        "To make their errors comparable under one split",
+        "To guarantee equal scores",
+        "To avoid defining a metric",
+        "To remove all random variation",
+        "Common evaluation records and metrics support a fairer candidate-versus-baseline comparison."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "What is the primary error metric in the starter?",
+        "MAE",
+        "Classification accuracy",
+        "Silhouette score",
+        "Cluster count",
+        "Mean absolute error evaluates the magnitude of numeric prediction errors in target units."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "What should happen before changing Ridge alpha?",
+        "Use training-side validation rather than repeated final-test feedback",
+        "Choose whichever test score looks best",
+        "Use test labels as inputs",
+        "Delete the baseline",
+        "Hyperparameter changes belong inside development validation to preserve final-test independence."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "Why is StandardScaler inside the model pipeline?",
+        "To fit scaling on training data and reuse it for predictions",
+        "To learn the test mean",
+        "To make all errors zero",
+        "To remove y",
+        "The pipeline keeps fitted preprocessing and the regressor together."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "Does generated-data success prove a useful demand forecast?",
+        "No",
+        "Yes",
+        "Only if MAE is small",
+        "Only if the seed is fixed",
+        "Synthetic independent rows do not reproduce every business process, temporal structure, or operational constraint."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "What should the regression report include besides one score?",
+        "Baseline, split rules, error analysis, data scope, and limitations",
+        "Only the highest coefficient",
+        "Only training duration",
+        "Only the model logo",
+        "A meaningful report explains how the score was obtained and what it can support."
+      ],
+      [
+        "Regression Project: A Pipeline & Baseline Comparison",
+        "If final-test inspection leads to major redesign, what is needed for a fresh final assessment?",
+        "New independent evaluation data or a properly planned outer evaluation",
+        "Calling the old test untouched",
+        "A different plot color",
+        "A renamed model",
+        "Development feedback consumes test independence for the revised workflow."
+      ]
+    ],
+    "subjectId": "science-projects",
+    "slug": "science-projects-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Classification Project: Labels, Errors & Baselines",
+    "summary": "Evaluate an Iris classifier with a transparent comparison.",
+    "duration": "20 min",
+    "objectives": [
+      "Build a classification pipeline",
+      "Compare to a majority baseline",
+      "Report multiclass errors"
+    ],
+    "notes": [
+      "The bundled dataset has three species classes and numeric flower measurements.",
+      "Stratification helps distribute the observed class labels across training and test sets.",
+      "The dataset has 150 rows and a 20% test split.",
+      "The majority baseline learns a common training label and predicts it without using feature information.",
+      "Macro averaging gives each class equal weight in the final F1 summary.",
+      "A matrix exposes class-specific error patterns hidden by aggregate scores.",
+      "Explicit label order and names prevent misinterpreting matrix rows and columns.",
+      "Performance on one dataset does not transfer automatically to another task or population.",
+      "Report enough context to interpret errors and assess the scope of the evidence.",
+      "The app grades quiz understanding; practical project files run and are reviewed outside the portal.",
+      "Practice: Add a confusion matrix using the dataset class names, identify which classes are confused, and write a limited findings note."
+    ],
+    "example": {
+      "title": "Classification Project: Labels, Errors & Baselines worked example",
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.dummy import DummyClassifier\nfrom sklearn.metrics import accuracy_score, f1_score\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=7)\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500)).fit(X_train, y_train)\nbaseline = DummyClassifier(strategy=\"most_frequent\").fit(X_train, y_train)\npredicted = model.predict(X_test)\nprint(len(y_test))\nprint(round(accuracy_score(y_test, predicted), 3))\nprint(round(f1_score(y_test, predicted, average=\"macro\"), 3))\nprint(round(accuracy_score(y_test, baseline.predict(X_test)), 3))",
+      "explanation": "Requires scikit-learn and its bundled Iris dataset; no dataset download is needed. Reports 30 test rows, model accuracy, macro F1, and majority-baseline accuracy. This botanical teaching example is not a high-stakes decision system."
+    },
+    "questions": [
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "What does the Iris project predict?",
+        "A flower species class",
+        "Continuous sales revenue",
+        "A customer cluster ID",
+        "A future date",
+        "The bundled dataset has three species classes and numeric flower measurements."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "What does stratification help preserve here?",
+        "Class proportions across the split",
+        "Chronological order",
+        "Customer groups",
+        "Perfect predictions",
+        "Stratification helps distribute the observed class labels across training and test sets."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "How many test rows does the project use?",
+        "30",
+        "150",
+        "120",
+        "3",
+        "The dataset has 150 rows and a 20% test split."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "What does the most_frequent baseline predict?",
+        "A most frequent training class",
+        "The test labels",
+        "A new class for every row",
+        "Always the last feature",
+        "The majority baseline learns a common training label and predicts it without using feature information."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "What does macro F1 do?",
+        "Averages per-class F1 values equally",
+        "Uses only the largest class",
+        "Adds every probability",
+        "Calculates mean absolute error",
+        "Macro averaging gives each class equal weight in the final F1 summary."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "Why include a confusion matrix?",
+        "To show which actual classes are confused with which predictions",
+        "To prove causality",
+        "To replace all metrics",
+        "To remove class names",
+        "A matrix exposes class-specific error patterns hidden by aggregate scores."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "What must confusion-matrix labels align with?",
+        "The intended actual and predicted class ordering",
+        "Only the feature ordering",
+        "Only the filename",
+        "Only plot colors",
+        "Explicit label order and names prevent misinterpreting matrix rows and columns."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "Does a high Iris score guarantee customer-churn performance?",
+        "No",
+        "Yes",
+        "Only above 95%",
+        "Only with logistic regression",
+        "Performance on one dataset does not transfer automatically to another task or population."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "What belongs in the classification findings?",
+        "Metric definitions, baseline, class errors, split design, and limits",
+        "Only the highest accuracy",
+        "Only the model name",
+        "Only the training row count",
+        "Report enough context to interpret errors and assess the scope of the evidence."
+      ],
+      [
+        "Classification Project: Labels, Errors & Baselines",
+        "Are these project quiz results an automatic grade of an uploaded classifier file?",
+        "No",
+        "Yes",
+        "Only with scikit-learn",
+        "Only for Iris",
+        "The app grades quiz understanding; practical project files run and are reviewed outside the portal."
+      ]
+    ],
+    "subjectId": "science-projects",
+    "slug": "science-projects-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Clustering Project: Segments Without Known Targets",
+    "summary": "Explore synthetic groups and assess their stability.",
+    "duration": "20 min",
+    "objectives": [
+      "Generate a teaching dataset",
+      "Cluster with scaling",
+      "Interpret silhouette and arbitrary labels"
+    ],
+    "notes": [
+      "The starter uses make_blobs with n_samples=120 and two numeric features.",
+      "K-means is fitted to features only; generated labels are not passed into fitting.",
+      "Distance-based structure depends on units, so scaling must match the interpretation of the task.",
+      "Silhouette is an internal measure based on distances and cluster assignments.",
+      "Higher silhouette often suggests better separation under the chosen metric, but it is not a complete quality criterion.",
+      "Actionability, stability, domain meaning, and data coverage also matter.",
+      "Cluster labels are arbitrary identifiers, not inherent rankings.",
+      "Repeated fits help reveal whether assignments or centers are unstable.",
+      "Squared-distance objectives can be sensitive to outliers and unsuitable cluster geometry.",
+      "A responsible clustering report explains the representation and evidence rather than treating groups as ground truth.",
+      "Practice: Compare two, three, and four clusters, repeat with several seeds, and describe stability and limitations without calling cluster IDs true classes."
+    ],
+    "example": {
+      "title": "Clustering Project: Segments Without Known Targets worked example",
+      "code": "from sklearn.datasets import make_blobs\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\nX, unused_generated_labels = make_blobs(n_samples=120, centers=3, n_features=2, cluster_std=0.6, random_state=7)\nscaled = StandardScaler().fit_transform(X)\nmodel = KMeans(n_clusters=3, n_init=10, random_state=7).fit(scaled)\nprint(len(model.labels_))\nprint(len(set(model.labels_)))\nprint(round(silhouette_score(scaled, model.labels_), 3))",
+      "explanation": "Requires scikit-learn. Reports 120 assigned observations, three clusters, and an internal silhouette score. Generated labels are intentionally not used in fitting. Synthetic separation does not establish useful real customer segments."
+    },
+    "questions": [
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "How many synthetic observations are clustered?",
+        "120",
+        "3",
+        "2",
+        "7",
+        "The starter uses make_blobs with n_samples=120 and two numeric features."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "What target labels does K-means use in this project?",
+        "None",
+        "The generated labels as supervised targets",
+        "The test answers",
+        "The silhouette score per row",
+        "K-means is fitted to features only; generated labels are not passed into fitting."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "Why scale before distance-based clustering?",
+        "To control the influence of feature units",
+        "To guarantee valid business segments",
+        "To reveal a future target",
+        "To make every cluster equal",
+        "Distance-based structure depends on units, so scaling must match the interpretation of the task."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "What does silhouette broadly compare?",
+        "Within-cluster closeness and separation from other clusters",
+        "Predicted labels against a required target",
+        "Profit against cost",
+        "Training rows against filename length",
+        "Silhouette is an internal measure based on distances and cluster assignments."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "What range does an ordinary silhouette coefficient have?",
+        "-1 to 1",
+        "0 to 100 always",
+        "1 to infinity",
+        "-100 to 0 only",
+        "Higher silhouette often suggests better separation under the chosen metric, but it is not a complete quality criterion."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "Does the highest silhouette guarantee the best business segmentation?",
+        "No",
+        "Yes",
+        "Only with three clusters",
+        "Only if standardized",
+        "Actionability, stability, domain meaning, and data coverage also matter."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "Are cluster numbers ordered customer quality scores?",
+        "No",
+        "Yes",
+        "Only if they start at zero",
+        "Only if sorted",
+        "Cluster labels are arbitrary identifiers, not inherent rankings."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "Why repeat clustering with different seeds?",
+        "To inspect sensitivity to initialization",
+        "To force a preferred conclusion",
+        "To learn hidden target labels",
+        "To remove all uncertainty",
+        "Repeated fits help reveal whether assignments or centers are unstable."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "Can unusual observations distort K-means centers?",
+        "Yes",
+        "No",
+        "Only if nonnumeric",
+        "Only after plotting",
+        "Squared-distance objectives can be sensitive to outliers and unsuitable cluster geometry."
+      ],
+      [
+        "Clustering Project: Segments Without Known Targets",
+        "What should a segment summary include?",
+        "Feature profiles, scaling, cluster sizes, stability, and limits",
+        "Only cluster colors",
+        "Only the largest label",
+        "Only a single score",
+        "A responsible clustering report explains the representation and evidence rather than treating groups as ground truth."
+      ]
+    ],
+    "subjectId": "science-projects",
+    "slug": "science-projects-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Final Model Report, Handoff & Responsible Use",
+    "summary": "Package a reproducible experiment with clear limits.",
+    "duration": "20 min",
+    "objectives": [
+      "Write a model card",
+      "Document environments and inputs",
+      "Define monitoring and human review"
+    ],
+    "notes": [
+      "A model card gives reviewers context needed to judge appropriate use and evidence.",
+      "Dependencies can change behavior, so record the actual tested environment rather than assuming universal reproducibility.",
+      "A contract makes unsupported or changed prediction inputs easier to detect.",
+      "Real-data projects need appropriate access and handling; the teaching examples avoid personal records.",
+      "Pickle-based formats can execute code during loading; use trusted artifacts and a suitable persistence policy.",
+      "Monitoring supports ongoing checks but cannot guarantee a model remains valid indefinitely.",
+      "Operational use needs a policy for uncertainty, failures, and decisions beyond the model's validated scope.",
+      "A complete package makes the experiment reproducible and reviewable.",
+      "The portal assesses learning; deployment requires a separate task-specific review and implementation process.",
+      "Demonstrations teach a workflow; real use requires evidence from the actual deployment context.",
+      "Practice: Complete a model card with intended use, unsupported uses, input contract, results, limitations, privacy considerations, and a monitoring plan."
+    ],
+    "example": {
+      "title": "Final Model Report, Handoff & Responsible Use worked example",
+      "code": "report = {\n \"intended_use\": \"teaching demonstration only\",\n \"data\": \"generated regression, bundled Iris, or generated blobs\",\n \"evaluation\": \"record split design, baseline, metrics, and errors\",\n \"artifacts\": [\"source code\", \"requirements\", \"experiment log\", \"model card\"],\n \"limits\": \"not validated for a real deployment\",\n \"next_step\": \"collect suitable authorized data and define a task-specific evaluation\"\n}\nprint(report[\"intended_use\"])\nprint(len(report[\"artifacts\"]))",
+      "explanation": "Standard Python 3 prints teaching demonstration only and 4. The project pack contains runnable starter scripts; the portal does not execute uploaded code or deploy models."
+    },
+    "questions": [
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What is a model card meant to communicate?",
+        "Intended use, evaluation, data scope, and limitations",
+        "Only a serialized filename",
+        "Only training accuracy",
+        "Only a logo",
+        "A model card gives reviewers context needed to judge appropriate use and evidence."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What should dependency documentation include?",
+        "The versions used to reproduce the experiment",
+        "Only package colors",
+        "Only source row counts",
+        "Only the model nickname",
+        "Dependencies can change behavior, so record the actual tested environment rather than assuming universal reproducibility."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What is an input contract useful for?",
+        "Validating expected columns, types, units, and availability",
+        "Guaranteeing every outcome",
+        "Replacing evaluation",
+        "Automatically fixing every malformed input",
+        "A contract makes unsupported or changed prediction inputs easier to detect."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What must be considered before using real personal data?",
+        "Authorization, privacy, minimization, and suitable safeguards",
+        "Only download speed",
+        "Only chart size",
+        "Only model accuracy",
+        "Real-data projects need appropriate access and handling; the teaching examples avoid personal records."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "Should arbitrary downloaded pickle or joblib model files be loaded blindly?",
+        "No",
+        "Yes",
+        "Only if their names look familiar",
+        "Only if the file is small",
+        "Pickle-based formats can execute code during loading; use trusted artifacts and a suitable persistence policy."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What can monitoring detect after deployment?",
+        "Input failures, drift, and later performance issues",
+        "All future problems with certainty",
+        "Only training progress",
+        "Only chart colors",
+        "Monitoring supports ongoing checks but cannot guarantee a model remains valid indefinitely."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "Why define human review and fallback behavior?",
+        "Some inputs or decisions may be unsupported or require oversight",
+        "To avoid all testing",
+        "To replace metric definitions",
+        "To guarantee no errors",
+        "Operational use needs a policy for uncertainty, failures, and decisions beyond the model's validated scope."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What should a final project package contain?",
+        "Code, environment, experiment records, results, and limitations",
+        "Only the highest score",
+        "Only a dashboard screenshot",
+        "Only an empty model folder",
+        "A complete package makes the experiment reproducible and reviewable."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "Does passing the course quiz mean a real model is approved for deployment?",
+        "No",
+        "Yes",
+        "Only at 100%",
+        "Only after five modules",
+        "The portal assesses learning; deployment requires a separate task-specific review and implementation process."
+      ],
+      [
+        "Final Model Report, Handoff & Responsible Use",
+        "What is the next step after a teaching-data demonstration?",
+        "Define and validate a real task with suitable authorized data",
+        "Claim general production accuracy",
+        "Use the example score for every business",
+        "Skip source checks",
+        "Demonstrations teach a workflow; real use requires evidence from the actual deployment context."
+      ]
+    ],
+    "subjectId": "science-projects",
+    "slug": "science-projects-lesson-5",
+    "order": 5
+  }
+]

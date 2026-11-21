@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Data Types, Questions & Sampling",
+    "summary": "Define a measurable question and a trustworthy sample.",
+    "duration": "20 min",
+    "objectives": [
+      "Identify variable types",
+      "Distinguish populations from samples",
+      "Recognize sampling bias"
+    ],
+    "notes": [
+      "Define the decision, population, period, and measurable outcome before selecting tools.",
+      "The observational unit is what each row represents; one row per order has order-level grain.",
+      "Categories such as region identify groups rather than numerical magnitudes.",
+      "Numerical measurements represent amounts or counts; numeric-looking identifiers can still be categorical.",
+      "A population contains all units addressed by the study; a sample is a subset.",
+      "A sample can inform population questions when its selection and limitations are understood.",
+      "Random selection gives units a defined chance of selection; a poor sampling frame can still miss groups.",
+      "Voluntary responses may overrepresent people motivated to answer and miss other groups.",
+      "A metric needs a defined period, unit, and scope so it can be reproduced.",
+      "Increasing sample size reduces some random variation but does not automatically remove systematic selection bias.",
+      "Practice: List the population, unit, time range, and measurable outcome for a shop sales question."
+    ],
+    "example": {
+      "title": "Data Types, Questions & Sampling worked example",
+      "code": "records = [{\"region\": \"North\", \"sales\": 100}, {\"region\": \"South\", \"sales\": 60}]\nprint(len(records))\nprint(sum(row[\"sales\"] for row in records))",
+      "explanation": "Run with standard Python 3. There are 2 records and total sales of 160; this small example is not a representative population study."
+    },
+    "questions": [
+      [
+        "Data Types, Questions & Sampling",
+        "What should come before choosing a chart?",
+        "A clear analytical question",
+        "A random color scheme",
+        "A dashboard password",
+        "A guessed conclusion",
+        "Define the decision, population, period, and measurable outcome before selecting tools."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "What is the observational unit in one row per order?",
+        "One order",
+        "One entire database",
+        "Every customer lifetime",
+        "One chart axis",
+        "The observational unit is what each row represents; one row per order has order-level grain."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "Which is a categorical variable?",
+        "Region name",
+        "Order amount",
+        "Delivery minutes",
+        "Item weight",
+        "Categories such as region identify groups rather than numerical magnitudes."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "Which is a numerical variable?",
+        "Delivery time in minutes",
+        "Payment label",
+        "Product category",
+        "Region code used as a label",
+        "Numerical measurements represent amounts or counts; numeric-looking identifiers can still be categorical."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "What is a population?",
+        "The full set of units of interest",
+        "Only the first ten records",
+        "Any chart legend",
+        "Only missing records",
+        "A population contains all units addressed by the study; a sample is a subset."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "What is a sample?",
+        "A subset of the population",
+        "Always the entire population",
+        "A column format",
+        "An axis title",
+        "A sample can inform population questions when its selection and limitations are understood."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "Which sampling approach helps reduce selection bias?",
+        "Random selection from a suitable sampling frame",
+        "Only surveying friends",
+        "Only choosing high spenders",
+        "Removing all negative feedback",
+        "Random selection gives units a defined chance of selection; a poor sampling frame can still miss groups."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "Why can a voluntary website poll be biased?",
+        "Respondents self-select",
+        "It always includes everyone",
+        "It guarantees random sampling",
+        "It eliminates nonresponse",
+        "Voluntary responses may overrepresent people motivated to answer and miss other groups."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "What should accompany a sales count?",
+        "Its time window and inclusion rules",
+        "Only a bright background",
+        "An unexplained abbreviation",
+        "A different unit each row",
+        "A metric needs a defined period, unit, and scope so it can be reproduced."
+      ],
+      [
+        "Data Types, Questions & Sampling",
+        "Does a larger biased sample automatically become representative?",
+        "No",
+        "Yes in every case",
+        "Only after sorting",
+        "Only after renaming columns",
+        "Increasing sample size reduces some random variation but does not automatically remove systematic selection bias."
+      ]
+    ],
+    "subjectId": "statistics",
+    "slug": "statistics-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Averages, Percentages & Weighted Metrics",
+    "summary": "Summarize quantities with suitable denominators.",
+    "duration": "20 min",
+    "objectives": [
+      "Calculate mean and median",
+      "Choose a useful denominator",
+      "Compute weighted averages"
+    ],
+    "notes": [
+      "The arithmetic mean is the sum divided by count: 120 divided by 3 is 40.",
+      "Sort the values and take the middle observation to find the median.",
+      "For an even count, average the two middle sorted values: (4 + 8) / 2 = 6.",
+      "The mode is a most frequently occurring value; a dataset may have multiple modes.",
+      "The median depends on middle positions and is typically more resistant to outliers than the mean.",
+      "A rate divides the event count by its eligible denominator: 12 / 60 times 100 = 20%.",
+      "Percentage change uses the old value: (60 - 50) / 50 times 100 = 20%.",
+      "Percentage-point change subtracts the two percentages; relative percentage change is a different calculation.",
+      "Combine totals or weight group averages by their order counts rather than averaging unequal groups blindly.",
+      "Division by zero is undefined; use an explicit missing result and explain why it is unavailable.",
+      "Practice: Compute average order value from total revenue and total orders; compare it with an unweighted average of regional averages."
+    ],
+    "example": {
+      "title": "Averages, Percentages & Weighted Metrics worked example",
+      "code": "from statistics import mean, median\nvalues = [10, 20, 90]\nprint(mean(values))\nprint(median(values))\nprint(100 * 12 / 60)",
+      "explanation": "Python 3 prints 40, 20, and 20.0. The large value pulls the mean above the median."
+    },
+    "questions": [
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "What is the mean of 10, 20, and 90?",
+        "40",
+        "20",
+        "90",
+        "120",
+        "The arithmetic mean is the sum divided by count: 120 divided by 3 is 40."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "What is the median of 10, 20, and 90?",
+        "20",
+        "40",
+        "90",
+        "10",
+        "Sort the values and take the middle observation to find the median."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "What is the median of 2, 4, 8, and 10?",
+        "6",
+        "4",
+        "8",
+        "24",
+        "For an even count, average the two middle sorted values: (4 + 8) / 2 = 6."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "What is the mode?",
+        "The most frequent value",
+        "The largest value always",
+        "The sum",
+        "The last row",
+        "The mode is a most frequently occurring value; a dataset may have multiple modes."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "Which statistic is generally less affected by one extreme value?",
+        "Median",
+        "Mean",
+        "Sum",
+        "Maximum",
+        "The median depends on middle positions and is typically more resistant to outliers than the mean."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "12 conversions from 60 visits is what conversion rate?",
+        "20%",
+        "5%",
+        "72%",
+        "12%",
+        "A rate divides the event count by its eligible denominator: 12 / 60 times 100 = 20%."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "A metric rises from 50 to 60. What is the percentage increase?",
+        "20%",
+        "10%",
+        "120%",
+        "50%",
+        "Percentage change uses the old value: (60 - 50) / 50 times 100 = 20%."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "A rate rises from 20% to 25%. How many percentage points is that?",
+        "5",
+        "25",
+        "20",
+        "125",
+        "Percentage-point change subtracts the two percentages; relative percentage change is a different calculation."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "How should overall average order value be calculated?",
+        "Total revenue divided by total orders",
+        "Sum of regional averages",
+        "Largest order only",
+        "Total customers divided by revenue",
+        "Combine totals or weight group averages by their order counts rather than averaging unequal groups blindly."
+      ],
+      [
+        "Averages, Percentages & Weighted Metrics",
+        "What should happen when a rate denominator is zero?",
+        "Report undefined or a documented missing result",
+        "Assume 100%",
+        "Assume an infinite valid rate",
+        "Delete the metric definition",
+        "Division by zero is undefined; use an explicit missing result and explain why it is unavailable."
+      ]
+    ],
+    "subjectId": "statistics",
+    "slug": "statistics-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Spread, Distributions & Outliers",
+    "summary": "Understand variability without silently removing unusual observations.",
+    "duration": "20 min",
+    "objectives": [
+      "Measure range and standard deviation",
+      "Interpret quartiles",
+      "Investigate outliers"
+    ],
+    "notes": [
+      "Range equals maximum minus minimum: 9 - 2 = 7.",
+      "Standard deviation summarizes dispersion and is expressed in the same units as the measurements.",
+      "Variance averages squared deviations, so its units are squared; standard deviation restores original units.",
+      "The interquartile range Q3 - Q1 describes the middle half of the observations.",
+      "Percentiles locate observations within a distribution; software interpolation rules may differ.",
+      "Histograms count observations in numeric intervals, and bin choices affect the appearance.",
+      "Right skew means a longer tail toward large values; extreme large observations can raise the mean.",
+      "An outlier may be a valid event or an error; investigate and document any exclusion rule.",
+      "The usual unbiased sample variance estimator uses n - 1; population variance uses n.",
+      "If valid numeric observations all equal the same value, their deviations and standard deviation are zero.",
+      "Practice: Sketch a histogram of delivery times and investigate unusually long deliveries before deciding how to handle them."
+    ],
+    "example": {
+      "title": "Spread, Distributions & Outliers worked example",
+      "code": "from statistics import pstdev\nvalues = [2, 4, 4, 4, 5, 5, 7, 9]\nprint(max(values) - min(values))\nprint(round(pstdev(values), 2))",
+      "explanation": "Python 3 prints range 7 and population standard deviation 2.0. Use a sample estimator when estimating a population spread from a sample."
+    },
+    "questions": [
+      [
+        "Spread, Distributions & Outliers",
+        "What is the range of 2, 5, and 9?",
+        "7",
+        "9",
+        "5",
+        "16",
+        "Range equals maximum minus minimum: 9 - 2 = 7."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "What does standard deviation describe?",
+        "Spread around the mean",
+        "The number of columns",
+        "A category label",
+        "The only valid average",
+        "Standard deviation summarizes dispersion and is expressed in the same units as the measurements."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "Variance has which units for measurements in minutes?",
+        "Squared minutes",
+        "Minutes only",
+        "No possible units",
+        "Percentage points always",
+        "Variance averages squared deviations, so its units are squared; standard deviation restores original units."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "What does IQR mean?",
+        "Third quartile minus first quartile",
+        "Maximum plus minimum",
+        "Mean divided by count",
+        "Number of categories",
+        "The interquartile range Q3 - Q1 describes the middle half of the observations."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "What does the 75th percentile approximately describe?",
+        "A value at or below which about 75% of observations fall",
+        "The maximum in all datasets",
+        "The sum of 75 rows",
+        "The smallest possible value",
+        "Percentiles locate observations within a distribution; software interpolation rules may differ."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "What does a histogram primarily show?",
+        "Distribution across numeric bins",
+        "An exact database relationship",
+        "A password policy",
+        "Only category spelling",
+        "Histograms count observations in numeric intervals, and bin choices affect the appearance."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "In a right-skewed distribution, where is the long tail?",
+        "Toward larger values",
+        "Toward smaller values",
+        "Always both sides equally",
+        "There is no tail",
+        "Right skew means a longer tail toward large values; extreme large observations can raise the mean."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "Should every unusual observation be deleted?",
+        "No, investigate its cause first",
+        "Yes always",
+        "Only if it is largest",
+        "Only if it changes a chart color",
+        "An outlier may be a valid event or an error; investigate and document any exclusion rule."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "Sample variance commonly divides squared deviations by what?",
+        "n minus 1",
+        "n plus 1",
+        "Zero",
+        "The maximum",
+        "The usual unbiased sample variance estimator uses n - 1; population variance uses n."
+      ],
+      [
+        "Spread, Distributions & Outliers",
+        "What does zero standard deviation imply?",
+        "All measured values are equal",
+        "All values are missing",
+        "The mean must be zero",
+        "The sample is random",
+        "If valid numeric observations all equal the same value, their deviations and standard deviation are zero."
+      ]
+    ],
+    "subjectId": "statistics",
+    "slug": "statistics-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Probability, Correlation & Causation",
+    "summary": "Describe uncertainty and associations carefully.",
+    "duration": "20 min",
+    "objectives": [
+      "Calculate elementary probabilities",
+      "Interpret correlation",
+      "Avoid causal overclaims"
+    ],
+    "notes": [
+      "A probability ranges from 0 for impossibility to 1 for certainty.",
+      "For equally likely outcomes, probability is favorable outcomes divided by total outcomes.",
+      "The probability of the complement is 1 minus P(A).",
+      "Independent joint probabilities multiply: 0.5 times 0.5 equals 0.25.",
+      "Conditional probability restricts attention to outcomes satisfying the given event.",
+      "Pearson correlation measures linear association on a scale from -1 to 1 when defined.",
+      "Positive association means higher values tend to accompany higher values; it does not establish causation.",
+      "Pearson correlation measures linear association and may miss nonlinear structure.",
+      "A common influencing factor can create or distort an observed association between two variables.",
+      "Random assignment helps balance confounders; causal claims still require sound design and attention to limitations.",
+      "Practice: Give one example of a confounder that could explain an apparent link between two business metrics."
+    ],
+    "example": {
+      "title": "Probability, Correlation & Causation worked example",
+      "code": "from fractions import Fraction\nprint(Fraction(3, 10))\nprint(float(Fraction(3, 10)))\nprint(0.5 * 0.5)",
+      "explanation": "Python 3 prints 3/10, 0.3, and 0.25. The last product represents two independent fair-coin heads events."
+    },
+    "questions": [
+      [
+        "Probability, Correlation & Causation",
+        "What range can a probability take?",
+        "0 through 1 inclusive",
+        "Only integers above 1",
+        "Any negative number",
+        "Only 100 through 200",
+        "A probability ranges from 0 for impossibility to 1 for certainty."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "Three successes among ten equally likely outcomes gives what probability?",
+        "0.3",
+        "3",
+        "10",
+        "1.3",
+        "For equally likely outcomes, probability is favorable outcomes divided by total outcomes."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "If P(A) is 0.2, what is P(not A)?",
+        "0.8",
+        "0.2",
+        "1.2",
+        "2",
+        "The probability of the complement is 1 minus P(A)."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "For independent events with probabilities 0.5 each, what is their joint probability?",
+        "0.25",
+        "1",
+        "0.75",
+        "0",
+        "Independent joint probabilities multiply: 0.5 times 0.5 equals 0.25."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "What does conditional probability describe?",
+        "Probability given that another event occurred",
+        "Always an independent event",
+        "A chart color",
+        "Only an impossible event",
+        "Conditional probability restricts attention to outcomes satisfying the given event."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "Pearson correlation is bounded by which values?",
+        "-1 and 1",
+        "0 and 100",
+        "1 and 10",
+        "Negative infinity and zero",
+        "Pearson correlation measures linear association on a scale from -1 to 1 when defined."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "What does a positive correlation suggest?",
+        "Larger values tend to occur together",
+        "One variable certainly causes the other",
+        "The variables are identical",
+        "There are no outliers",
+        "Positive association means higher values tend to accompany higher values; it does not establish causation."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "Does zero Pearson correlation rule out every relationship?",
+        "No, a nonlinear relationship can remain",
+        "Yes always",
+        "Only for large datasets",
+        "Only after rounding",
+        "Pearson correlation measures linear association and may miss nonlinear structure."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "What is a confounder?",
+        "A factor related to both the presumed cause and outcome",
+        "A chart axis",
+        "Any duplicate label",
+        "A missing font",
+        "A common influencing factor can create or distort an observed association between two variables."
+      ],
+      [
+        "Probability, Correlation & Causation",
+        "What strengthens a causal interpretation?",
+        "A well-designed randomized experiment with appropriate analysis",
+        "A single attractive scatter plot",
+        "Sorting the rows",
+        "Renaming a metric",
+        "Random assignment helps balance confounders; causal claims still require sound design and attention to limitations."
+      ]
+    ],
+    "subjectId": "statistics",
+    "slug": "statistics-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Sampling Uncertainty & Experiment Interpretation",
+    "summary": "Read estimates and experiments without overstating evidence.",
+    "duration": "20 min",
+    "objectives": [
+      "Explain confidence intervals",
+      "Interpret p-values cautiously",
+      "Assess practical significance"
+    ],
+    "notes": [
+      "Random samples from one population can yield different estimates even when collection is sound.",
+      "Coverage describes the long-run behavior of the interval procedure, not certainty about any one interval.",
+      "Wider intervals express more uncertainty about the parameter estimate.",
+      "A test evaluates data against a stated null model, such as no difference between groups.",
+      "A p-value is the probability, under the null model, of a test statistic at least as extreme as observed.",
+      "A p-value conditions on a null model; it does not directly assign a probability to that hypothesis.",
+      "An effect can be statistically detectable yet too small to justify cost or action.",
+      "Predefining metrics and decision rules helps limit cherry-picking and repeated opportunistic testing.",
+      "Unplanned repeated testing can inflate false positives; use a suitable fixed or sequential analysis plan.",
+      "Observed effect size needs uncertainty, design, sample size, and context before drawing stronger conclusions.",
+      "Practice: Write an experiment brief with a primary metric, random assignment, duration, and a practical decision threshold."
+    ],
+    "example": {
+      "title": "Sampling Uncertainty & Experiment Interpretation worked example",
+      "code": "control_events, control_total = 20, 100\nvariant_events, variant_total = 25, 100\ncontrol_rate = control_events / control_total\nvariant_rate = variant_events / variant_total\nprint(round(100 * (variant_rate - control_rate), 1))",
+      "explanation": "Python 3 prints 5.0 percentage points. This difference alone does not establish statistical significance."
+    },
+    "questions": [
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "What is sampling variability?",
+        "Estimates change across different samples",
+        "All samples must have identical means",
+        "A spreadsheet theme",
+        "Only a data-entry error",
+        "Random samples from one population can yield different estimates even when collection is sound."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "What does a frequentist 95% confidence procedure target?",
+        "Intervals covering the fixed parameter in 95% of repeated samples",
+        "A 95% probability assigned to the fixed parameter after observing one interval",
+        "95% of individual observations in every interval",
+        "A guaranteed exact estimate",
+        "Coverage describes the long-run behavior of the interval procedure, not certainty about any one interval."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "What does a wider confidence interval usually indicate?",
+        "Less precise estimation",
+        "A guaranteed larger effect",
+        "A certain causal relationship",
+        "No sampling variability",
+        "Wider intervals express more uncertainty about the parameter estimate."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "What is a null hypothesis?",
+        "A specified baseline claim assessed by a test",
+        "The preferred business conclusion",
+        "A missing dataset",
+        "Any chart title",
+        "A test evaluates data against a stated null model, such as no difference between groups."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "A p-value is calculated assuming what?",
+        "The null model and its assumptions",
+        "The alternative must be true",
+        "The data have no errors by definition",
+        "All effects are economically valuable",
+        "A p-value is the probability, under the null model, of a test statistic at least as extreme as observed."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "Does a p-value give the probability the null hypothesis is true?",
+        "No",
+        "Yes always",
+        "Only below 0.05",
+        "Only with two groups",
+        "A p-value conditions on a null model; it does not directly assign a probability to that hypothesis."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "What is practical significance?",
+        "Whether an effect matters in the real decision context",
+        "Whether a font is readable",
+        "Whether the sample is sorted",
+        "Whether p equals zero",
+        "An effect can be statistically detectable yet too small to justify cost or action."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "Why define the primary metric before an experiment?",
+        "To reduce selective interpretation after seeing results",
+        "To guarantee success",
+        "To remove the need for randomization",
+        "To force a positive result",
+        "Predefining metrics and decision rules helps limit cherry-picking and repeated opportunistic testing."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "What is a risk of repeatedly checking results and stopping at significance?",
+        "An inflated false-positive rate without a suitable sequential design",
+        "Guaranteed unbiased conclusions",
+        "No effect on inference ever",
+        "Automatic practical significance",
+        "Unplanned repeated testing can inflate false positives; use a suitable fixed or sequential analysis plan."
+      ],
+      [
+        "Sampling Uncertainty & Experiment Interpretation",
+        "A conversion rate rises from 20% to 25%. What can the difference alone establish?",
+        "A five-percentage-point observed increase",
+        "A certain causal win",
+        "A guaranteed significant result",
+        "A 95% success probability",
+        "Observed effect size needs uncertainty, design, sample size, and context before drawing stronger conclusions."
+      ]
+    ],
+    "subjectId": "statistics",
+    "slug": "statistics-lesson-5",
+    "order": 5
+  }
+]

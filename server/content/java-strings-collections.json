@@ -1,0 +1,228 @@
+{
+  "slug": "java-strings-collections",
+  "title": "Strings, Collections & Exceptions",
+  "duration": "25 min",
+  "summary": "Compare text, use ArrayList, and handle a simple expected exception.",
+  "objectives": [
+    "Use String methods",
+    "Operate on ArrayList<Integer>",
+    "Understand checked access and try/catch"
+  ],
+  "notes": [
+    "String is immutable: operations such as toUpperCase return a string result instead of changing the original object. For these ASCII examples, \"Asha\".length() is 4.",
+    "Use equals to compare String contents. == compares references, so do not use it to test general string content equality. A null reference cannot have an instance method called on it.",
+    "Import java.util.ArrayList for a resizable list. ArrayList<Integer> stores Integer object references, with automatic boxing for int values used in these examples.",
+    "add appends, get reads an element, set replaces an existing element, and size() reports element count. List indexes start at zero and must be below size.",
+    "An invalid get index throws IndexOutOfBoundsException. try/catch can handle a matching exception; the catch block runs when a matching exception is thrown in the try block.",
+    "Exceptions do not automatically make an incorrect operation valid. Prefer checking bounds and validating inputs rather than using exceptions as normal looping logic.",
+    "Practice: create a list with 1,2,3, append 4, verify size 4 and sum 10. Compare two strings with equals. Try a deliberate invalid access only in a separate try/catch exercise."
+  ],
+  "example": {
+    "title": "Strings, Collections & Exceptions worked example",
+    "code": "import java.util.ArrayList;\npublic class Main {\n    public static void main(String[] args) {\n        String name = \"Asha\";\n        ArrayList<Integer> values = new ArrayList<>();\n        values.add(1); values.add(2); values.add(3); values.add(4);\n        int total = 0;\n        for (int value : values) { total += value; }\n        System.out.println(name.length());\n        System.out.println(values.size());\n        System.out.println(total);\n    }\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\n4\n4\n10\n"
+  },
+  "expectedOutput": "4\n4\n10\n",
+  "questions": [
+    [
+      "Strings",
+      "Are String objects mutable?",
+      "No",
+      "Yes always",
+      "Only if short",
+      "Only in main"
+    ],
+    [
+      "Length",
+      "What is \"Asha\".length() for this ASCII text?",
+      "4",
+      "5",
+      "3",
+      "0"
+    ],
+    [
+      "Equality",
+      "Which compares String contents?",
+      "equals",
+      "== in general",
+      "Only reference identity",
+      "Only length"
+    ],
+    [
+      "References",
+      "What does == compare for object references?",
+      "Reference identity",
+      "Always text content",
+      "Only string length",
+      "Only class filenames"
+    ],
+    [
+      "Null",
+      "Can you call an instance method on null successfully?",
+      "No",
+      "Yes always",
+      "Only equals",
+      "Only length"
+    ],
+    [
+      "String results",
+      "What does toUpperCase return?",
+      "A resulting String",
+      "A modified char array always",
+      "A file",
+      "A list index"
+    ],
+    [
+      "Import",
+      "Which package provides ArrayList?",
+      "java.util",
+      "iostream",
+      "stdio",
+      "java.printer"
+    ],
+    [
+      "Collections",
+      "Which type is a resizable list here?",
+      "ArrayList",
+      "A Java array always",
+      "String literal",
+      "int"
+    ],
+    [
+      "Generics",
+      "Which list element type is used?",
+      "Integer",
+      "int as a type argument",
+      "void",
+      "boolean as a type argument"
+    ],
+    [
+      "Boxing",
+      "What allows int values in ArrayList<Integer> in the example?",
+      "Autoboxing",
+      "A C pointer cast",
+      "A header file",
+      "Only printing"
+    ],
+    [
+      "Add",
+      "What does add(value) do here?",
+      "Appends an element",
+      "Always replaces the first",
+      "Sorts automatically",
+      "Prints the list"
+    ],
+    [
+      "Get",
+      "Which reads an existing element?",
+      "get(index)",
+      "add(index) always",
+      "size(index)",
+      "length(index)"
+    ],
+    [
+      "Set",
+      "Which replaces an existing element?",
+      "set(index,value)",
+      "size()",
+      "length",
+      "A filename change"
+    ],
+    [
+      "Size",
+      "Which reports list element count?",
+      "size()",
+      "length field",
+      "strlen",
+      "capacity always"
+    ],
+    [
+      "Indexes",
+      "What is the first list index?",
+      "0",
+      "1",
+      "-1",
+      "size"
+    ],
+    [
+      "Bounds",
+      "Which must be true for a valid get index i?",
+      "0 <= i and i < size",
+      "i <= size always",
+      "i > size",
+      "i < 0"
+    ],
+    [
+      "Exception",
+      "What can an invalid get index throw?",
+      "IndexOutOfBoundsException",
+      "A new element",
+      "A guaranteed zero",
+      "A printed blank"
+    ],
+    [
+      "try/catch",
+      "When does a matching catch block run?",
+      "When its try block throws a matching exception",
+      "Every time before try",
+      "Only after return normally",
+      "Never"
+    ],
+    [
+      "Validation",
+      "What is preferable for ordinary indexed loops?",
+      "Correct bounds and validation",
+      "Deliberate out-of-range access",
+      "Ignoring every error",
+      "Removing all tests"
+    ],
+    [
+      "Example",
+      "What is the list size in the example?",
+      "4",
+      "3",
+      "10",
+      "0"
+    ],
+    [
+      "Example",
+      "What is the sum of {1,2,3,4}?",
+      "10",
+      "6",
+      "4",
+      "3"
+    ],
+    [
+      "Example",
+      "What is name.length() in the example?",
+      "4",
+      "5",
+      "0",
+      "10"
+    ],
+    [
+      "Scope",
+      "Does catching an exception automatically make the failed access valid?",
+      "No",
+      "Yes always",
+      "Only for integers",
+      "Only in main"
+    ],
+    [
+      "Comparison",
+      "Should == be used for general String content equality?",
+      "No; use equals",
+      "Yes always",
+      "Only for long text",
+      "Only with arrays"
+    ],
+    [
+      "Practice",
+      "What should you verify after adding and summing?",
+      "Size and computed result",
+      "Only source icons",
+      "Only window size",
+      "Only file color"
+    ]
+  ]
+}

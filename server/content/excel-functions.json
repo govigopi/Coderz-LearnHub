@@ -1,0 +1,228 @@
+{
+  "slug": "ms-excel-functions-sort-and-filter",
+  "title": "Functions, Sorting & Filtering",
+  "duration": "22 min",
+  "summary": "Summarize numbers and organize lists without breaking the records.",
+  "objectives": [
+    "Use SUM, AVERAGE, COUNT, MIN, MAX, and a simple IF",
+    "Sort complete records",
+    "Filter a list and restore the full view"
+  ],
+  "notes": [
+    "A function is a named calculation used in a formula. =SUM(D2:D4) adds the sample amounts 100, 30, and 20 to give 150. Check the selected range when using AutoSum.",
+    "=AVERAGE(D2:D4) returns 50 for those three numeric values. MIN returns the smallest number and MAX returns the largest. For these inputs, MIN is 20 and MAX is 100.",
+    "COUNT counts numeric cells in a referenced range; it does not count every text label. For cells containing 10, the text Pen, a blank, and 20, COUNT returns 2.",
+    "A simple conditional formula is =IF(B2>=80,\"Pass\",\"Retake\"). It returns Pass when the condition is true and Retake otherwise. These are English-language examples; localized names or argument separators can differ.",
+    "Sort changes record order. Ascending numeric order runs from smallest to largest; descending runs from largest to smallest. Keep each complete record together when sorting related columns.",
+    "Use a clear header row and a continuous rectangular list. Do not sort just the Quantity column while leaving Item and Unit Price behind, because that can mismatch records.",
+    "Filter displays records that meet selected criteria while hiding other rows in the view. Filtering is not the same as deleting the hidden records. Clear filters to restore the full list.",
+    "Practice: calculate SUM, AVERAGE, MIN, and MAX for D2:D4. Sort the full supplies list by Quantity, then filter it to show quantities greater than 1. Clear the filter and verify all sample records remain."
+  ],
+  "example": {
+    "title": "Summaries for the supplies sheet",
+    "code": "D2=100; D3=30; D4=20\n=SUM(D2:D4) -> 150\n=AVERAGE(D2:D4) -> 50\n=MIN(D2:D4) -> 20\n=MAX(D2:D4) -> 100\n=COUNT(D2:D4) -> 3",
+    "explanation": "These results use only the three numeric sample amounts. Select the intended range and keep summary cells outside the data rows when sorting."
+  },
+  "questions": [
+    [
+      "SUM",
+      "Which function adds numeric values?",
+      "SUM",
+      "MIN",
+      "COUNT",
+      "IF only"
+    ],
+    [
+      "SUM",
+      "For 100, 30, and 20, what is =SUM(D2:D4)?",
+      "150",
+      "50",
+      "100",
+      "20"
+    ],
+    [
+      "AVERAGE",
+      "Which function calculates the arithmetic mean?",
+      "AVERAGE",
+      "SUM only",
+      "MAX",
+      "COUNT only"
+    ],
+    [
+      "AVERAGE",
+      "For 100, 30, and 20, what is the average?",
+      "50",
+      "150",
+      "100",
+      "20"
+    ],
+    [
+      "MIN",
+      "Which function returns the smallest number?",
+      "MIN",
+      "MAX",
+      "SUM",
+      "COUNT"
+    ],
+    [
+      "MIN",
+      "What is the minimum of 100, 30, and 20?",
+      "20",
+      "30",
+      "50",
+      "100"
+    ],
+    [
+      "MAX",
+      "Which function returns the largest number?",
+      "MAX",
+      "MIN",
+      "COUNT",
+      "IF only"
+    ],
+    [
+      "MAX",
+      "What is the maximum of 100, 30, and 20?",
+      "100",
+      "30",
+      "50",
+      "150"
+    ],
+    [
+      "COUNT",
+      "What does COUNT count in a referenced range?",
+      "Numeric cells",
+      "Every text label",
+      "Only blank cells",
+      "Only worksheet tabs"
+    ],
+    [
+      "COUNT",
+      "For cells containing 10, Pen, a blank, and 20, what does COUNT return?",
+      "2",
+      "4",
+      "3",
+      "30"
+    ],
+    [
+      "COUNT",
+      "How many numeric sample amounts are in D2:D4?",
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    [
+      "AutoSum",
+      "What should you inspect before accepting AutoSum?",
+      "The proposed cell range",
+      "Only the ribbon color",
+      "Only the computer model",
+      "Only the sheet tab color"
+    ],
+    [
+      "IF",
+      "What does IF do?",
+      "Returns results depending on a condition",
+      "Always adds all values",
+      "Always sorts records",
+      "Only changes font size"
+    ],
+    [
+      "IF",
+      "If B2=80, what does =IF(B2>=80,\"Pass\",\"Retake\") return?",
+      "Pass",
+      "Retake",
+      "80 only",
+      "A blank in every case"
+    ],
+    [
+      "IF",
+      "If B2=79, what does =IF(B2>=80,\"Pass\",\"Retake\") return?",
+      "Retake",
+      "Pass",
+      "80",
+      "A chart"
+    ],
+    [
+      "Localization",
+      "Why might a function example need adjustment on another computer?",
+      "Localized names or separators can differ",
+      "Math cannot work in Excel",
+      "Workbooks cannot contain numbers",
+      "All cells must be printed"
+    ],
+    [
+      "Sorting",
+      "What does sorting change?",
+      "Record order",
+      "Only text color",
+      "Only the file extension",
+      "Only worksheet zoom"
+    ],
+    [
+      "Sorting",
+      "Ascending numeric order means what?",
+      "Smallest to largest",
+      "Largest to smallest",
+      "Random order",
+      "Only alphabetical Z to A"
+    ],
+    [
+      "Sorting",
+      "Descending numeric order means what?",
+      "Largest to smallest",
+      "Smallest to largest",
+      "Original order only",
+      "Only blanks"
+    ],
+    [
+      "Records",
+      "What must stay together when sorting related data?",
+      "Each complete record",
+      "Only one numeric column independently",
+      "Only the row colors",
+      "Only worksheet tabs"
+    ],
+    [
+      "Safety",
+      "Why not sort Quantity alone in the supplies list?",
+      "It can mismatch quantities with items and prices",
+      "It always deletes Excel",
+      "It prints every record",
+      "It changes the file to a picture"
+    ],
+    [
+      "Filtering",
+      "What does a filter do?",
+      "Shows matching records and hides others from the view",
+      "Always deletes all hidden records",
+      "Changes every numeric input",
+      "Creates a new keyboard"
+    ],
+    [
+      "Filtering",
+      "How do you restore the full list after filtering?",
+      "Clear the filter",
+      "Delete hidden rows",
+      "Change the extension",
+      "Only print the visible page"
+    ],
+    [
+      "Practice",
+      "Which quantities meet the exercise filter greater than 1?",
+      "2 and 3",
+      "Only 1",
+      "1 and 2",
+      "No values"
+    ],
+    [
+      "Verification",
+      "After clearing the filter, what should remain?",
+      "All original sample records",
+      "Only the visible filtered records forever",
+      "Only the totals",
+      "Only one worksheet cell"
+    ]
+  ]
+}

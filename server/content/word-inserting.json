@@ -1,0 +1,229 @@
+{
+  "slug": "ms-word-tables-and-pictures",
+  "title": "Tables & Pictures",
+  "duration": "22 min",
+  "summary": "Present information in a table and add a readable, relevant picture.",
+  "objectives": [
+    "Insert and edit a simple table",
+    "Add and resize a picture",
+    "Check table readability and image placement"
+  ],
+  "notes": [
+    "Use Insert > Table to choose rows and columns. Rows run horizontally, columns vertically, and a cell is their intersection. Choose a simple structure for beginner practice.",
+    "Type into cells to organize related information. For the exercise, use a header row containing Name and Course, followed by three sample student rows.",
+    "When the cursor is in a table, contextual table commands become available. Use the available Table Layout commands to insert or delete a row or column; exact tab names vary.",
+    "Use table formatting consistently and keep headers clear. Avoid using many spaces to imitate columns when the content belongs in a real table.",
+    "Use Insert > Pictures, or the available Picture command, to choose an image from an allowed location. Use a picture you own or have permission to use.",
+    "Resize a picture carefully using the available handles or size settings. Keep the aspect ratio when you want to avoid stretching it. Inspect readability and page fit after changing size.",
+    "Text wrapping affects how surrounding text flows around a picture. An inline picture is positioned in the text flow; other wrapping options allow different placement. Check the result when the document changes.",
+    "Provide useful alternative text for meaningful pictures when the option is available. Describe the relevant content rather than only saying picture. Decorative items can be marked decorative where supported.",
+    "Practice: create a two-column table with one header row and three sample entries. Add a permitted picture below it, resize it without distortion, provide a useful description, and save."
+  ],
+  "example": {
+    "title": "Training register",
+    "code": "Name            | Course\nSample Student A| MS Word\nSample Student B| MS Word\nSample Student C| MS Word\n[Insert a relevant permitted picture below the table]",
+    "explanation": "Build this as an actual Word table, not as text aligned with spaces. Use sample student entries."
+  },
+  "questions": [
+    [
+      "Tables",
+      "Which menu path inserts a table?",
+      "Insert > Table",
+      "File > Print",
+      "Review > Spelling",
+      "View > Zoom"
+    ],
+    [
+      "Rows",
+      "Which way do table rows run?",
+      "Horizontally",
+      "Vertically only",
+      "Around the page border",
+      "Inside the filename"
+    ],
+    [
+      "Columns",
+      "Which way do table columns run?",
+      "Vertically",
+      "Horizontally only",
+      "Around the footer",
+      "Inside the app icon"
+    ],
+    [
+      "Cells",
+      "What is a table cell?",
+      "An intersection of a row and column",
+      "A saved filename",
+      "A page margin",
+      "A printer setting"
+    ],
+    [
+      "Tables",
+      "What should you decide when inserting a table?",
+      "Number of rows and columns",
+      "Only the speaker volume",
+      "Only the page title color",
+      "Only the app version number"
+    ],
+    [
+      "Headers",
+      "What does a clear header row provide?",
+      "Labels for the table information",
+      "A file password",
+      "Only a picture filename",
+      "A printer cartridge"
+    ],
+    [
+      "Practice",
+      "How many columns does the register exercise need?",
+      "Two",
+      "One",
+      "Five",
+      "Ten"
+    ],
+    [
+      "Practice",
+      "How many rows including the header does the register need?",
+      "Four",
+      "Three",
+      "Two",
+      "Six"
+    ],
+    [
+      "Practice",
+      "Which column headings are used?",
+      "Name and Course",
+      "Password and PIN",
+      "Sound and Volume",
+      "Drive and Power"
+    ],
+    [
+      "Privacy",
+      "Which entries should the practice register use?",
+      "Sample student entries",
+      "Private student records without permission",
+      "Bank credentials",
+      "Login passwords"
+    ],
+    [
+      "Table editing",
+      "Where can row and column commands become available?",
+      "Contextual table layout tools",
+      "Only the wallpaper menu",
+      "Only the power menu",
+      "Only the clipboard"
+    ],
+    [
+      "Table editing",
+      "What helps reveal table-specific commands?",
+      "Place the cursor inside the table",
+      "Close the file",
+      "Mute the speakers",
+      "Remove all text"
+    ],
+    [
+      "Organization",
+      "What is better than spaces to imitate data columns?",
+      "A real table",
+      "Only a larger font",
+      "Only a new filename",
+      "Only a page number"
+    ],
+    [
+      "Pictures",
+      "Which tab is used to add a picture?",
+      "Insert",
+      "Review only",
+      "File only",
+      "Mailings only"
+    ],
+    [
+      "Pictures",
+      "What kind of image should you use?",
+      "One you own or have permission to use",
+      "Any private image without permission",
+      "Only a corrupted file",
+      "Only someone else's account photo"
+    ],
+    [
+      "Resizing",
+      "What helps avoid stretching a picture?",
+      "Preserve its aspect ratio",
+      "Change width and height arbitrarily",
+      "Increase only one dimension greatly",
+      "Rename it .txt"
+    ],
+    [
+      "Resizing",
+      "After resizing, what should you inspect?",
+      "Distortion, readability, and page fit",
+      "Only the folder icon",
+      "Only the keyboard lights",
+      "Only printer toner"
+    ],
+    [
+      "Wrapping",
+      "What does picture text wrapping control?",
+      "How surrounding text flows around the picture",
+      "The filename extension",
+      "The computer power state",
+      "The table password"
+    ],
+    [
+      "Inline",
+      "An inline picture is placed where?",
+      "In the text flow",
+      "Only in the filename",
+      "Only in printer settings",
+      "Outside every page"
+    ],
+    [
+      "Placement",
+      "What should you verify after moving a picture?",
+      "That nearby text and page layout remain clear",
+      "Only the app icon color",
+      "Only the speaker balance",
+      "Only the CPU model"
+    ],
+    [
+      "Accessibility",
+      "What is alternative text useful for?",
+      "Describing meaningful image content",
+      "Changing the image extension",
+      "Adding a secret password",
+      "Replacing all document text"
+    ],
+    [
+      "Accessibility",
+      "Which is more useful alternative text?",
+      "A relevant description of the picture",
+      "Only the word picture",
+      "Only a random number",
+      "Only the file size"
+    ],
+    [
+      "Formatting",
+      "How should table formatting be applied?",
+      "Consistently with clear headers",
+      "With a random font in every letter",
+      "By deleting all labels",
+      "By inserting blank pages"
+    ],
+    [
+      "Practice",
+      "Where is the picture placed in the exercise?",
+      "Below the table",
+      "Inside the filename",
+      "Only in the printer dialog",
+      "In every cell necessarily"
+    ],
+    [
+      "Verification",
+      "Before saving, what should you check?",
+      "Table entries and picture placement",
+      "Only the desktop theme",
+      "Only the mouse brand",
+      "Only the keyboard color"
+    ]
+  ]
+}

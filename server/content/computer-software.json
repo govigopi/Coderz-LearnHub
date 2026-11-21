@@ -1,0 +1,231 @@
+{
+  "slug": "computer-hardware-software-os",
+  "title": "Hardware, Software & OS",
+  "duration": "18 min",
+  "sourcePages": "14-16",
+  "summary": "Understand physical components, programs, and the operating system.",
+  "objectives": [
+    "Tell hardware and software apart",
+    "Distinguish application and system software",
+    "Explain operating systems and user interfaces"
+  ],
+  "notes": [
+    "Hardware means physical components: keyboard, mouse, motherboard, RAM, and storage drives.",
+    "Software means programs and instructions. Saving a program on a physical disk does not turn the program itself into hardware.",
+    "Application software helps users write documents, make spreadsheets or presentations, and do accounting. Office and accounting packages are examples.",
+    "System software supports the computer and other programs. Operating systems, device drivers, and language translators such as compilers are examples.",
+    "An operating system manages hardware resources and software execution and provides ways for users and applications to interact with the computer.",
+    "A compiler translates source code into another form, often machine code. C and C++ are programming languages, not themselves office applications.",
+    "A command interface uses text commands. A graphical interface uses windows, icons, and menus. Keyboards and mice can be useful across different interfaces.",
+    "A single-user operating system is intended for one user at a time; a multi-user system supports multiple users. DOS is a classic single-user example; UNIX and Linux support multi-user operation.",
+    "Several saved user accounts do not by themselves prove that simultaneous interactive sessions are supported. Windows session capabilities depend on edition and configuration.",
+    "Practice: list three hardware and three software examples. Identify your operating system and explain one job it performs."
+  ],
+  "example": {
+    "title": "Create a document",
+    "code": "Hardware: keyboard, monitor, RAM, storage\nOperating system: manages files and devices\nApplication: word processor\nUser task: write and save a letter",
+    "explanation": "Applications and the operating system work together using physical hardware."
+  },
+  "questions": [
+    [
+      "Hardware",
+      "Which is hardware?",
+      "Motherboard",
+      "Word processor program",
+      "Operating system",
+      "Compiler program"
+    ],
+    [
+      "Hardware",
+      "Which pair contains physical components?",
+      "RAM and keyboard",
+      "OS and compiler",
+      "Spreadsheet and word processor",
+      "Two software programs"
+    ],
+    [
+      "Software",
+      "What is software?",
+      "Programs and instructions",
+      "Only metal components",
+      "Only keyboard keys",
+      "Only power cables"
+    ],
+    [
+      "Applications",
+      "A word processor is what?",
+      "Application software",
+      "An input device",
+      "A memory chip",
+      "A storage cable"
+    ],
+    [
+      "Applications",
+      "An accounting package is what?",
+      "Application software",
+      "A motherboard",
+      "A joystick",
+      "RAM hardware"
+    ],
+    [
+      "Applications",
+      "A spreadsheet is mainly used for what?",
+      "Tabular data and calculations",
+      "Supplying power",
+      "Producing sound mechanically",
+      "Replacing RAM chips"
+    ],
+    [
+      "System software",
+      "Which is system software?",
+      "Operating system",
+      "Keyboard key",
+      "Printed receipt",
+      "Mouse pad"
+    ],
+    [
+      "System software",
+      "A compiler is what?",
+      "System software",
+      "An output device",
+      "A hard disk platter",
+      "An input key"
+    ],
+    [
+      "System software",
+      "A device driver helps do what?",
+      "Let an OS communicate with a device",
+      "Print without hardware",
+      "Create a physical RAM chip",
+      "Replace all programs"
+    ],
+    [
+      "Operating systems",
+      "What does OS stand for?",
+      "Operating System",
+      "Output Speaker",
+      "Optical Storage only",
+      "Open Spreadsheet"
+    ],
+    [
+      "Operating systems",
+      "Which is an OS responsibility?",
+      "Managing hardware resources",
+      "Only typing documents for users",
+      "Only storing paper",
+      "Only playing games"
+    ],
+    [
+      "Operating systems",
+      "An OS provides an interface between what?",
+      "Users or applications and computer resources",
+      "Only two paper files",
+      "Only ink and paper",
+      "Only two cables"
+    ],
+    [
+      "Operating systems",
+      "Which is an operating system?",
+      "Linux",
+      "Keyboard",
+      "Spreadsheet cell",
+      "Speaker"
+    ],
+    [
+      "Operating systems",
+      "Which is a classic single-user OS example?",
+      "DOS",
+      "Printer",
+      "Pen drive",
+      "Monitor"
+    ],
+    [
+      "User access",
+      "What does single-user mean here?",
+      "Intended for one user at a time",
+      "Has only one file",
+      "Has one keyboard key",
+      "Cannot run instructions"
+    ],
+    [
+      "User access",
+      "What does multi-user support mean?",
+      "Supporting more than one user",
+      "Having many folders only",
+      "Having several speakers",
+      "Having no OS"
+    ],
+    [
+      "User access",
+      "Which supports multi-user operation?",
+      "UNIX",
+      "Paper folder",
+      "Keyboard cable",
+      "Basic mouse"
+    ],
+    [
+      "Interfaces",
+      "What does a graphical interface use?",
+      "Windows, icons, and other visual controls",
+      "Only punched paper",
+      "Only spoken passwords",
+      "Only numeric keys"
+    ],
+    [
+      "Interfaces",
+      "A command interface primarily uses what?",
+      "Text commands",
+      "Printed photographs only",
+      "Only pen-drive labels",
+      "Only speaker volume"
+    ],
+    [
+      "Interfaces",
+      "Which statement about keyboards is correct?",
+      "They can be used with graphical interfaces too",
+      "They work only with DOS",
+      "They are secondary storage",
+      "They only output sound"
+    ],
+    [
+      "Compilers",
+      "What does a compiler do?",
+      "Translates source code",
+      "Stores paper documents",
+      "Displays images without a monitor",
+      "Creates hardware by itself"
+    ],
+    [
+      "Languages",
+      "C and C++ are examples of what?",
+      "Programming languages",
+      "Physical input devices",
+      "ROM chips",
+      "OS file extensions"
+    ],
+    [
+      "Classification",
+      "A program stored on a hard disk remains what?",
+      "Software",
+      "A keyboard",
+      "Only a physical disk platter",
+      "A speaker"
+    ],
+    [
+      "User access",
+      "Several saved accounts alone prove what?",
+      "Accounts exist, not simultaneous session support",
+      "Unlimited simultaneous use is supported",
+      "No OS is needed",
+      "RAM is permanent"
+    ],
+    [
+      "Applications",
+      "Which is a user task for application software?",
+      "Creating a presentation",
+      "Manufacturing a motherboard",
+      "Physically replacing a cable",
+      "Producing electrical power"
+    ]
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "slug": "ms-word-text-and-paragraphs",
+  "title": "Text & Paragraph Formatting",
+  "duration": "20 min",
+  "summary": "Make documents readable with consistent fonts, emphasis, alignment, and styles.",
+  "objectives": [
+    "Select and format text",
+    "Use paragraph alignment and spacing",
+    "Apply meaningful heading styles"
+  ],
+  "notes": [
+    "Select existing text before changing its font, size, or emphasis. Formatting changes appearance; it does not replace the words themselves.",
+    "In Windows desktop Word, Ctrl+B toggles bold, Ctrl+I italic, and Ctrl+U underline. Use emphasis sparingly so the important information stands out.",
+    "Font family controls the typeface; font size controls character size. Choose readable text and a consistent appearance for your practice document.",
+    "Paragraph alignment positions text left, centered, right, or justified. Centering a title differs from inserting spaces in front of it. Paragraph spacing controls separation between paragraphs.",
+    "Line spacing controls space between lines. Use paragraph settings for layout instead of pressing Enter repeatedly to create gaps.",
+    "Apply heading styles such as Heading 1 to real headings. Styles create consistent formatting and meaningful structure; making text merely bold does not automatically give it a heading style.",
+    "Use Ctrl+C to copy, Ctrl+X to cut, Ctrl+V to paste, and Ctrl+Z to undo in Windows desktop Word. Pasted content can bring formatting; inspect the result and use available paste options as needed.",
+    "Practice: format the title of your document, apply Heading 1 to a section heading, keep body text consistent, center only the title paragraph, and adjust paragraph spacing. Save a separate copy."
+  ],
+  "example": {
+    "title": "A clear short report",
+    "code": "My Learning Plan [title]\nSkills to Practise [Heading 1]\nCreate documents, format text, and save copies. [body]\nNext Steps [Heading 1]\nComplete one practice task each day. [body]",
+    "explanation": "The brackets describe formatting to apply in Word; they are not part of the final report text."
+  },
+  "questions": [
+    [
+      "Selection",
+      "Before changing the font of existing words, do what?",
+      "Select the intended text",
+      "Delete the file",
+      "Print every page",
+      "Change the filename"
+    ],
+    [
+      "Formatting",
+      "What does text formatting mainly change?",
+      "The appearance of text",
+      "The physical keyboard",
+      "The storage drive type",
+      "Only the filename"
+    ],
+    [
+      "Bold",
+      "Which Windows desktop shortcut toggles bold?",
+      "Ctrl+B",
+      "Ctrl+I",
+      "Ctrl+U",
+      "Ctrl+P"
+    ],
+    [
+      "Italic",
+      "Which Windows desktop shortcut toggles italic?",
+      "Ctrl+I",
+      "Ctrl+B",
+      "Ctrl+U",
+      "Ctrl+S"
+    ],
+    [
+      "Underline",
+      "Which Windows desktop shortcut toggles underline?",
+      "Ctrl+U",
+      "Ctrl+B",
+      "Ctrl+I",
+      "Ctrl+O"
+    ],
+    [
+      "Fonts",
+      "What does font family control?",
+      "Typeface",
+      "Only page orientation",
+      "Only paragraph order",
+      "Only file location"
+    ],
+    [
+      "Fonts",
+      "What does font size control?",
+      "Character size",
+      "Number of saved files",
+      "Disk capacity",
+      "Printer type"
+    ],
+    [
+      "Readability",
+      "Which approach improves consistency?",
+      "Use a consistent readable body style",
+      "Use a different font for every word",
+      "Make every sentence a title",
+      "Insert random spaces"
+    ],
+    [
+      "Alignment",
+      "Which setting positions a title in the middle horizontally?",
+      "Center alignment",
+      "Left alignment",
+      "Right alignment",
+      "Find"
+    ],
+    [
+      "Alignment",
+      "What is better than adding spaces to center a title?",
+      "Use paragraph alignment",
+      "Add many blank files",
+      "Change the extension",
+      "Print twice"
+    ],
+    [
+      "Paragraph spacing",
+      "What controls separation between paragraphs?",
+      "Paragraph spacing",
+      "Only the filename",
+      "Only the clipboard",
+      "Only the app icon"
+    ],
+    [
+      "Line spacing",
+      "What controls the space between text lines?",
+      "Line spacing",
+      "File size only",
+      "Table columns only",
+      "Printer copies"
+    ],
+    [
+      "Spacing",
+      "What is a better way to create consistent paragraph gaps?",
+      "Paragraph spacing settings",
+      "Repeated Enter presses",
+      "Repeated file renaming",
+      "Repeated printing"
+    ],
+    [
+      "Styles",
+      "Why apply heading styles?",
+      "Consistent formatting and meaningful structure",
+      "To turn text into audio",
+      "To delete body paragraphs",
+      "To change the drive"
+    ],
+    [
+      "Styles",
+      "Does bold text alone automatically become Heading 1?",
+      "No",
+      "Yes in every document",
+      "Only if printed",
+      "Only if centered"
+    ],
+    [
+      "Styles",
+      "Which style suits a main section heading?",
+      "Heading 1",
+      "Random spaces",
+      "A filename extension",
+      "A printer setting"
+    ],
+    [
+      "Copy",
+      "Which shortcut copies selected text?",
+      "Ctrl+C",
+      "Ctrl+X",
+      "Ctrl+P",
+      "Ctrl+H"
+    ],
+    [
+      "Cut",
+      "Which shortcut cuts selected text?",
+      "Ctrl+X",
+      "Ctrl+C",
+      "Ctrl+S",
+      "Ctrl+F"
+    ],
+    [
+      "Paste",
+      "Which shortcut pastes clipboard content?",
+      "Ctrl+V",
+      "Ctrl+O",
+      "Ctrl+P",
+      "Ctrl+B"
+    ],
+    [
+      "Undo",
+      "Which shortcut undoes an editing action?",
+      "Ctrl+Z",
+      "Ctrl+F",
+      "Ctrl+P",
+      "Ctrl+S"
+    ],
+    [
+      "Pasting",
+      "What should you inspect after pasting?",
+      "The text and its formatting",
+      "Only the wallpaper",
+      "Only the keyboard lights",
+      "Only the printer cable"
+    ],
+    [
+      "Practice",
+      "Which paragraph should be centered in the practice task?",
+      "Only the title paragraph",
+      "Every paragraph necessarily",
+      "Only the filename",
+      "The entire hard drive"
+    ],
+    [
+      "Practice",
+      "What do brackets in the worked example describe?",
+      "Formatting instructions, not final text",
+      "A password",
+      "A file extension",
+      "A required print code"
+    ],
+    [
+      "Emphasis",
+      "How should emphasis be used for a readable report?",
+      "Sparingly for important information",
+      "Bold and underline every word",
+      "Randomly on each letter",
+      "Only in filenames"
+    ],
+    [
+      "Verification",
+      "After changing paragraph formatting, check what?",
+      "That only the intended paragraphs changed",
+      "Only the computer brand",
+      "Only the printer color",
+      "Only the save folder icon"
+    ]
+  ]
+}

@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Regression, Estimators & Baselines",
+    "summary": "Predict numeric outcomes and compare with a simple reference.",
+    "duration": "20 min",
+    "objectives": [
+      "Distinguish supervised tasks",
+      "Fit a linear regressor",
+      "Define a baseline"
+    ],
+    "notes": [
+      "Regression predicts numerical outcomes such as demand or a measured duration.",
+      "Supervised training uses input features paired with observed targets.",
+      "An estimator's fit method learns from the supplied training observations.",
+      "predict applies the fitted model to input feature rows.",
+      "A linear coefficient describes prediction change per unit feature change under the model.",
+      "The intercept is the predicted value at x=0 in this illustrative model.",
+      "Substitute 4 into 2x+1 to obtain 9.",
+      "A DummyRegressor provides a simple reference learned from training targets.",
+      "A fitted association can reflect confounding or selection and is not automatically causal.",
+      "Assess predictions on data excluded from fitting and model selection as required by the validation plan.",
+      "Practice: Fit a numeric prediction task and compare held-out MAE with a DummyRegressor using the same split."
+    ],
+    "example": {
+      "title": "Regression, Estimators & Baselines worked example",
+      "code": "from sklearn.linear_model import LinearRegression\nX = [[0], [1], [2], [3]]\ny = [1, 3, 5, 7]\nmodel = LinearRegression().fit(X, y)\nprint(round(float(model.coef_[0]), 3))\nprint(round(float(model.intercept_), 3))\nprint(model.predict([[4]]).round(3).tolist())",
+      "explanation": "Requires scikit-learn. Prints coefficient 2.0, intercept 1.0, and prediction [9.0]. This exact synthetic relationship illustrates fitting, not evidence about real-world generalization."
+    },
+    "questions": [
+      [
+        "Regression, Estimators & Baselines",
+        "Which task predicts a continuous quantity?",
+        "Regression",
+        "Classification only",
+        "Clustering only",
+        "Category spelling",
+        "Regression predicts numerical outcomes such as demand or a measured duration."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What does supervised learning use?",
+        "Examples with known target outcomes",
+        "Only unlabeled colors",
+        "Only model filenames",
+        "Only chart titles",
+        "Supervised training uses input features paired with observed targets."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What does fit usually do?",
+        "Learns model parameters from training data",
+        "Only returns chart labels",
+        "Only reads the test score",
+        "Always changes source files",
+        "An estimator's fit method learns from the supplied training observations."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What does predict do after fitting?",
+        "Produces outcomes for supplied inputs",
+        "Automatically learns from unknown test targets",
+        "Always returns probabilities",
+        "Deletes the model",
+        "predict applies the fitted model to input feature rows."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What is the slope in the example relationship y=2x+1?",
+        "2",
+        "1",
+        "3",
+        "0",
+        "A linear coefficient describes prediction change per unit feature change under the model."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What is its intercept?",
+        "1",
+        "2",
+        "4",
+        "9",
+        "The intercept is the predicted value at x=0 in this illustrative model."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What does the fitted example predict for x=4?",
+        "9",
+        "8",
+        "7",
+        "4",
+        "Substitute 4 into 2x+1 to obtain 9."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What is a useful regression baseline?",
+        "A simple training-fitted mean or median predictor",
+        "The hidden test answers",
+        "An unreported best test result",
+        "A random metric name",
+        "A DummyRegressor provides a simple reference learned from training targets."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "Does a linear coefficient prove a causal effect?",
+        "No",
+        "Yes always",
+        "Only for positive slopes",
+        "Only with one input",
+        "A fitted association can reflect confounding or selection and is not automatically causal."
+      ],
+      [
+        "Regression, Estimators & Baselines",
+        "What should regression performance be measured on?",
+        "Appropriately separated observations",
+        "Only the exact training rows",
+        "Only invented outcomes",
+        "Only the feature names",
+        "Assess predictions on data excluded from fitting and model selection as required by the validation plan."
+      ]
+    ],
+    "subjectId": "machine-learning",
+    "slug": "machine-learning-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Classification, Probabilities & Decision Thresholds",
+    "summary": "Predict discrete outcomes with an explicit evaluation split.",
+    "duration": "20 min",
+    "objectives": [
+      "Fit a classifier",
+      "Separate labels and probabilities",
+      "Use a stratified holdout"
+    ],
+    "notes": [
+      "Classification predicts discrete labels such as species or an event category.",
+      "LogisticRegression models class probabilities through a linear decision structure.",
+      "Probability output columns follow the estimator's class ordering, which should be checked.",
+      "Threshold choice should reflect the task, error costs, and appropriate validation.",
+      "Stratification distributes class labels across splits; it does not solve group or temporal dependence.",
+      "A pipeline fits transformations with the model and applies the fitted rules at prediction time.",
+      "Twenty percent of 150 is 30 held-out observations.",
+      "High accuracy can result from predicting the majority class and missing important rare events.",
+      "Repeated test-driven adjustments turn the test set into selection data and weaken its independence.",
+      "A score needs context, including the population and errors that matter for the task.",
+      "Practice: Compare labels and predict_proba output on the same held-out rows; inspect the model class ordering."
+    ],
+    "example": {
+      "title": "Classification, Probabilities & Decision Thresholds worked example",
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import accuracy_score\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=7)\nmodel = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500))\nmodel.fit(X_train, y_train)\nprint(len(y_test))\nprint(round(accuracy_score(y_test, model.predict(X_test)), 3))",
+      "explanation": "Requires scikit-learn. Uses the bundled Iris dataset, with 30 test observations. Accuracy depends on the fitted model and environment and is not a promise of deployment performance."
+    },
+    "questions": [
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "Which task predicts one of several categories?",
+        "Classification",
+        "Continuous regression only",
+        "A table merge",
+        "A unit conversion",
+        "Classification predicts discrete labels such as species or an event category."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "What is logistic regression commonly used for despite its name?",
+        "Classification",
+        "Only continuous price prediction",
+        "Only clustering",
+        "Only database indexing",
+        "LogisticRegression models class probabilities through a linear decision structure."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "What does predict_proba return for a supported classifier?",
+        "Scores for the fitted class labels",
+        "Only a single mandatory hard label",
+        "A causal effect estimate",
+        "A CSV file path",
+        "Probability output columns follow the estimator's class ordering, which should be checked."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "What determines a binary hard decision from a score?",
+        "A decision rule or threshold",
+        "The source filename",
+        "The number of installed packages",
+        "A random chart label",
+        "Threshold choice should reflect the task, error costs, and appropriate validation."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "What does stratify=y help preserve in a random split?",
+        "Class proportions approximately",
+        "Customer separation automatically",
+        "Time order automatically",
+        "Identical predictions",
+        "Stratification distributes class labels across splits; it does not solve group or temporal dependence."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "Why put StandardScaler inside a pipeline?",
+        "To learn scaling only during training and reuse it consistently",
+        "To scale using the hidden test labels",
+        "To guarantee perfect classification",
+        "To remove all features",
+        "A pipeline fits transformations with the model and applies the fitted rules at prediction time."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "What is the test size for 150 Iris rows with test_size=0.2?",
+        "30",
+        "20",
+        "120",
+        "150",
+        "Twenty percent of 150 is 30 held-out observations."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "Can accuracy alone be misleading with a rare positive class?",
+        "Yes",
+        "No",
+        "Only when all classes are equal",
+        "Only with text features",
+        "High accuracy can result from predicting the majority class and missing important rare events."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "Should the test set guide repeated model changes?",
+        "No, use validation or cross-validation for selection",
+        "Yes after every small change",
+        "Only if the score decreases",
+        "Only if it has 30 rows",
+        "Repeated test-driven adjustments turn the test set into selection data and weaken its independence."
+      ],
+      [
+        "Classification, Probabilities & Decision Thresholds",
+        "What should accompany a classification score?",
+        "Split design, class definitions, baseline, and relevant error analysis",
+        "Only the highest number",
+        "Only a model logo",
+        "Only the training duration",
+        "A score needs context, including the population and errors that matter for the task."
+      ]
+    ],
+    "subjectId": "machine-learning",
+    "slug": "machine-learning-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Decision Trees, Ensembles & Overfitting",
+    "summary": "Control model complexity and compare on held-out data.",
+    "duration": "20 min",
+    "objectives": [
+      "Describe tree splits",
+      "Recognize overfitting",
+      "Explain ensemble predictions"
+    ],
+    "notes": [
+      "A tree partitions feature space through a sequence of decisions.",
+      "A leaf gives a prediction based on the training observations reaching that terminal region.",
+      "Depth limits constrain tree complexity and can reduce memorization.",
+      "A large train-validation gap suggests the model fits training-specific patterns that do not generalize.",
+      "Requiring more observations per leaf can regularize a tree.",
+      "Random forests aggregate multiple trees trained with randomness in rows and feature choices.",
+      "Ensembles still require appropriate validation and complexity choices.",
+      "Boosting adds models in stages, with later learners addressing aspects of the current prediction error.",
+      "Model importance describes predictive usage under assumptions and may favor some feature types; it is not a causal conclusion.",
+      "Hyperparameter selection should happen without using the final test set as feedback.",
+      "Practice: Compare a shallow tree, a deeper tree, and a random forest using the same training folds and metric."
+    ],
+    "example": {
+      "title": "Decision Trees, Ensembles & Overfitting worked example",
+      "code": "from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.tree import DecisionTreeClassifier\nfrom sklearn.metrics import accuracy_score\nX, y = load_iris(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y, test_size=0.2, random_state=7)\nmodel = DecisionTreeClassifier(max_depth=3, random_state=7).fit(X_train, y_train)\nprint(model.get_depth())\nprint(round(accuracy_score(y_test, model.predict(X_test)), 3))",
+      "explanation": "Requires scikit-learn. Fits a depth-limited tree on training rows and reports its held-out score. Hyperparameters should be selected with validation data, not by repeatedly inspecting this test set."
+    },
+    "questions": [
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "What does a decision tree typically do at an internal node?",
+        "Splits records using a feature rule",
+        "Creates a new database",
+        "Randomly edits labels",
+        "Averages every file",
+        "A tree partitions feature space through a sequence of decisions."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "What is a leaf?",
+        "A terminal region producing a prediction",
+        "An input filename",
+        "A validation fold",
+        "A missing feature always",
+        "A leaf gives a prediction based on the training observations reaching that terminal region."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "What does max_depth control?",
+        "The maximum tree depth",
+        "The number of test labels",
+        "The CSV encoding",
+        "The target name",
+        "Depth limits constrain tree complexity and can reduce memorization."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "What is a sign of overfitting?",
+        "Strong training performance with much worse validation performance",
+        "Equal feature names",
+        "A short filename",
+        "A low row count alone",
+        "A large train-validation gap suggests the model fits training-specific patterns that do not generalize."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "What can min_samples_leaf help prevent?",
+        "Leaves supported by too few training observations",
+        "All missing values",
+        "Every class imbalance",
+        "All causal confounding",
+        "Requiring more observations per leaf can regularize a tree."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "What does a random forest combine?",
+        "Many randomized decision trees",
+        "Only one spreadsheet formula",
+        "Only linear coefficients",
+        "Only manually written rules",
+        "Random forests aggregate multiple trees trained with randomness in rows and feature choices."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "Does a forest guarantee no overfitting?",
+        "No",
+        "Yes",
+        "Only with 100 trees",
+        "Only with a fixed seed",
+        "Ensembles still require appropriate validation and complexity choices."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "How does boosting broadly build an ensemble?",
+        "Sequentially adds learners to improve the objective",
+        "Always fits one independent tree only",
+        "Only sorts labels",
+        "Only averages source files",
+        "Boosting adds models in stages, with later learners addressing aspects of the current prediction error."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "Can impurity-based feature importance prove causality?",
+        "No",
+        "Yes",
+        "Only for a forest",
+        "Only when importance is large",
+        "Model importance describes predictive usage under assumptions and may favor some feature types; it is not a causal conclusion."
+      ],
+      [
+        "Decision Trees, Ensembles & Overfitting",
+        "How should tree settings be chosen?",
+        "Using training-side validation or cross-validation",
+        "By maximizing the final test score repeatedly",
+        "Only by filename length",
+        "Only by training accuracy",
+        "Hyperparameter selection should happen without using the final test set as feedback."
+      ]
+    ],
+    "subjectId": "machine-learning",
+    "slug": "machine-learning-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Clustering, Distances & Segment Interpretation",
+    "summary": "Explore unlabeled structure without inventing ground truth.",
+    "duration": "20 min",
+    "objectives": [
+      "Explain unsupervised learning",
+      "Fit K-means",
+      "Interpret arbitrary cluster labels"
+    ],
+    "notes": [
+      "Unsupervised methods look for structure such as clusters or lower-dimensional representations.",
+      "K-means assigns points to centers and minimizes within-cluster squared Euclidean distances.",
+      "The cluster count is a modeling choice that needs justification.",
+      "K-means is distance-based, so feature units influence grouping.",
+      "Cluster IDs are arbitrary identifiers and can change across equivalent fits.",
+      "A centroid is the mean location of assigned observations in the fitted feature space.",
+      "K-means favors compact roughly spherical groups under its distance objective and can struggle with other structures.",
+      "Different initial centers can lead to different local solutions; multiple starts improve robustness.",
+      "Internal separation metrics do not establish that segments are actionable or stable for a business purpose.",
+      "Clustering needs interpretation and validation beyond assigning IDs.",
+      "Practice: Scale a two-feature customer sample, compare plausible cluster counts, and describe segments without claiming they are true labels."
+    ],
+    "example": {
+      "title": "Clustering, Distances & Segment Interpretation worked example",
+      "code": "from sklearn.cluster import KMeans\nX = [[0,0], [0,1], [1,0], [9,9], [9,10], [10,9]]\nmodel = KMeans(n_clusters=2, n_init=10, random_state=7).fit(X)\ncenters = sorted(model.cluster_centers_.round(3).tolist())\nprint(centers)\nprint(len(set(model.labels_)))",
+      "explanation": "Requires scikit-learn. Produces centers near [0.333, 0.333] and [9.333, 9.333], with two clusters. Cluster numbers are arbitrary and are not known business classes."
+    },
+    "questions": [
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "What is unsupervised learning used for?",
+        "Exploring structure without supplied target labels",
+        "Always predicting a known target",
+        "Reading test labels secretly",
+        "Only formatting tables",
+        "Unsupervised methods look for structure such as clusters or lower-dimensional representations."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "What does K-means seek to reduce?",
+        "Within-cluster squared distances to centers",
+        "The number of source files",
+        "All target errors directly",
+        "Only chart size",
+        "K-means assigns points to centers and minimizes within-cluster squared Euclidean distances."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "What does n_clusters specify?",
+        "The requested number of clusters",
+        "The test percentage",
+        "The number of feature names",
+        "The target value",
+        "The cluster count is a modeling choice that needs justification."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "Why can feature scaling matter for K-means?",
+        "Large-scale features can dominate distances",
+        "K-means ignores numbers",
+        "Scaling guarantees meaningful segments",
+        "Only labels use distances",
+        "K-means is distance-based, so feature units influence grouping."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "Do cluster labels 0 and 1 have an inherent business ranking?",
+        "No",
+        "Yes always",
+        "Only if sorted",
+        "Only with two features",
+        "Cluster IDs are arbitrary identifiers and can change across equivalent fits."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "What are cluster centers?",
+        "Representative numeric centroids",
+        "Known customer outcomes",
+        "Perfect real-world prototypes",
+        "Validation labels",
+        "A centroid is the mean location of assigned observations in the fitted feature space."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "Can K-means fit every cluster shape well?",
+        "No",
+        "Yes",
+        "Only with a seed",
+        "Only with a title",
+        "K-means favors compact roughly spherical groups under its distance objective and can struggle with other structures."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "Why use multiple initializations?",
+        "To reduce sensitivity to an unfavorable starting configuration",
+        "To guarantee a global optimum",
+        "To reveal hidden labels",
+        "To remove all outliers",
+        "Different initial centers can lead to different local solutions; multiple starts improve robustness."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "Does a high clustering score prove business usefulness?",
+        "No",
+        "Yes",
+        "Only with many clusters",
+        "Only with colors",
+        "Internal separation metrics do not establish that segments are actionable or stable for a business purpose."
+      ],
+      [
+        "Clustering, Distances & Segment Interpretation",
+        "What should a segment report include?",
+        "Feature definitions, scaling, stability checks, and limits",
+        "Only cluster numbers",
+        "Only one color per group",
+        "Only the training filename",
+        "Clustering needs interpretation and validation beyond assigning IDs."
+      ]
+    ],
+    "subjectId": "machine-learning",
+    "slug": "machine-learning-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Dimensionality Reduction & Responsible Interpretation",
+    "summary": "Summarize feature variation and understand what is lost.",
+    "duration": "20 min",
+    "objectives": [
+      "Explain PCA",
+      "Distinguish variance from predictive value",
+      "Evaluate transformed models honestly"
+    ],
+    "notes": [
+      "Principal component analysis finds directions capturing variation in numeric features.",
+      "Component count controls the dimensionality of the transformed representation.",
+      "PCA retains the number of observations while changing the feature dimension.",
+      "Variance retention describes the representation, not predictive performance.",
+      "PCA depends on variance, so choose scaling based on feature meaning and units.",
+      "Learn even unsupervised transformations within each training fold to avoid validation-distribution leakage.",
+      "Predictive information may lie in low-variance directions; evaluate the actual task.",
+      "Dimensionality reduction trades information for a lower-dimensional representation.",
+      "Component directions can be sign-flipped without changing their geometric information.",
+      "A projection can distort structure; explain preprocessing, retained information, and limits.",
+      "Practice: Fit PCA inside a training pipeline, compare retained variance at several component counts, and evaluate the downstream prediction task separately."
+    ],
+    "example": {
+      "title": "Dimensionality Reduction & Responsible Interpretation worked example",
+      "code": "import numpy as np\nfrom sklearn.decomposition import PCA\nX = np.array([[1,2], [2,4], [3,6], [4,8]], dtype=float)\npca = PCA(n_components=1).fit(X)\nprint(pca.transform(X).shape)\nprint(pca.explained_variance_ratio_.round(3).tolist())",
+      "explanation": "Requires NumPy and scikit-learn. Prints (4, 1) and [1.0] because the two columns are exactly linearly related. This unusually simple result is not typical of real datasets."
+    },
+    "questions": [
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "What does PCA construct?",
+        "Orthogonal directions of variance",
+        "Known causal mechanisms",
+        "New target labels",
+        "A guaranteed better classifier",
+        "Principal component analysis finds directions capturing variation in numeric features."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "What does n_components=1 request?",
+        "One retained component",
+        "One training observation",
+        "One target class",
+        "One source file",
+        "Component count controls the dimensionality of the transformed representation."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "For four rows reduced to one component, what is the output shape?",
+        "(4, 1)",
+        "(1, 4)",
+        "(4, 4)",
+        "(2, 1)",
+        "PCA retains the number of observations while changing the feature dimension."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "What does explained_variance_ratio_ summarize?",
+        "The fraction of input variance captured by components",
+        "Classification accuracy",
+        "Causal strength",
+        "The number of missing records",
+        "Variance retention describes the representation, not predictive performance."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "Why can scaling matter before PCA?",
+        "High-variance units may dominate components",
+        "PCA ignores measurement units",
+        "Scaling guarantees causality",
+        "All features must be text",
+        "PCA depends on variance, so choose scaling based on feature meaning and units."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "Should PCA be fitted on the full dataset before cross-validation?",
+        "No",
+        "Yes always",
+        "Only for two features",
+        "Only if labels are hidden",
+        "Learn even unsupervised transformations within each training fold to avoid validation-distribution leakage."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "Does the highest-variance direction necessarily predict the target best?",
+        "No",
+        "Yes",
+        "Only in classification",
+        "Only with one component",
+        "Predictive information may lie in low-variance directions; evaluate the actual task."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "What happens when components are discarded?",
+        "Some information may be lost",
+        "Every original feature remains exactly recoverable always",
+        "The target becomes known",
+        "The row count doubles",
+        "Dimensionality reduction trades information for a lower-dimensional representation."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "Does the sign of a PCA component have fixed intrinsic meaning?",
+        "No, equivalent components can have opposite signs",
+        "Yes, positive always means good",
+        "Only the first sign matters",
+        "A negative sign proves an error",
+        "Component directions can be sign-flipped without changing their geometric information."
+      ],
+      [
+        "Dimensionality Reduction & Responsible Interpretation",
+        "What should accompany a reduced-space visualization?",
+        "Transformation details and interpretation limits",
+        "A claim that all distances are preserved",
+        "A causal conclusion",
+        "Only a chart title",
+        "A projection can distort structure; explain preprocessing, retained information, and limits."
+      ]
+    ],
+    "subjectId": "machine-learning",
+    "slug": "machine-learning-lesson-5",
+    "order": 5
+  }
+]

@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Tables, Validation & Reliable References",
+    "summary": "Prepare a consistent worksheet for repeatable analysis.",
+    "duration": "20 min",
+    "objectives": [
+      "Create an Excel table",
+      "Use structured references",
+      "Validate incoming values"
+    ],
+    "notes": [
+      "Tables organize records with named columns and support expansion as records are added.",
+      "Keep a consistent row grain and place summaries outside the raw record table.",
+      "The @ structured reference selects a column value from the current row.",
+      "Structured references identify table columns by name rather than fixed coordinates.",
+      "Dollar signs before both the column and row make an absolute reference.",
+      "Validation can guide entry but is not a substitute for data review or security controls.",
+      "A controlled list reduces inconsistent labels for known categories.",
+      "Analysis tables work best with a single header row and one value per cell.",
+      "Preserving source data supports auditing and comparison after transformations.",
+      "Multiply quantity by unit price: 2 times 50 is 100.",
+      "Practice: Create the Sales table and a validation list for Region; try a new row and check the calculated column."
+    ],
+    "example": {
+      "title": "Tables, Validation & Reliable References worked example",
+      "code": "Enter this data in A1:C4 and create a table named Sales:\nRegion  Units  Price\nNorth   2      50\nSouth   3      10\nNorth   1      20\nAdd an Amount column with =[@Units]*[@Price]\n=SUM(Sales[Amount])",
+      "explanation": "Worksheet instructions for desktop Excel. Amounts are 100, 30, 20; total is 150. Formula separators may vary by locale."
+    },
+    "questions": [
+      [
+        "Tables, Validation & Reliable References",
+        "What does an Excel table provide?",
+        "A named expanding range with headers",
+        "A database server automatically",
+        "A password for every row",
+        "An image-only grid",
+        "Tables organize records with named columns and support expansion as records are added."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "What should one row represent in Sales?",
+        "One defined sales record",
+        "A mixture of totals and unrelated notes",
+        "A chart title only",
+        "An entire workbook",
+        "Keep a consistent row grain and place summaries outside the raw record table."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "What does [@Units] refer to inside a table formula?",
+        "Units in the current row",
+        "Every workbook cell",
+        "The table name only",
+        "The last worksheet",
+        "The @ structured reference selects a column value from the current row."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "What does =SUM(Sales[Amount]) total?",
+        "The Amount column in Sales",
+        "Only the header",
+        "Every column in every sheet",
+        "Only hidden formulas",
+        "Structured references identify table columns by name rather than fixed coordinates."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "Which reference keeps both column and row fixed when copied?",
+        "$F$1",
+        "F1",
+        "$F1",
+        "F$1",
+        "Dollar signs before both the column and row make an absolute reference."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "What can data validation help enforce?",
+        "Allowed values or ranges",
+        "Guaranteed factual accuracy",
+        "Perfect security",
+        "Automatic deduplication of all sheets",
+        "Validation can guide entry but is not a substitute for data review or security controls."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "Which is suitable for a Region validation list?",
+        "North, South",
+        "Random formulas in every row",
+        "A merged title range",
+        "Blank column names",
+        "A controlled list reduces inconsistent labels for known categories."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "Why avoid merged cells in a record table?",
+        "They disrupt a consistent rectangular data layout",
+        "They improve every filter",
+        "They make every value numeric",
+        "They guarantee unique keys",
+        "Analysis tables work best with a single header row and one value per cell."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "Why keep a source copy before cleaning?",
+        "To trace changes and reproduce results",
+        "To hide the calculation",
+        "To double count revenue",
+        "To remove all metadata",
+        "Preserving source data supports auditing and comparison after transformations."
+      ],
+      [
+        "Tables, Validation & Reliable References",
+        "For 2 units at 50 each, what is Amount?",
+        "100",
+        "25",
+        "52",
+        "250",
+        "Multiply quantity by unit price: 2 times 50 is 100."
+      ]
+    ],
+    "subjectId": "advanced-excel",
+    "slug": "advanced-excel-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Lookups, Conditional Totals & Error Handling",
+    "summary": "Join spreadsheet information and summarize selected records.",
+    "duration": "20 min",
+    "objectives": [
+      "Use exact-match lookups",
+      "Apply SUMIFS and COUNTIFS",
+      "Handle missing matches visibly"
+    ],
+    "notes": [
+      "SUMIFS applies criteria to corresponding ranges and adds matching values.",
+      "COUNTIFS counts rows meeting all supplied criteria pairs.",
+      "The North filter includes 100 and 20, giving 120.",
+      "Explicit exact matching is appropriate for identifiers that must match precisely.",
+      "A lookup usually returns one match; duplicate keys require investigation when uniqueness is expected.",
+      "An explicit missing-match result helps distinguish unmatched keys from real numeric zero.",
+      "IFERROR can mask defects; investigate causes and use an intentional fallback policy.",
+      "INDEX with exact MATCH can retrieve a value without requiring XLOOKUP support.",
+      "Lookup and return ranges must align so matched positions identify the intended result.",
+      "Codes may contain leading zeros, and duplicate or inconsistent keys can cause incorrect matching.",
+      "Practice: Add a product code lookup with an explicit not-found message, then test a missing code and duplicate keys."
+    ],
+    "example": {
+      "title": "Lookups, Conditional Totals & Error Handling worked example",
+      "code": "Using the Sales table from lesson 1:\n=SUMIFS(Sales[Amount],Sales[Region],\"North\")\n=COUNTIFS(Sales[Region],\"South\")\nIn a version supporting XLOOKUP:\n=XLOOKUP(\"North\",{\"North\",\"South\"},{10,20},\"Not found\",0)",
+      "explanation": "North totals 120; South has one record; the lookup returns 10. Array constant punctuation depends on locale; older Excel versions may need INDEX/MATCH."
+    },
+    "questions": [
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "Which function sums values meeting multiple criteria?",
+        "SUMIFS",
+        "COUNTA only",
+        "LEFT only",
+        "TODAY",
+        "SUMIFS applies criteria to corresponding ranges and adds matching values."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "Which function counts records meeting criteria?",
+        "COUNTIFS",
+        "SUM only",
+        "MID",
+        "ROUND",
+        "COUNTIFS counts rows meeting all supplied criteria pairs."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "What is North revenue for amounts 100 North, 30 South, 20 North?",
+        "120",
+        "150",
+        "30",
+        "100",
+        "The North filter includes 100 and 20, giving 120."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "What does XLOOKUP match_mode 0 request?",
+        "Exact match",
+        "Next larger only",
+        "Wildcard only",
+        "Random match",
+        "Explicit exact matching is appropriate for identifiers that must match precisely."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "What does XLOOKUP use when multiple matches exist with default search order?",
+        "The first match",
+        "A sum of all matches",
+        "Every match as a new sheet",
+        "An automatic error always",
+        "A lookup usually returns one match; duplicate keys require investigation when uniqueness is expected."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "Why specify an if_not_found value?",
+        "To make missing matches visible",
+        "To guarantee every key exists",
+        "To erase all blanks",
+        "To add new source records",
+        "An explicit missing-match result helps distinguish unmatched keys from real numeric zero."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "What is a risk of replacing every error with zero?",
+        "Missing or broken calculations may be hidden",
+        "All formulas become correct",
+        "All keys become unique",
+        "Source data are repaired",
+        "IFERROR can mask defects; investigate causes and use an intentional fallback policy."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "Which pair can support exact lookup in older Excel?",
+        "INDEX and MATCH with match type 0",
+        "SUM and NOW",
+        "RIGHT and TODAY",
+        "COUNT and RAND",
+        "INDEX with exact MATCH can retrieve a value without requiring XLOOKUP support."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "What should lookup and return arrays have?",
+        "Compatible dimensions",
+        "Different random lengths",
+        "Only chart labels",
+        "No rows",
+        "Lookup and return ranges must align so matched positions identify the intended result."
+      ],
+      [
+        "Lookups, Conditional Totals & Error Handling",
+        "What should happen before joining on product codes?",
+        "Check type consistency and key uniqueness",
+        "Sort colors only",
+        "Round every code numerically",
+        "Delete unmatched records silently",
+        "Codes may contain leading zeros, and duplicate or inconsistent keys can cause incorrect matching."
+      ]
+    ],
+    "subjectId": "advanced-excel",
+    "slug": "advanced-excel-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "PivotTables & Exploratory Summaries",
+    "summary": "Summarize records and verify totals.",
+    "duration": "20 min",
+    "objectives": [
+      "Build a PivotTable",
+      "Choose aggregation deliberately",
+      "Refresh and reconcile results"
+    ],
+    "notes": [
+      "A PivotTable aggregates a source table by selected dimensions and measures.",
+      "Categorical fields in Rows create grouped row labels.",
+      "Choose Sum for additive revenue rather than relying on a default aggregation.",
+      "Mixed or text data can lead to counting; inspect data types and Value Field Settings.",
+      "A revenue total adds the underlying amounts: 100 + 30 + 20 = 150.",
+      "Slicers provide visible category filters for supported tables or PivotTables.",
+      "Refresh recalculates the summary, but the source must also include the changed records.",
+      "Use raw observations or appropriate weights when computing an overall average.",
+      "Reconciliation under consistent filters catches missing rows and wrong aggregations.",
+      "Identifiers label records; mathematical sums of IDs generally have no useful business interpretation.",
+      "Practice: Create region totals and counts, compare the grand total with SUM, and test a slicer."
+    ],
+    "example": {
+      "title": "PivotTables & Exploratory Summaries worked example",
+      "code": "From the Sales table (North 100, South 30, North 20):\nInsert a PivotTable.\nRows: Region\nValues: Amount, summarized by Sum\nExpected rows: North 120; South 30; Grand Total 150.\nAdd a new source record, then refresh the PivotTable.",
+      "explanation": "Perform these steps in Excel. Refresh after changes; if a fixed range was used, verify the source range includes new records."
+    },
+    "questions": [
+      [
+        "PivotTables & Exploratory Summaries",
+        "What is a PivotTable useful for?",
+        "Grouping and summarizing records",
+        "Compiling Python",
+        "Encrypting a database",
+        "Editing image pixels",
+        "A PivotTable aggregates a source table by selected dimensions and measures."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "Where should Region go for a region-by-region summary?",
+        "Rows",
+        "Only the workbook filename",
+        "Only the formula bar",
+        "Page margins",
+        "Categorical fields in Rows create grouped row labels."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "Which aggregation gives revenue totals?",
+        "Sum of Amount",
+        "Count of Region only",
+        "Maximum order ID",
+        "Alphabetical sort",
+        "Choose Sum for additive revenue rather than relying on a default aggregation."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "Why might Excel default a value field to Count?",
+        "The field contains text or mixed values",
+        "The workbook has no colors",
+        "Every value is a date always",
+        "The printer is offline",
+        "Mixed or text data can lead to counting; inspect data types and Value Field Settings."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "What is the grand total for 100, 30, and 20?",
+        "150",
+        "120",
+        "30",
+        "3",
+        "A revenue total adds the underlying amounts: 100 + 30 + 20 = 150."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "What is a slicer?",
+        "A visual filtering control",
+        "A source-data backup",
+        "A formula compiler",
+        "A mandatory password",
+        "Slicers provide visible category filters for supported tables or PivotTables."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "What should follow source-data changes?",
+        "Refresh and check source coverage",
+        "Assume every report updated",
+        "Delete the PivotTable",
+        "Rename all worksheets",
+        "Refresh recalculates the summary, but the source must also include the changed records."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "What is a risk of averaging already averaged groups?",
+        "Unequal group sizes can distort the overall average",
+        "It always gives the correct weighted result",
+        "It makes all data categorical",
+        "It automatically deduplicates",
+        "Use raw observations or appropriate weights when computing an overall average."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "Which check helps validate a PivotTable?",
+        "Reconcile its grand total with source totals under the same filters",
+        "Compare only font sizes",
+        "Hide all labels",
+        "Ignore excluded rows",
+        "Reconciliation under consistent filters catches missing rows and wrong aggregations."
+      ],
+      [
+        "PivotTables & Exploratory Summaries",
+        "Should numeric order IDs normally be summed as a business KPI?",
+        "No, choose a meaningful count or distinct count",
+        "Yes because they contain digits",
+        "Only when colored",
+        "Always instead of revenue",
+        "Identifiers label records; mathematical sums of IDs generally have no useful business interpretation."
+      ]
+    ],
+    "subjectId": "advanced-excel",
+    "slug": "advanced-excel-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Power Query Cleaning & Type Checks",
+    "summary": "Build repeatable transformations rather than manual edits.",
+    "duration": "20 min",
+    "objectives": [
+      "Import and profile data",
+      "Set explicit types",
+      "Handle nulls and duplicate records"
+    ],
+    "notes": [
+      "Power Query records data acquisition and transformation steps that can be refreshed.",
+      "An identifier such as 0012 may lose leading zeros if converted to a number.",
+      "Trim helps standardize surrounding whitespace; other inconsistencies may need additional rules.",
+      "A date such as 03/04 can be ambiguous; parse using the intended locale.",
+      "Null indicates a missing or unavailable value and must be interpreted using business context.",
+      "Imputation changes results; distinguish unknown values from genuine zero amounts.",
+      "Repeated categories are normal; duplicate records depend on a defined grain and key.",
+      "Applied Steps describe the query pipeline and can be reviewed to locate errors.",
+      "Type conversion can expose malformed input; review rejected values instead of hiding them.",
+      "Quality checks quantify intended changes and detect accidental data loss or duplication.",
+      "Practice: Import a small CSV with an extra space, a missing amount, and a duplicate ID; document each cleaning rule."
+    ],
+    "example": {
+      "title": "Power Query Cleaning & Type Checks worked example",
+      "code": "Power Query workflow in Excel:\nData > Get Data > From Text/CSV.\nKeep an unchanged copy of the source file.\nSet OrderId to Text, OrderDate to Date, Amount to Decimal Number.\nTrim Region; inspect nulls and errors.\nLoad a cleaned table and record the row count and total Amount.",
+      "explanation": "These are UI steps, not executable code. Menus vary by Excel version and platform. Refresh reapplies recorded steps; errors require review."
+    },
+    "questions": [
+      [
+        "Power Query Cleaning & Type Checks",
+        "What is Power Query mainly used for?",
+        "Importing and transforming data",
+        "Automatically proving causation",
+        "Replacing every database",
+        "Writing slide animations",
+        "Power Query records data acquisition and transformation steps that can be refreshed."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "Why set OrderId to Text when leading zeros matter?",
+        "To preserve identifier formatting",
+        "To compute its mean",
+        "To force all IDs to zero",
+        "To delete repeated digits",
+        "An identifier such as 0012 may lose leading zeros if converted to a number."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "What does trimming text remove?",
+        "Leading and trailing whitespace",
+        "Every internal letter",
+        "Every duplicate row",
+        "All missing dates",
+        "Trim helps standardize surrounding whitespace; other inconsistencies may need additional rules."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "What should a date conversion consider?",
+        "The source locale and date format",
+        "Only the font",
+        "Only column width",
+        "The chart legend",
+        "A date such as 03/04 can be ambiguous; parse using the intended locale."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "Does null always mean numeric zero?",
+        "No",
+        "Yes",
+        "Only in text columns",
+        "Only after sorting",
+        "Null indicates a missing or unavailable value and must be interpreted using business context."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "Before replacing missing amounts with zero, what is needed?",
+        "A justified documented rule",
+        "A random guess",
+        "A workbook theme",
+        "A hidden worksheet",
+        "Imputation changes results; distinguish unknown values from genuine zero amounts."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "How should duplicate removal be defined?",
+        "By an explicit business key and retention rule",
+        "By font color only",
+        "By deleting every second row",
+        "By removing all repeated region names",
+        "Repeated categories are normal; duplicate records depend on a defined grain and key."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "What does an Applied Step represent?",
+        "A recorded transformation",
+        "An automatically approved conclusion",
+        "A separate user password",
+        "An Excel chart type",
+        "Applied Steps describe the query pipeline and can be reviewed to locate errors."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "Why inspect errors after type conversion?",
+        "Invalid values may fail conversion",
+        "Every error is harmless",
+        "All text must be deleted",
+        "Conversions guarantee correctness",
+        "Type conversion can expose malformed input; review rejected values instead of hiding them."
+      ],
+      [
+        "Power Query Cleaning & Type Checks",
+        "What should be compared before and after cleaning?",
+        "Row counts, null counts, and relevant totals",
+        "Only screen brightness",
+        "Only worksheet names",
+        "Only the number of charts",
+        "Quality checks quantify intended changes and detect accidental data loss or duplication."
+      ]
+    ],
+    "subjectId": "advanced-excel",
+    "slug": "advanced-excel-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Append, Merge & Refreshable Analysis",
+    "summary": "Combine sources and maintain a traceable report.",
+    "duration": "20 min",
+    "objectives": [
+      "Distinguish append from merge",
+      "Check join cardinality",
+      "Document refresh and reconciliation"
+    ],
+    "notes": [
+      "Append combines records vertically; align column names and meanings first.",
+      "Merge combines related tables using selected keys and a join type.",
+      "A left outer join retains left-side rows and attaches available right-side matches.",
+      "Multiple right-side matches can repeat a left record and inflate aggregates.",
+      "Missing matches can reflect absent reference data, inconsistent keys, or legitimate unknown categories.",
+      "Compatible types and consistent key formatting improve intended matches.",
+      "Refresh follows the query source definition, credentials, and file filters.",
+      "Check file paths, access, schema changes, and query errors before using results.",
+      "Readers need to know the period covered and when data were last refreshed.",
+      "A reproducible handoff explains how metrics were produced and how to refresh and validate them.",
+      "Practice: Combine two monthly files and a region lookup, then create a PivotTable and a short refresh checklist."
+    ],
+    "example": {
+      "title": "Append, Merge & Refreshable Analysis worked example",
+      "code": "Two monthly files share columns OrderId, Region, Amount.\nAppend the files in Power Query to stack their rows.\nMerge with a Regions lookup on Region using a left outer join.\nCheck that the lookup has one row per Region before expanding.\nLoad results; compare row counts and Amount totals before and after the merge.",
+      "explanation": "A many-to-one lookup merge should preserve sales row count when every lookup key is unique and matches at most once. Unmatched labels need review."
+    },
+    "questions": [
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What does Append do?",
+        "Stacks compatible rows",
+        "Matches columns using keys",
+        "Deletes all source files",
+        "Creates a password",
+        "Append combines records vertically; align column names and meanings first."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What does Merge do?",
+        "Matches rows using join keys",
+        "Only changes a font",
+        "Always stacks unrelated rows",
+        "Always removes every null",
+        "Merge combines related tables using selected keys and a join type."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "Which join keeps every left-side sales record?",
+        "Left outer join",
+        "Inner join always",
+        "Right anti join",
+        "Cross join only",
+        "A left outer join retains left-side rows and attaches available right-side matches."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What can duplicate lookup keys cause after expansion?",
+        "Multiplied sales rows and totals",
+        "Guaranteed unchanged totals",
+        "Automatic unique constraints",
+        "Fewer source files",
+        "Multiple right-side matches can repeat a left record and inflate aggregates."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What does an unmatched lookup value indicate?",
+        "A key needing investigation",
+        "A guaranteed zero sale",
+        "A proven duplicate",
+        "A valid customer deletion request",
+        "Missing matches can reflect absent reference data, inconsistent keys, or legitimate unknown categories."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What should be standardized before matching keys?",
+        "Types and relevant text formatting",
+        "Only row heights",
+        "Only chart colors",
+        "The printer setting",
+        "Compatible types and consistent key formatting improve intended matches."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "Does a refresh always include an extra CSV placed anywhere?",
+        "No, it depends on the configured source and filters",
+        "Yes automatically",
+        "Only if its icon is blue",
+        "Only if Excel is maximized",
+        "Refresh follows the query source definition, credentials, and file filters."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What should a refresh failure prompt?",
+        "Review source access and the failing transformation step",
+        "Publish stale numbers as current",
+        "Delete all validation",
+        "Change random totals",
+        "Check file paths, access, schema changes, and query errors before using results."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "Why document a report refresh date?",
+        "To show data freshness",
+        "To guarantee future accuracy",
+        "To remove the need for checks",
+        "To replace a metric definition",
+        "Readers need to know the period covered and when data were last refreshed."
+      ],
+      [
+        "Append, Merge & Refreshable Analysis",
+        "What completes a reliable analysis handoff?",
+        "Definitions, source details, refresh steps, and validation results",
+        "Only a screenshot",
+        "Only a color palette",
+        "Only an unexplained total",
+        "A reproducible handoff explains how metrics were produced and how to refresh and validate them."
+      ]
+    ],
+    "subjectId": "advanced-excel",
+    "slug": "advanced-excel-lesson-5",
+    "order": 5
+  }
+]

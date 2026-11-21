@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Prediction Questions, Features & Leakage",
+    "summary": "Define what is known at the moment a prediction is made.",
+    "duration": "20 min",
+    "objectives": [
+      "Separate features from targets",
+      "Specify prediction time",
+      "Recognize leakage"
+    ],
+    "notes": [
+      "The target is the observed outcome used for learning and later evaluation.",
+      "Features are input measurements whose availability must match intended prediction use.",
+      "A useful feature must be available at the point the system is supposed to predict.",
+      "Post-outcome information reveals something unavailable at prediction time and inflates apparent performance.",
+      "Including the answer among inputs is direct target leakage.",
+      "A feature contract makes preparation and prediction assumptions reviewable.",
+      "One row might represent an event, customer, or date; leakage and evaluation depend on that unit.",
+      "Identifiers may encode unintended patterns; decide their use from the task and validation design.",
+      "A simple justified input set makes leakage review and later comparisons easier.",
+      "Unexpectedly strong performance can signal leaked targets or contamination rather than genuine generalization.",
+      "Practice: Define a next-week purchase prediction task and list three permitted inputs and two leaked inputs."
+    ],
+    "example": {
+      "title": "Prediction Questions, Features & Leakage worked example",
+      "code": "rows = [\n {\"visits_before_offer\": 2, \"age_days\": 10, \"purchased_next_week\": 0},\n {\"visits_before_offer\": 5, \"age_days\": 30, \"purchased_next_week\": 1}\n]\nfeatures = [\"visits_before_offer\", \"age_days\"]\nX = [[row[name] for name in features] for row in rows]\ny = [row[\"purchased_next_week\"] for row in rows]\nprint(X)\nprint(y)",
+      "explanation": "Standard Python 3 prints [[2, 10], [5, 30]] and [0, 1]. Feature availability must be checked against the real prediction timestamp."
+    },
+    "questions": [
+      [
+        "Prediction Questions, Features & Leakage",
+        "What is a target in supervised learning?",
+        "The outcome being predicted",
+        "Every input column",
+        "The model filename",
+        "A chart color",
+        "The target is the observed outcome used for learning and later evaluation."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "What is a feature?",
+        "An input available for making a prediction",
+        "A future outcome automatically",
+        "The final evaluation score",
+        "A hidden test label",
+        "Features are input measurements whose availability must match intended prediction use."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "Why define prediction time?",
+        "To determine which information is legitimately available",
+        "To guarantee perfect accuracy",
+        "To choose a chart font",
+        "To remove all categorical data",
+        "A useful feature must be available at the point the system is supposed to predict."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "Which input leaks information for predicting a future purchase?",
+        "The invoice generated after that purchase",
+        "Prior visits",
+        "Account age at prediction",
+        "Prior purchases before the cutoff",
+        "Post-outcome information reveals something unavailable at prediction time and inflates apparent performance."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "Should a target column be included directly in X?",
+        "No",
+        "Yes always",
+        "Only if numeric",
+        "Only when renamed",
+        "Including the answer among inputs is direct target leakage."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "What should a feature specification document?",
+        "Meaning, type, units, availability time, and missingness",
+        "Only its display color",
+        "Only its alphabetical position",
+        "Only a short alias",
+        "A feature contract makes preparation and prediction assumptions reviewable."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "Why inspect row grain before modeling?",
+        "To know what one prediction corresponds to",
+        "To guarantee a high score",
+        "To create random labels",
+        "To remove the need for splitting",
+        "One row might represent an event, customer, or date; leakage and evaluation depend on that unit."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "Can a unique customer ID always be treated as an ordinary useful feature?",
+        "No, it may enable memorization and fail on unseen customers",
+        "Yes because it is unique",
+        "Only after sorting",
+        "Only if it has digits",
+        "Identifiers may encode unintended patterns; decide their use from the task and validation design."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "What is a baseline feature policy?",
+        "Start with a small justified set of prediction-time inputs",
+        "Use every column without inspection",
+        "Use only future outcomes",
+        "Remove all measurements",
+        "A simple justified input set makes leakage review and later comparisons easier."
+      ],
+      [
+        "Prediction Questions, Features & Leakage",
+        "What should be done with a suspiciously perfect result?",
+        "Investigate leakage, duplicates, and split design",
+        "Immediately claim deployment readiness",
+        "Delete evaluation code",
+        "Assume the task is solved",
+        "Unexpectedly strong performance can signal leaked targets or contamination rather than genuine generalization."
+      ]
+    ],
+    "subjectId": "feature-engineering",
+    "slug": "feature-engineering-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Missing Values & Train-Only Imputation",
+    "summary": "Learn missing-value rules from training data only.",
+    "duration": "20 min",
+    "objectives": [
+      "Inspect missingness",
+      "Fit an imputer on training data",
+      "Apply the same rule to later records"
+    ],
+    "notes": [
+      "Fit preprocessing statistics on training data so evaluation information does not influence training.",
+      "The median of two sorted values is their average, 20.",
+      "Apply the median learned from training, even when the test distribution differs.",
+      "Missingness patterns can reveal collection failures or meaningful absence, requiring a justified policy.",
+      "Imputation can change variance and relationships and must be assessed in the modeling context.",
+      "An additional flag can represent missingness, but it must be available at prediction time and validated.",
+      "The training-fitted transformation must be applied consistently to validation, test, and later data.",
+      "All-missing columns need deliberate handling; transformer behavior can depend on configuration and version.",
+      "Each fold must learn preprocessing without seeing its validation fold, typically using a pipeline.",
+      "Record missingness and transformation choices so the prepared dataset can be reproduced.",
+      "Practice: Compare a training-only median with a median computed using test data, and explain why the second contaminates evaluation."
+    ],
+    "example": {
+      "title": "Missing Values & Train-Only Imputation worked example",
+      "code": "from statistics import median\ntrain = [10, None, 30]\ntest = [None, 1000]\nfill = median(value for value in train if value is not None)\nprint(fill)\nprint([fill if value is None else value for value in test])",
+      "explanation": "Standard Python 3 prints 20.0 and [20.0, 1000]. The test value 1000 is not used to learn the fill value."
+    },
+    "questions": [
+      [
+        "Missing Values & Train-Only Imputation",
+        "Which data should determine a learned imputation value?",
+        "Training data only",
+        "Training and test combined",
+        "The final test labels",
+        "Only future production outcomes",
+        "Fit preprocessing statistics on training data so evaluation information does not influence training."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "What is the median of training values 10 and 30?",
+        "20",
+        "10",
+        "30",
+        "40",
+        "The median of two sorted values is their average, 20."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "What replaces the missing test value in the example?",
+        "20",
+        "1000",
+        "510",
+        "Zero automatically",
+        "Apply the median learned from training, even when the test distribution differs."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "Why inspect missingness before choosing a fill rule?",
+        "Missing values may have different causes and meanings",
+        "All missing data mean zero",
+        "Every null must be deleted",
+        "Missingness never affects conclusions",
+        "Missingness patterns can reveal collection failures or meaningful absence, requiring a justified policy."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "Does median imputation preserve all distributional information?",
+        "No",
+        "Yes",
+        "Only for integers",
+        "Only with three rows",
+        "Imputation can change variance and relationships and must be assessed in the modeling context."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "What can a missingness indicator record?",
+        "Whether an original value was absent",
+        "The final target label",
+        "The true missing value",
+        "A guaranteed cause",
+        "An additional flag can represent missingness, but it must be available at prediction time and validated."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "What must happen to test data after fitting an imputer?",
+        "Transform it with the fitted rule",
+        "Refit the rule on test data",
+        "Use its target labels",
+        "Replace every value randomly",
+        "The training-fitted transformation must be applied consistently to validation, test, and later data."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "What if a training feature is entirely missing?",
+        "Use an explicit supported policy or remove it with justification",
+        "Assume its median exists",
+        "Use the test target to fill it",
+        "Always assign its column index",
+        "All-missing columns need deliberate handling; transformer behavior can depend on configuration and version."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "Should imputation be refitted inside each cross-validation training fold?",
+        "Yes",
+        "No, use the full dataset always",
+        "Only for text targets",
+        "Only after final testing",
+        "Each fold must learn preprocessing without seeing its validation fold, typically using a pipeline."
+      ],
+      [
+        "Missing Values & Train-Only Imputation",
+        "What should a cleaning report include?",
+        "Missing counts and the fitted handling rules",
+        "Only the number of models",
+        "Only package names",
+        "Only the final score",
+        "Record missingness and transformation choices so the prepared dataset can be reproduced."
+      ]
+    ],
+    "subjectId": "feature-engineering",
+    "slug": "feature-engineering-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Categorical Encoding & Unknown Values",
+    "summary": "Represent categories without inventing false numeric order.",
+    "duration": "20 min",
+    "objectives": [
+      "Use one-hot encoding",
+      "Handle unseen categories",
+      "Preserve the fitted feature schema"
+    ],
+    "notes": [
+      "One-hot encoding represents categories using separate indicator features.",
+      "Codes such as 1, 2, 3 may suggest order or spacing that nominal categories do not possess.",
+      "Fit categories on training observations and define behavior for later unknown values.",
+      "Ignoring unknowns preserves the fitted output schema but loses explicit category identity for that block.",
+      "OneHotEncoder can return sparse or dense representations depending on configuration.",
+      "A model expects the same feature schema used during training.",
+      "Ordered levels such as low, medium, high may justify an explicit ordinal encoding.",
+      "Target-derived encodings require careful training-only and often cross-fitted construction.",
+      "Many distinct categories can increase memory use and overfitting risk.",
+      "Deployment data can contain new labels, so unknown handling is part of the input contract.",
+      "Practice: Encode region using training data and test an unseen region; explain how the production feature columns remain aligned."
+    ],
+    "example": {
+      "title": "Categorical Encoding & Unknown Values worked example",
+      "code": "from sklearn.preprocessing import OneHotEncoder\ntrain = [[\"North\"], [\"South\"], [\"North\"]]\nencoder = OneHotEncoder(handle_unknown=\"ignore\", sparse_output=False)\nencoder.fit(train)\nprint(encoder.get_feature_names_out([\"region\"]).tolist())\nprint(encoder.transform([[\"North\"], [\"West\"]]).tolist())",
+      "explanation": "Requires scikit-learn 1.2+ in a separate Python environment. Outputs region_North and region_South; North becomes [1, 0], unseen West becomes [0, 0]. Decide whether that unknown policy is appropriate."
+    },
+    "questions": [
+      [
+        "Categorical Encoding & Unknown Values",
+        "What does one-hot encoding create?",
+        "Indicator columns for categories",
+        "A single arbitrary target label",
+        "A guaranteed ordering of regions",
+        "Only a text file",
+        "One-hot encoding represents categories using separate indicator features."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "Why can integer-coding unordered categories mislead some models?",
+        "It can imply an artificial numeric order or distance",
+        "Integers always remove bias",
+        "Every model ignores numeric order",
+        "It guarantees leakage prevention",
+        "Codes such as 1, 2, 3 may suggest order or spacing that nominal categories do not possess."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "Which data should determine learned encoder categories?",
+        "Training data",
+        "The entire test set",
+        "Future labels",
+        "Every deployment record in advance",
+        "Fit categories on training observations and define behavior for later unknown values."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "What does handle_unknown='ignore' do in this example?",
+        "Encodes an unseen category as all zeros for that feature block",
+        "Creates a new column automatically",
+        "Uses the target label",
+        "Deletes the row",
+        "Ignoring unknowns preserves the fitted output schema but loses explicit category identity for that block."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "What does sparse_output=False request?",
+        "A dense transformed array",
+        "Only zero rows",
+        "A fitted target",
+        "A random split",
+        "OneHotEncoder can return sparse or dense representations depending on configuration."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "What must remain consistent between training and prediction?",
+        "Feature meanings and output column order",
+        "Only the row count",
+        "Only the file size",
+        "Only the report title",
+        "A model expects the same feature schema used during training."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "What is an ordinal category?",
+        "A category with meaningful ordering",
+        "Any string identifier",
+        "A category with a bright color",
+        "A random customer code",
+        "Ordered levels such as low, medium, high may justify an explicit ordinal encoding."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "What is a risk of fitting target encoding before splitting?",
+        "Leaking label information into validation or test features",
+        "Guaranteed perfect calibration",
+        "Removing the need for folds",
+        "Only slower printing",
+        "Target-derived encodings require careful training-only and often cross-fitted construction."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "What can very high category cardinality cause?",
+        "Large feature spaces and sparse observations per category",
+        "Guaranteed better generalization",
+        "Automatic causal discovery",
+        "No memory cost",
+        "Many distinct categories can increase memory use and overfitting risk."
+      ],
+      [
+        "Categorical Encoding & Unknown Values",
+        "How should unknown-category behavior be reviewed?",
+        "Test it explicitly and document the policy",
+        "Assume it cannot occur",
+        "Use the test label",
+        "Silently change the feature order",
+        "Deployment data can contain new labels, so unknown handling is part of the input contract."
+      ]
+    ],
+    "subjectId": "feature-engineering",
+    "slug": "feature-engineering-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Scaling, Derived Features & Honest Transformations",
+    "summary": "Apply justified transformations consistently.",
+    "duration": "20 min",
+    "objectives": [
+      "Standardize using training statistics",
+      "Construct prediction-time features",
+      "Evaluate transformations without leakage"
+    ],
+    "notes": [
+      "StandardScaler centers numeric features using fitted training means when centering is enabled.",
+      "Scaling usually uses training dispersion so feature magnitudes become more comparable.",
+      "Subtracting the mean from itself gives zero for an ordinary nonconstant standardized feature.",
+      "Use training-fitted statistics so model inputs and evaluation remain consistent.",
+      "Standardized values are not bounded to a fixed interval.",
+      "Distances and regularization can be influenced by feature units; tree splits are generally less sensitive to simple rescaling.",
+      "Derived ratios need a documented policy for undefined or unavailable values.",
+      "Derived features must use information available by the prediction cutoff.",
+      "Choosing features using validation outcomes leaks information into the evaluation process.",
+      "A transformation should have a defensible purpose and be assessed using an appropriate validation design.",
+      "Practice: Scale two numeric features using training rows only, then add a justified ratio feature with an explicit zero-denominator rule."
+    ],
+    "example": {
+      "title": "Scaling, Derived Features & Honest Transformations worked example",
+      "code": "from sklearn.preprocessing import StandardScaler\nscaler = StandardScaler().fit([[10.0], [20.0], [30.0]])\nprint(scaler.mean_.tolist())\nprint(scaler.transform([[20.0]]).round(3).tolist())\nprint(scaler.transform([[40.0]]).round(3).tolist())",
+      "explanation": "Requires scikit-learn. Training mean is 20; transformed 20 is 0; transformed 40 is approximately 2.449. A new value can lie outside the observed training range."
+    },
+    "questions": [
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "What does standardization commonly subtract?",
+        "The training mean",
+        "The test target",
+        "The largest identifier",
+        "The number of categories",
+        "StandardScaler centers numeric features using fitted training means when centering is enabled."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "What does it commonly divide by?",
+        "The training standard deviation",
+        "The column name length",
+        "The target class count",
+        "The file size",
+        "Scaling usually uses training dispersion so feature magnitudes become more comparable."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "What is the standardized value of the training mean?",
+        "Zero",
+        "One",
+        "The maximum",
+        "Always undefined",
+        "Subtracting the mean from itself gives zero for an ordinary nonconstant standardized feature."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "Should a scaler be refitted separately on test data?",
+        "No",
+        "Yes always",
+        "Only for positive numbers",
+        "Only when test data are large",
+        "Use training-fitted statistics so model inputs and evaluation remain consistent."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "Must a standardized new observation lie between -1 and 1?",
+        "No",
+        "Yes",
+        "Only for integers",
+        "Only if sorted",
+        "Standardized values are not bounded to a fixed interval."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "Which models are often sensitive to feature scales?",
+        "Distance-based and regularized linear models",
+        "All trees in exactly the same way",
+        "Only SQL queries",
+        "Only text editors",
+        "Distances and regularization can be influenced by feature units; tree splits are generally less sensitive to simple rescaling."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "What must a ratio feature handle explicitly?",
+        "Zero and missing denominators",
+        "Only alphabetical order",
+        "Only row colors",
+        "Only the output filename",
+        "Derived ratios need a documented policy for undefined or unavailable values."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "What is a valid time-derived feature?",
+        "Account age calculated at prediction time",
+        "Days until a future event using its known date",
+        "The final outcome itself",
+        "A later refund flag",
+        "Derived features must use information available by the prediction cutoff."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "Why fit feature selection only within training folds?",
+        "Selection can otherwise exploit validation information",
+        "It guarantees all features are causal",
+        "It removes test labels from disk",
+        "It always increases accuracy",
+        "Choosing features using validation outcomes leaks information into the evaluation process."
+      ],
+      [
+        "Scaling, Derived Features & Honest Transformations",
+        "What justifies adding a transformation?",
+        "Task knowledge and validation evidence",
+        "Only making more columns",
+        "Only a higher training score",
+        "Only a longer pipeline",
+        "A transformation should have a defensible purpose and be assessed using an appropriate validation design."
+      ]
+    ],
+    "subjectId": "feature-engineering",
+    "slug": "feature-engineering-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Pipelines, ColumnTransformers & Reusable Preparation",
+    "summary": "Keep preprocessing and model fitting together.",
+    "duration": "20 min",
+    "objectives": [
+      "Compose a pipeline",
+      "Apply different transformations by column",
+      "Prevent fold-level leakage"
+    ],
+    "notes": [
+      "A pipeline applies fitted preprocessing consistently before the final model.",
+      "ColumnTransformer routes selected columns through appropriate preparation steps.",
+      "Fold-local fitting prevents validation information from influencing learned transformations.",
+      "During fit, training data pass through fitted preprocessing before the estimator learns.",
+      "Prediction uses the learned preparation and model rather than fitting again on the input being scored.",
+      "The production input contract must match the fitted pipeline's column selection and interpretation.",
+      "Pipelines help with fitted preprocessing leakage but cannot fix future-derived inputs, contaminated splits, or incorrect labels.",
+      "Evaluation should reproduce the full learning process that will be used on unseen data.",
+      "Schema validation protects against unnoticed input changes.",
+      "A fitted object is only one part of a reproducible and reviewable modeling workflow.",
+      "Practice: Wrap preparation and a classifier in one pipeline, then cross-validate the whole pipeline rather than preprocessing the entire dataset first."
+    ],
+    "example": {
+      "title": "Pipelines, ColumnTransformers & Reusable Preparation worked example",
+      "code": "from sklearn.compose import ColumnTransformer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler, OneHotEncoder\nfrom sklearn.linear_model import LogisticRegression\nimport pandas as pd\nX = pd.DataFrame({\"visits\": [1, 2, 3, 4, 5, 6], \"region\": [\"N\", \"S\", \"N\", \"S\", \"N\", \"S\"]})\ny = [0, 0, 0, 1, 1, 1]\nprepare = ColumnTransformer([\n (\"numeric\", make_pipeline(SimpleImputer(strategy=\"median\"), StandardScaler()), [\"visits\"]),\n (\"category\", OneHotEncoder(handle_unknown=\"ignore\"), [\"region\"])\n])\nmodel = make_pipeline(prepare, LogisticRegression(max_iter=500))\nmodel.fit(X, y)\nprint(model.predict(pd.DataFrame({\"visits\": [2, 5], \"region\": [\"N\", \"West\"]})).tolist())",
+      "explanation": "Requires pandas and scikit-learn. This tiny training-only example demonstrates composition and prediction, not an estimate of model performance. Evaluate a full pipeline on separated data before making quality claims."
+    },
+    "questions": [
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What does a Pipeline combine?",
+        "Sequential transformations and a final estimator",
+        "Only chart images",
+        "Only database users",
+        "Unrelated files automatically",
+        "A pipeline applies fitted preprocessing consistently before the final model."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What does ColumnTransformer allow?",
+        "Different transformations for different column subsets",
+        "Only one numeric column",
+        "A guaranteed target cleanup",
+        "Automatic business definitions",
+        "ColumnTransformer routes selected columns through appropriate preparation steps."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "Why include preprocessing inside cross-validation?",
+        "Each training fold learns its own preparation rules",
+        "All folds should share test statistics",
+        "It guarantees perfect results",
+        "It removes the target",
+        "Fold-local fitting prevents validation information from influencing learned transformations."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What does fit do for a typical preparation-and-model pipeline?",
+        "Learns transformations and model parameters from training data",
+        "Only changes chart colors",
+        "Only downloads a dataset",
+        "Always predicts without learning",
+        "During fit, training data pass through fitted preprocessing before the estimator learns."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What does predict do after fitting?",
+        "Applies fitted transformations then predicts",
+        "Refits on test labels",
+        "Creates new arbitrary columns",
+        "Deletes missing inputs",
+        "Prediction uses the learned preparation and model rather than fitting again on the input being scored."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "Why retain input column names and types?",
+        "They form part of the expected schema",
+        "They guarantee fair outcomes",
+        "They replace the target",
+        "They eliminate unknown values",
+        "The production input contract must match the fitted pipeline's column selection and interpretation."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "Can a pipeline prevent every kind of leakage automatically?",
+        "No",
+        "Yes",
+        "Only with pandas",
+        "Only with a fixed seed",
+        "Pipelines help with fitted preprocessing leakage but cannot fix future-derived inputs, contaminated splits, or incorrect labels."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What should be evaluated as the candidate model?",
+        "The complete preparation-and-estimator pipeline",
+        "Only a model fitted after full-data preprocessing",
+        "Only its filename",
+        "Only the encoder category count",
+        "Evaluation should reproduce the full learning process that will be used on unseen data."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What should happen to an unexpected input schema?",
+        "Validate it and return a clear failure or supported policy",
+        "Silently reorder unrelated values",
+        "Use the target as a fallback",
+        "Invent missing features without documentation",
+        "Schema validation protects against unnoticed input changes."
+      ],
+      [
+        "Pipelines, ColumnTransformers & Reusable Preparation",
+        "What belongs with a reusable pipeline?",
+        "Feature contract, dependency versions, validation results, and limitations",
+        "Only the fitted filename",
+        "Only the training accuracy",
+        "Only a logo",
+        "A fitted object is only one part of a reproducible and reviewable modeling workflow."
+      ]
+    ],
+    "subjectId": "feature-engineering",
+    "slug": "feature-engineering-lesson-5",
+    "order": 5
+  }
+]

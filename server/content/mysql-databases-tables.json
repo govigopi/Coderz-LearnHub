@@ -1,0 +1,243 @@
+{
+  "slug": "mysql-databases-tables",
+  "title": "Databases, Tables & Keys",
+  "duration": "20 min",
+  "summary": "Understand relational data and define a small practice table.",
+  "objectives": [
+    "Distinguish server, database, table, and row",
+    "Choose simple column types",
+    "Explain primary keys and constraints"
+  ],
+  "notes": [
+    "MySQL is a relational database management system. SQL is the language used to define and query relational data. The mysql command-line client or a GUI such as MySQL Workbench connects to a server; installing an editor alone does not create a running server.",
+    "A database groups related tables. A table has named columns and rows. Each row represents a record, while each column represents one kind of value such as a name or score.",
+    "CREATE DATABASE academy_practice creates a database when permissions allow; USE academy_practice selects it for unqualified table names. SHOW TABLES lists tables in the selected database, and DESCRIBE students describes a table.",
+    "CREATE TABLE defines columns and constraints. INT stores integers; VARCHAR(50) stores variable-length text with a declared maximum; DECIMAL(10,2) is an exact decimal type useful for monetary amounts. DATE stores dates.",
+    "A PRIMARY KEY uniquely identifies a row and does not allow NULL. NOT NULL disallows a missing value in that column. A UNIQUE constraint prevents duplicate key values but is different from PRIMARY KEY in its handling of NULL.",
+    "MySQL AUTO_INCREMENT can generate values for a suitable integer key. Do not assume generated numbers have no gaps. String values should be single-quoted in these examples; backticks can quote identifiers. End statements with semicolons in the mysql client.",
+    "The worked examples use independently created TEMPORARY tables so they stay in the current session. Use a disposable practice database and sample information, not real student records. A temporary table is not permanent storage.",
+    "Practice: connect to a practice MySQL server, create a table with student_id as a primary key, name as VARCHAR(50) NOT NULL, and score as INT. Insert the three sample rows and inspect them with SELECT."
+  ],
+  "example": {
+    "title": "Databases, Tables & Keys worked example",
+    "code": "CREATE TEMPORARY TABLE mysql_students (\n  student_id INT PRIMARY KEY,\n  name VARCHAR(50) NOT NULL,\n  score INT\n);\nINSERT INTO mysql_students (student_id,name,score)\nVALUES (1,'Asha',84),(2,'Bala',91),(3,'Cara',70);\nSELECT name,score FROM mysql_students ORDER BY student_id;\n",
+    "explanation": "Run these statements in a disposable MySQL practice session. Expected result values:\nAsha | 84\nBala | 91\nCara | 70\nNumeric display scale can depend on the client."
+  },
+  "expectedOutput": "Asha | 84\nBala | 91\nCara | 70\n",
+  "questions": [
+    [
+      "Purpose",
+      "What is MySQL?",
+      "A relational database management system",
+      "Only a text editor",
+      "A spreadsheet file",
+      "A C compiler"
+    ],
+    [
+      "SQL",
+      "What is SQL used for here?",
+      "Defining and querying relational data",
+      "Only drawing images",
+      "Only compiling Java",
+      "Only formatting Word titles"
+    ],
+    [
+      "Client",
+      "What does a MySQL client do?",
+      "Connects to a server and issues statements",
+      "Always replaces the server",
+      "Only edits images",
+      "Only prints files"
+    ],
+    [
+      "Database",
+      "What does a database group here?",
+      "Related tables",
+      "Only keyboard commands",
+      "Only source files",
+      "Only charts"
+    ],
+    [
+      "Tables",
+      "What does a table contain?",
+      "Rows and named columns",
+      "Only paragraphs",
+      "Only functions",
+      "Only images"
+    ],
+    [
+      "Rows",
+      "What does a row represent in the student table?",
+      "One record",
+      "Only a column name",
+      "Only a database name",
+      "Only a datatype"
+    ],
+    [
+      "Columns",
+      "What does the score column represent?",
+      "One kind of value for records",
+      "An entire server",
+      "Only a password",
+      "Only a table name"
+    ],
+    [
+      "Create",
+      "Which statement defines a new table?",
+      "CREATE TABLE",
+      "SELECT TABLE only",
+      "OPEN TABLE always",
+      "PRINT TABLE"
+    ],
+    [
+      "Databases",
+      "Which selects the default database?",
+      "USE academy_practice",
+      "SELECT DATABASE academy_practice",
+      "OPEN DATABASE always",
+      "PRINT academy_practice"
+    ],
+    [
+      "Inspection",
+      "Which lists tables in the selected database?",
+      "SHOW TABLES",
+      "PRINT TABLES",
+      "LIST FILES",
+      "DESCRIBE ALL always"
+    ],
+    [
+      "Inspection",
+      "Which describes table columns?",
+      "DESCRIBE students",
+      "PRINT students",
+      "SHOW FILES",
+      "USE students as a table"
+    ],
+    [
+      "Types",
+      "Which type stores integer values?",
+      "INT",
+      "VARCHAR only",
+      "DATE only",
+      "A primary key name"
+    ],
+    [
+      "Types",
+      "Which is variable-length text with a declared maximum?",
+      "VARCHAR(50)",
+      "INT",
+      "DATE",
+      "DECIMAL(10,2) only"
+    ],
+    [
+      "Types",
+      "Which is an exact decimal type useful for amounts?",
+      "DECIMAL(10,2)",
+      "VARCHAR always",
+      "DATE",
+      "A query alias"
+    ],
+    [
+      "Types",
+      "Which type stores dates?",
+      "DATE",
+      "INT always",
+      "A column alias",
+      "PRIMARY KEY"
+    ],
+    [
+      "Primary key",
+      "What is a primary key for?",
+      "Uniquely identifying a row",
+      "Always storing repeated NULLs",
+      "Only sorting text",
+      "Only printing"
+    ],
+    [
+      "Primary key",
+      "May a primary key value be NULL?",
+      "No",
+      "Yes always",
+      "Only for text keys",
+      "Only in a temporary table"
+    ],
+    [
+      "NOT NULL",
+      "What does NOT NULL enforce?",
+      "The column cannot contain NULL",
+      "Every value must be zero",
+      "Every value must be unique",
+      "Every value must be text"
+    ],
+    [
+      "AUTO_INCREMENT",
+      "What can AUTO_INCREMENT do?",
+      "Generate suitable integer key values",
+      "Guarantee no gaps",
+      "Sort every query",
+      "Replace all constraints"
+    ],
+    [
+      "Keys",
+      "Are generated key values guaranteed gap-free?",
+      "No",
+      "Yes always",
+      "Only with three rows",
+      "Only for temporary tables"
+    ],
+    [
+      "Literals",
+      "How are text values written in these examples?",
+      "In single quotes",
+      "Only in backticks",
+      "Without quotes always",
+      "In square brackets always"
+    ],
+    [
+      "Identifiers",
+      "Which can quote MySQL identifiers?",
+      "Backticks",
+      "Only single quotes",
+      "Only percent signs",
+      "Only colons"
+    ],
+    [
+      "Temporary tables",
+      "How long do the example temporary tables normally belong to the session?",
+      "Until the session ends or they are dropped",
+      "Forever in every database",
+      "Only one SELECT always",
+      "Only one row"
+    ],
+    [
+      "Example",
+      "How many sample student rows are inserted?",
+      "Three",
+      "One",
+      "Two",
+      "Four"
+    ],
+    [
+      "Practice",
+      "What data should be used in the exercise?",
+      "Disposable sample records",
+      "Real private student records without permission",
+      "Account passwords",
+      "Production payment data"
+    ]
+  ],
+  "expectedRows": [
+    [
+      "Asha",
+      84
+    ],
+    [
+      "Bala",
+      91
+    ],
+    [
+      "Cara",
+      70
+    ]
+  ]
+}

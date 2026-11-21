@@ -1,0 +1,228 @@
+{
+  "slug": "java-classes",
+  "title": "Classes, Constructors & Objects",
+  "duration": "25 min",
+  "summary": "Encapsulate state and create independent objects.",
+  "objectives": [
+    "Define a class and constructor",
+    "Use private fields and public methods",
+    "Distinguish an object from its reference"
+  ],
+  "notes": [
+    "A class defines fields and methods. An object is an instance with its own state. A variable such as Student first stores a reference to an object, not the whole object inside the variable.",
+    "A constructor has the class name and no return type. new Student(84) creates and initializes an object using a matching constructor.",
+    "Use private for fields that should not be accessed directly by unrelated code. A public method can provide controlled access. This is encapsulation.",
+    "this refers to the current object in an instance context. A constructor can use this.score = score to distinguish a field from a same-named parameter.",
+    "Instance methods are called through an object reference. static members belong to the class rather than a separate copy for each instance.",
+    "Assigning one object reference to another variable does not clone the object. The variables can refer to the same object. Java manages object memory automatically; do not use C++ delete.",
+    "Practice: create two Student objects with scores 84 and 91. Read each with a getter. Add a setter with a clear valid-range check, and verify changing one object does not change the other."
+  ],
+  "example": {
+    "title": "Classes, Constructors & Objects worked example",
+    "code": "class Student {\n    private int score;\n    Student(int score) { this.score = score; }\n    public int getScore() { return score; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Student first = new Student(84);\n        Student second = new Student(91);\n        System.out.println(first.getScore());\n        System.out.println(second.getScore());\n    }\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\n84\n91\n"
+  },
+  "expectedOutput": "84\n91\n",
+  "questions": [
+    [
+      "Classes",
+      "What does a class define?",
+      "Fields and methods",
+      "Only a filename",
+      "Only a loop",
+      "Only printer settings"
+    ],
+    [
+      "Objects",
+      "What is an object?",
+      "An instance of a class",
+      "Only a header",
+      "Only a comment",
+      "Only a source extension"
+    ],
+    [
+      "References",
+      "What does Student first store here?",
+      "An object reference",
+      "The complete object inline in the variable",
+      "A C pointer requiring delete",
+      "Only an int always"
+    ],
+    [
+      "Construction",
+      "Which creates a Student object?",
+      "new Student(84)",
+      "Student := 84",
+      "create Student:84",
+      "int Student = 84"
+    ],
+    [
+      "Constructors",
+      "What is a constructor named?",
+      "The class name",
+      "Always main",
+      "Always create",
+      "Always int"
+    ],
+    [
+      "Constructors",
+      "Does a constructor declare a return type?",
+      "No",
+      "Yes always void",
+      "Yes always int",
+      "Yes always boolean"
+    ],
+    [
+      "Initialization",
+      "What does the constructor do here?",
+      "Initializes the score",
+      "Prints every field automatically",
+      "Deletes an object",
+      "Compiles the source"
+    ],
+    [
+      "Private",
+      "Why make score private?",
+      "Control access to object state",
+      "Force all code to read it directly",
+      "Prevent construction",
+      "Remove its type"
+    ],
+    [
+      "Public",
+      "Which method exposes a read operation?",
+      "getScore",
+      "The source filename",
+      "The class import",
+      "Only main's args"
+    ],
+    [
+      "this",
+      "What does this refer to in the constructor?",
+      "The current object",
+      "The JVM executable",
+      "Every Student simultaneously",
+      "Only the source file"
+    ],
+    [
+      "Shadowing",
+      "In this.score = score, what is this.score?",
+      "The instance field",
+      "The constructor parameter",
+      "A static filename",
+      "A new class"
+    ],
+    [
+      "Methods",
+      "How is the getter called for first?",
+      "first.getScore()",
+      "getScore:first",
+      "first::new",
+      "def first"
+    ],
+    [
+      "Example",
+      "What does first.getScore() return?",
+      "84",
+      "91",
+      "0",
+      "1"
+    ],
+    [
+      "Example",
+      "What does second.getScore() return?",
+      "91",
+      "84",
+      "0",
+      "1"
+    ],
+    [
+      "Independence",
+      "Do separate Student instances have separate score fields?",
+      "Yes",
+      "No always",
+      "Only when global",
+      "Only if printed"
+    ],
+    [
+      "Static",
+      "What does static mean for a member?",
+      "It belongs to the class rather than each instance",
+      "It is always immutable",
+      "It is always private",
+      "It cannot be called"
+    ],
+    [
+      "References",
+      "Does assigning one object reference to another clone the object?",
+      "No",
+      "Yes always",
+      "Only for Student",
+      "Only in main"
+    ],
+    [
+      "Sharing",
+      "Can two variables refer to the same object?",
+      "Yes",
+      "No never",
+      "Only with C++ syntax",
+      "Only with primitives"
+    ],
+    [
+      "Memory",
+      "Who manages Java object memory?",
+      "The Java runtime with garbage collection",
+      "The user through delete",
+      "Only the source filename",
+      "Only a printer driver"
+    ],
+    [
+      "Memory",
+      "Should C++ delete be used for these Java objects?",
+      "No",
+      "Yes always",
+      "Only for private fields",
+      "Only for two objects"
+    ],
+    [
+      "Access",
+      "Can unrelated code directly read private score?",
+      "No",
+      "Yes always",
+      "Only if it knows the name",
+      "Only when printing"
+    ],
+    [
+      "Practice",
+      "What should a proposed score setter validate?",
+      "The intended valid score range",
+      "Only filename length",
+      "Only window color",
+      "Only printer brand"
+    ],
+    [
+      "Objects",
+      "How many Student objects are created in main?",
+      "Two",
+      "One",
+      "Three",
+      "Zero"
+    ],
+    [
+      "Syntax",
+      "Which is a Java declaration used in the example?",
+      "Student first = new Student(84);",
+      "Student first{84};",
+      "Student* first = &84;",
+      "def first Student"
+    ],
+    [
+      "Verification",
+      "What should the two-object exercise check?",
+      "Independent state and intended access",
+      "Only file renaming",
+      "Only comments",
+      "Only the app icon"
+    ]
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "slug": "ms-word-proof-print-and-project",
+  "title": "Proofing, Printing & Final Practice",
+  "duration": "22 min",
+  "summary": "Review a document, preview its pages, and produce a clean final copy.",
+  "objectives": [
+    "Review spelling and grammar suggestions",
+    "Check print preview and output settings",
+    "Complete a one-page training notice"
+  ],
+  "notes": [
+    "Use Review > Editor or the available Spelling and Grammar command to check writing. In Windows desktop Word, F7 commonly starts a spelling and grammar check. Suggestions can depend on version and proofing language.",
+    "Review suggestions in context; a suggestion is not proof that a sentence is wrong. Names and technical terms may need human judgment. Do not accept every change automatically.",
+    "Use Find to locate text and Replace to make intended changes. In Windows desktop Word, Ctrl+F opens Find and Ctrl+H opens Replace. Check one replacement before using Replace All.",
+    "Use File > Print or Ctrl+P in Windows desktop Word. Inspect the preview, printer, page range, orientation, and copy count. Cancel if you are only practising.",
+    "Keep the editable .docx original. When a PDF is requested, use the available Save As, Export, or download-as-PDF command for your version, then inspect the PDF separately. A PDF does not replace the need for your editable source.",
+    "Before sharing, verify the intended recipient and permissions. For this practice task, use sample details and keep the document in your personal practice folder; no actual message needs to be sent.",
+    "Final project: create a one-page sample training notice with a title, short introduction, a bulleted preparation list, a two-column schedule table, and a page number. Keep fonts, paragraph spacing, and alignment consistent.",
+    "Practice: save as training-notice.docx, inspect spelling suggestions and print preview, make a separately named final copy, and export a PDF if available. Reopen both outputs and verify content and layout."
+  ],
+  "example": {
+    "title": "Sample training notice checklist",
+    "code": "Title: Sample MS Word Practice Session\nIntroduction: This is a classroom practice notice.\nPreparation list: Notebook; Practice document\nSchedule table: Activity | Duration\nFinal checks: spelling, layout, filename, saved copy",
+    "explanation": "This is fictional practice content, not an event announcement. Complete the project in Word; the website does not grade the external document."
+  },
+  "questions": [
+    [
+      "Proofing",
+      "Where can you look for spelling and grammar tools?",
+      "Review > Editor or Spelling and Grammar",
+      "Only the printer tray",
+      "Only the wallpaper",
+      "Only page orientation"
+    ],
+    [
+      "Proofing",
+      "Which key commonly starts proofing in Windows desktop Word?",
+      "F7",
+      "F2",
+      "F5",
+      "Escape"
+    ],
+    [
+      "Suggestions",
+      "Should every grammar suggestion be accepted automatically?",
+      "No; review it in context",
+      "Yes, always",
+      "Only if the title is bold",
+      "Only if the file is short"
+    ],
+    [
+      "Language",
+      "What can affect spelling suggestions?",
+      "The selected proofing language",
+      "Only the printer brand",
+      "Only zoom level",
+      "Only the folder name"
+    ],
+    [
+      "Judgment",
+      "What may require human judgment during proofing?",
+      "Names and technical terms",
+      "Only paper weight",
+      "Only keyboard color",
+      "Only the file icon"
+    ],
+    [
+      "Find",
+      "Which Windows desktop shortcut opens Find?",
+      "Ctrl+F",
+      "Ctrl+P",
+      "Ctrl+S",
+      "Ctrl+X"
+    ],
+    [
+      "Replace",
+      "Which Windows desktop shortcut opens Replace?",
+      "Ctrl+H",
+      "Ctrl+O",
+      "Ctrl+B",
+      "Ctrl+V"
+    ],
+    [
+      "Replace",
+      "What should you do before a large Replace All?",
+      "Review an intended single replacement",
+      "Delete all backups",
+      "Change the drive name",
+      "Close the document without saving"
+    ],
+    [
+      "Print",
+      "Which Windows desktop shortcut opens printing?",
+      "Ctrl+P",
+      "Ctrl+S",
+      "Ctrl+F",
+      "Ctrl+A"
+    ],
+    [
+      "Preview",
+      "What should print preview help you check?",
+      "Page content and layout before output",
+      "Only the monitor stand",
+      "Only the keyboard lights",
+      "Only audio volume"
+    ],
+    [
+      "Print settings",
+      "Which settings should be checked before printing?",
+      "Printer, page range, and copy count",
+      "Only text selection color",
+      "Only the filename icon",
+      "Only the wallpaper"
+    ],
+    [
+      "Practice",
+      "If printing is not requested, what can you do?",
+      "Inspect settings and cancel",
+      "Print unlimited copies",
+      "Delete the original",
+      "Disable the keyboard"
+    ],
+    [
+      "Editable source",
+      "Which file should be retained for later editing?",
+      "The .docx original",
+      "Only a paper copy",
+      "Only a screenshot",
+      "Only an unsaved preview"
+    ],
+    [
+      "PDF",
+      "Which can create a PDF depending on Word version?",
+      "Save As, Export, or download-as-PDF",
+      "Only renaming .docx to .pdf",
+      "Only Ctrl+B",
+      "Only Find"
+    ],
+    [
+      "PDF",
+      "What should you do after exporting a PDF?",
+      "Open it and inspect the result",
+      "Assume it is perfect",
+      "Delete every editable copy",
+      "Print without checking"
+    ],
+    [
+      "Formats",
+      "Does changing a filename suffix alone convert a Word document to PDF?",
+      "No",
+      "Yes, always",
+      "Only for one page",
+      "Only with a mouse"
+    ],
+    [
+      "Sharing",
+      "Before sharing a real document, check what?",
+      "Recipient and access permissions",
+      "Only the title color",
+      "Only keyboard layout",
+      "Only the computer model"
+    ],
+    [
+      "Privacy",
+      "What data is suitable for this practice notice?",
+      "Sample information",
+      "Private login credentials",
+      "Bank PINs",
+      "Student records without permission"
+    ],
+    [
+      "Project",
+      "How many pages are requested for the final practice notice?",
+      "One",
+      "Two",
+      "Five",
+      "Ten"
+    ],
+    [
+      "Project",
+      "Which items belong in the project?",
+      "Title, introduction, bullets, schedule table, page number",
+      "Only a video clip",
+      "Only a password list",
+      "Only printer settings"
+    ],
+    [
+      "Project",
+      "What filename is used for the editable project?",
+      "training-notice.docx",
+      "training-notice.mp3",
+      "driver.dll",
+      "photo.jpg"
+    ],
+    [
+      "Project",
+      "Is the sample practice notice a real scheduled event?",
+      "No",
+      "Yes, an official booking",
+      "Yes, a confirmed invitation",
+      "Only if exported"
+    ],
+    [
+      "Verification",
+      "What is a good final verification step?",
+      "Reopen outputs and inspect content and layout",
+      "Only minimize Word",
+      "Only move the mouse",
+      "Only change the filename color"
+    ],
+    [
+      "Workflow",
+      "Which workflow is sensible?",
+      "Create, format, save, proofread, preview, verify",
+      "Print first and type later",
+      "Delete all copies then format",
+      "Replace all text without checking"
+    ],
+    [
+      "Assessment",
+      "Does the website automatically grade the Word project file?",
+      "No; practise it separately and take the module quiz",
+      "Yes, it reads every local file",
+      "Yes, it controls Word automatically",
+      "Only if the file is a PDF"
+    ]
+  ]
+}

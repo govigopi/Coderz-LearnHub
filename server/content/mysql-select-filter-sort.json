@@ -1,0 +1,239 @@
+{
+  "slug": "mysql-select-filter-sort",
+  "title": "Select, Filter & Sort",
+  "duration": "22 min",
+  "summary": "Choose useful columns and return rows in an explicit order.",
+  "objectives": [
+    "Write SELECT queries",
+    "Combine row conditions",
+    "Use ORDER BY and LIMIT predictably"
+  ],
+  "notes": [
+    "SELECT column_list FROM table retrieves data. SELECT * requests all columns, while naming columns keeps the result focused. SELECT does not itself modify stored rows.",
+    "WHERE filters rows using conditions such as score >= 80. = tests SQL equality; <> means not equal. Use AND and OR to combine conditions, and parentheses to make grouping explicit.",
+    "BETWEEN includes both endpoints. IN tests membership in a set, such as course IN ('Python','Java'). LIKE supports % for zero or more characters and _ for a single character; matching can depend on collation.",
+    "ORDER BY score DESC sorts scores high to low; ASC sorts low to high and is the default direction. Add a stable tie-breaker such as student_id so equal scores have a deliberate order.",
+    "Without ORDER BY, do not assume returned rows are sorted by insertion order or primary key. LIMIT restricts the number of returned rows; combine it with ORDER BY when you need a predictable top result.",
+    "DISTINCT removes duplicate result rows for the selected expressions. It does not delete duplicate records from the stored table.",
+    "AS provides a result alias, such as score AS marks. Text comparisons can depend on column collation, so do not assume that every MySQL text comparison is case-sensitive.",
+    "Practice: select names and scores for scores at least 80, order highest score first with student_id as a tie-breaker, and then return just the top row with LIMIT 1."
+  ],
+  "example": {
+    "title": "Select, Filter & Sort worked example",
+    "code": "CREATE TEMPORARY TABLE mysql_results (\n  student_id INT PRIMARY KEY, name VARCHAR(50), score INT\n);\nINSERT INTO mysql_results VALUES (1,'Asha',84),(2,'Bala',91),(3,'Cara',70);\nSELECT name,score FROM mysql_results\nWHERE score>=80\nORDER BY score DESC,student_id ASC;\n",
+    "explanation": "Run these statements in a disposable MySQL practice session. Expected result values:\nBala | 91\nAsha | 84\nNumeric display scale can depend on the client."
+  },
+  "expectedOutput": "Bala | 91\nAsha | 84\n",
+  "questions": [
+    [
+      "SELECT",
+      "Which statement retrieves table data?",
+      "SELECT",
+      "DELETE",
+      "DROP",
+      "UPDATE"
+    ],
+    [
+      "Columns",
+      "What does SELECT * request?",
+      "All columns",
+      "Only the primary key always",
+      "Only one row",
+      "No columns"
+    ],
+    [
+      "Projection",
+      "Why name columns explicitly?",
+      "To focus the returned result",
+      "To delete others",
+      "To change stored types",
+      "To force a transaction"
+    ],
+    [
+      "Read-only",
+      "Does an ordinary SELECT itself update stored rows?",
+      "No",
+      "Yes always",
+      "Only for INT",
+      "Only in a temporary table"
+    ],
+    [
+      "WHERE",
+      "Which filters rows?",
+      "WHERE",
+      "AS only",
+      "CREATE only",
+      "VALUES only"
+    ],
+    [
+      "Comparison",
+      "Which selects scores at least 80?",
+      "score>=80",
+      "score>80",
+      "score<=80",
+      "score=0"
+    ],
+    [
+      "Equality",
+      "Which operator tests SQL equality?",
+      "=",
+      ":=",
+      "===",
+      "=>"
+    ],
+    [
+      "Not equal",
+      "Which is SQL not equal?",
+      "<>",
+      "==",
+      ":=",
+      "=>"
+    ],
+    [
+      "AND",
+      "What does AND require of two conditions?",
+      "Both must be true for a row to pass",
+      "Only one must be true",
+      "Neither can be true",
+      "It always ignores the second"
+    ],
+    [
+      "Grouping",
+      "How can compound condition grouping be made explicit?",
+      "Parentheses",
+      "Only backticks around the whole query",
+      "Only a filename",
+      "Only LIMIT"
+    ],
+    [
+      "BETWEEN",
+      "Does BETWEEN 80 AND 90 include 80 and 90?",
+      "Yes",
+      "No, neither",
+      "Only 80",
+      "Only 90"
+    ],
+    [
+      "IN",
+      "What does IN test?",
+      "Membership in a set of values",
+      "Only row order",
+      "Only table size",
+      "Only data type"
+    ],
+    [
+      "LIKE",
+      "What does % represent in a LIKE pattern?",
+      "Zero or more characters",
+      "Exactly one character only",
+      "Only a number",
+      "A primary key"
+    ],
+    [
+      "LIKE",
+      "What does _ represent in a LIKE pattern?",
+      "One character",
+      "Any number always",
+      "Only an empty string",
+      "A column alias"
+    ],
+    [
+      "ORDER BY",
+      "Which sorts results?",
+      "ORDER BY",
+      "VALUES",
+      "SET",
+      "INSERT"
+    ],
+    [
+      "Descending",
+      "What does DESC mean for scores?",
+      "Highest to lowest",
+      "Lowest to highest",
+      "Insertion order always",
+      "Random order"
+    ],
+    [
+      "Ascending",
+      "What does ASC mean for scores?",
+      "Lowest to highest",
+      "Highest to lowest",
+      "Always reverse text only",
+      "Only equal values"
+    ],
+    [
+      "Determinism",
+      "Without ORDER BY, should row order be assumed?",
+      "No",
+      "Yes, insertion order always",
+      "Yes, primary key always",
+      "Only if there are three rows"
+    ],
+    [
+      "LIMIT",
+      "What does LIMIT 1 do?",
+      "Restricts output to at most one row",
+      "Deletes all other rows",
+      "Creates one column",
+      "Updates one row"
+    ],
+    [
+      "Tie-breaker",
+      "Why include student_id after score in ORDER BY?",
+      "To order equal scores deliberately",
+      "To remove the score column",
+      "To change all IDs",
+      "To replace WHERE"
+    ],
+    [
+      "DISTINCT",
+      "What does DISTINCT remove here?",
+      "Duplicate result rows",
+      "Stored duplicate rows automatically",
+      "All primary keys",
+      "All NULLs always"
+    ],
+    [
+      "Aliases",
+      "What does AS provide?",
+      "A result alias",
+      "A new stored table always",
+      "A transaction",
+      "A deleted row"
+    ],
+    [
+      "Collation",
+      "What can affect text comparison behavior?",
+      "Collation",
+      "Only client window size",
+      "Only table row count",
+      "Only the filename"
+    ],
+    [
+      "Example",
+      "Who appears first in the worked result?",
+      "Bala",
+      "Asha",
+      "Cara",
+      "Nobody"
+    ],
+    [
+      "Example",
+      "Which sample row is excluded by score>=80?",
+      "Cara with 70",
+      "Asha with 84",
+      "Bala with 91",
+      "All rows"
+    ]
+  ],
+  "expectedRows": [
+    [
+      "Bala",
+      91
+    ],
+    [
+      "Asha",
+      84
+    ]
+  ]
+}

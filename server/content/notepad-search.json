@@ -1,0 +1,228 @@
+{
+  "slug": "notepad-find-replace-and-view",
+  "title": "Find, Replace & Reading Tools",
+  "duration": "18 min",
+  "summary": "Locate words, make careful replacements, and improve on-screen readability.",
+  "objectives": [
+    "Find text using Ctrl+F",
+    "Replace text using Ctrl+H",
+    "Distinguish visual wrapping from real newlines"
+  ],
+  "notes": [
+    "Ctrl+F opens Find. Enter the word or phrase you want and inspect the matching text. Searching does not itself edit the document.",
+    "Ctrl+H opens Replace. Supply the text to find and the replacement text. Review one replacement before considering Replace All.",
+    "Replace All can change every matching occurrence in the document. A short search such as cat may also match part of a longer word depending on available search options. Test carefully and keep a copy.",
+    "If a search has no match, check spelling, spaces, and options such as case matching when available. Features and option names can differ between versions.",
+    "Word wrap displays long lines within the editor width. It does not insert the same real newline characters as pressing Enter. Resize the window to see the difference.",
+    "Zoom or an editor font setting changes on-screen readability; do not assume this embeds rich formatting in an ordinary .txt file. Use the View menu or available settings.",
+    "If your version offers a status bar, it may show cursor or document information. Do not assume a visually wrapped line is a new saved line.",
+    "Practice: type three lines containing the word class. Find class, replace one occurrence with course, inspect it, and then replace the remaining intended occurrences. Compare a long wrapped line with a line split using Enter."
+  ],
+  "example": {
+    "title": "Replace carefully",
+    "code": "Before: My class starts today.\nFind: class\nReplace with: course\nAfter: My course starts today.",
+    "explanation": "Review the first replacement. The text should change only where you intend, then save the result."
+  },
+  "questions": [
+    [
+      "Find",
+      "Which shortcut opens Find?",
+      "Ctrl+F",
+      "Ctrl+S",
+      "Ctrl+P",
+      "Ctrl+X"
+    ],
+    [
+      "Replace",
+      "Which shortcut opens Replace?",
+      "Ctrl+H",
+      "Ctrl+O",
+      "Ctrl+C",
+      "Ctrl+A"
+    ],
+    [
+      "Find",
+      "Does finding a match by itself edit the document?",
+      "No",
+      "Yes, it deletes the match",
+      "Yes, it saves a copy",
+      "Yes, it prints it"
+    ],
+    [
+      "Replace",
+      "Which two values are needed for a basic replacement?",
+      "Search text and replacement text",
+      "Printer and paper size only",
+      "Username and password",
+      "RAM and disk size"
+    ],
+    [
+      "Replace",
+      "What is a useful first step before Replace All?",
+      "Review a single replacement",
+      "Delete all saved copies",
+      "Close every file",
+      "Rename Windows"
+    ],
+    [
+      "Replace All",
+      "What can Replace All affect?",
+      "Every matching occurrence",
+      "Only the first letter of the file",
+      "Only the window title",
+      "Only the filename"
+    ],
+    [
+      "Partial matches",
+      "Why might replacing cat affect a longer word?",
+      "A search may match text inside a word",
+      "It always edits unrelated files",
+      "It only affects folders",
+      "It changes keyboard hardware"
+    ],
+    [
+      "Safety",
+      "What helps you recover from an unintended large replacement?",
+      "A saved copy of the original",
+      "Only changing zoom",
+      "Only moving the mouse",
+      "Only opening Find"
+    ],
+    [
+      "Find",
+      "If no match is found, what should you check?",
+      "Spelling, spaces, and search options",
+      "Only the wallpaper",
+      "Only the power cable color",
+      "Only the printer brand"
+    ],
+    [
+      "Case matching",
+      "If case matching is enabled, what can matter?",
+      "Uppercase and lowercase letters",
+      "Only the font size",
+      "Only the file location",
+      "Only the screen brightness"
+    ],
+    [
+      "Word wrap",
+      "What does word wrap do?",
+      "Displays long lines within the editor width",
+      "Deletes long words",
+      "Creates a backup file",
+      "Always inserts real newline characters"
+    ],
+    [
+      "Newlines",
+      "Which action inserts a real newline?",
+      "Pressing Enter",
+      "Resizing the window",
+      "Only changing zoom",
+      "Only turning on word wrap"
+    ],
+    [
+      "Word wrap",
+      "What may change when you resize a wrapped text window?",
+      "Where text visually wraps",
+      "The saved words automatically",
+      "The file extension automatically",
+      "The program language"
+    ],
+    [
+      "Word wrap",
+      "Does a visually wrapped line always mean another saved newline?",
+      "No",
+      "Yes in every case",
+      "Only in a .txt file",
+      "Only after moving the mouse"
+    ],
+    [
+      "View",
+      "What is zoom mainly used for here?",
+      "On-screen readability",
+      "Changing the words",
+      "Renaming the file",
+      "Replacing all matches"
+    ],
+    [
+      "View",
+      "Where can you look for reading controls?",
+      "View menu or available settings",
+      "Only the printer tray",
+      "Only the desktop Recycle Bin",
+      "Only the power button"
+    ],
+    [
+      "Plain text",
+      "Does changing editor display font necessarily embed rich formatting in a .txt file?",
+      "No",
+      "Yes in every version",
+      "Only if the mouse is connected",
+      "Only if the file is short"
+    ],
+    [
+      "Status bar",
+      "What may a status bar show when available?",
+      "Cursor or document information",
+      "Only another person's files",
+      "Only printer ink levels",
+      "Only CPU instructions"
+    ],
+    [
+      "Practice",
+      "What search text is used in the worked example?",
+      "class",
+      "student",
+      "today",
+      "starts"
+    ],
+    [
+      "Practice",
+      "What replacement text is used in the worked example?",
+      "course",
+      "lesson-plan",
+      "school",
+      "study-room"
+    ],
+    [
+      "Practice",
+      "What is the intended final sentence?",
+      "My course starts today.",
+      "My class ends yesterday.",
+      "Delete every course.",
+      "Print this class."
+    ],
+    [
+      "Accuracy",
+      "Before saving after replacements, do what?",
+      "Inspect the resulting text",
+      "Assume all matches were correct",
+      "Delete the file",
+      "Change only the wallpaper"
+    ],
+    [
+      "Versions",
+      "Why might a search option be absent?",
+      "Notepad versions can differ",
+      "Text files cannot be searched",
+      "The keyboard is not hardware",
+      "Every note must be printed first"
+    ],
+    [
+      "Selection",
+      "To change one occurrence carefully, use what approach?",
+      "Find it and review that replacement",
+      "Immediately replace unrelated words",
+      "Delete the document first",
+      "Rename the extension"
+    ],
+    [
+      "Distinction",
+      "Which operation changes document text?",
+      "Replacing a word",
+      "Only zooming",
+      "Only resizing a window",
+      "Only moving the mouse"
+    ]
+  ]
+}

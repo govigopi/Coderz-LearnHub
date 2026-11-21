@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Projects, Apps & the Request Cycle",
+    "summary": "Understand the parts of a Django project.",
+    "duration": "15 min",
+    "objectives": [
+      "Distinguish projects and apps",
+      "Use development tooling",
+      "Trace request handling"
+    ],
+    "notes": [
+      "Django is a Python web framework. Use a virtual environment and a Python version supported by your chosen Django release. A project holds site configuration; apps contain reusable features.",
+      "django-admin startproject creates a project. python manage.py startapp creates an app inside a configured workspace. management commands depend on the project settings.",
+      "URL configuration routes a request to a view, and the view returns a response. The development runserver command is for local work, not a production server.",
+      "Practice: generate a separate academy project and training app, inspect settings.py and urls.py, and run the development server on an available local port."
+    ],
+    "example": {
+      "title": "Projects, Apps & the Request Cycle example",
+      "code": "# Terminal commands, not Python source:\npython -m django --version\ndjango-admin startproject academy\n# Change into the generated academy directory, then:\npython manage.py startapp training\npython manage.py runserver 127.0.0.1:3104",
+      "explanation": "Install a compatible Django release in a separate virtual environment first. Do not run these commands inside the assessment server project."
+    },
+    "questions": [
+      [
+        "Framework",
+        "What language does Django use?",
+        "Python",
+        "Java only",
+        "C++ only",
+        "SQL only"
+      ],
+      [
+        "Project",
+        "What does a Django project hold?",
+        "Site configuration",
+        "Only one database row",
+        "Only CSS",
+        "Only images"
+      ],
+      [
+        "Apps",
+        "What do apps organize?",
+        "Reusable features",
+        "Only server ports",
+        "Only passwords",
+        "Only global settings always"
+      ],
+      [
+        "Environment",
+        "Why use a virtual environment?",
+        "Isolate Python dependencies",
+        "Create a production server automatically",
+        "Replace all settings",
+        "Avoid all validation"
+      ],
+      [
+        "Generation",
+        "Which creates a project?",
+        "django-admin startproject",
+        "manage.py table",
+        "python compile-css",
+        "SELECT PROJECT"
+      ],
+      [
+        "Generation",
+        "Which creates an app in this workflow?",
+        "python manage.py startapp",
+        "Only startproject",
+        "Only migrate",
+        "Only runserver"
+      ],
+      [
+        "Routing",
+        "What chooses a view for a request?",
+        "URL configuration",
+        "Only a model field",
+        "Only a template color",
+        "Only a filename extension"
+      ],
+      [
+        "Response",
+        "What should a view return?",
+        "A response",
+        "Only a class name",
+        "Only a CSS rule",
+        "Only a database password"
+      ],
+      [
+        "Development",
+        "Is runserver a production server?",
+        "No",
+        "Yes",
+        "Only because it uses Python",
+        "Only on localhost"
+      ],
+      [
+        "Practice",
+        "Where should this setup exercise run?",
+        "A separate practice project",
+        "Inside the live assessment API code",
+        "Inside a system folder",
+        "Inside real private data"
+      ]
+    ],
+    "slug": "django-lesson-1",
+    "subjectId": "django",
+    "order": 1
+  },
+  {
+    "title": "URLs, Views & JSON Responses",
+    "summary": "Connect routes to controlled output.",
+    "duration": "15 min",
+    "objectives": [
+      "Define a view",
+      "Map a URL path",
+      "Return JSON deliberately"
+    ],
+    "notes": [
+      "A view receives a request and returns an HttpResponse or a suitable response subclass. JsonResponse serializes supported data for a JSON response.",
+      "path maps a URL pattern to a view. Include app URL configurations from the project configuration rather than assuming an app file is automatically discovered.",
+      "Route values and query parameters are external input. Validate them before database operations or calculations. A successful response does not establish authentication.",
+      "Practice: create a /greeting/ endpoint and include its app URLs in the project. Request it with a client and inspect the JSON body."
+    ],
+    "example": {
+      "title": "URLs, Views & JSON Responses example",
+      "code": "# training/views.py\nfrom django.http import JsonResponse\ndef greeting(request):\n    return JsonResponse({\"message\": \"Ready to learn\"})\n\n# training/urls.py, in a separate file\nfrom django.urls import path\nfrom . import views\nurlpatterns = [path(\"greeting/\", views.greeting, name=\"greeting\")]",
+      "explanation": "Split the listing into the named files, then include training.urls in the project urlpatterns. The endpoint returns a message object."
+    },
+    "questions": [
+      [
+        "View",
+        "What does a view receive?",
+        "A request",
+        "Only a CSS selector",
+        "Only a file extension",
+        "Only an SQL row"
+      ],
+      [
+        "Response",
+        "Which returns JSON here?",
+        "JsonResponse",
+        "Only print",
+        "Only a model definition",
+        "Only a stylesheet"
+      ],
+      [
+        "Routing",
+        "Which function maps the sample path?",
+        "path",
+        "routeSQL",
+        "compile",
+        "style"
+      ],
+      [
+        "Registration",
+        "Is creating training/urls.py alone sufficient for project routing?",
+        "No; include it in the project configuration",
+        "Yes always",
+        "Only if named views",
+        "Only on Windows"
+      ],
+      [
+        "Example",
+        "Which URL suffix is defined?",
+        "greeting/",
+        "students/",
+        "delete/",
+        "compile/"
+      ],
+      [
+        "Output",
+        "What message is returned?",
+        "Ready to learn",
+        "A password",
+        "A stack trace",
+        "A filename"
+      ],
+      [
+        "Inputs",
+        "Should route and query inputs be trusted without validation?",
+        "No",
+        "Yes",
+        "Only if numeric",
+        "Only on localhost"
+      ],
+      [
+        "Authentication",
+        "Does returning JSON prove a caller is authenticated?",
+        "No",
+        "Yes",
+        "Only with a name field",
+        "Only for GET"
+      ],
+      [
+        "Files",
+        "Which file contains the sample view?",
+        "training/views.py",
+        "Only settings.css",
+        "Only models.sql",
+        "Only templates.js"
+      ],
+      [
+        "Practice",
+        "What should endpoint checks inspect?",
+        "Status and JSON output",
+        "Only page color",
+        "Only a logo",
+        "Only a filename"
+      ]
+    ],
+    "slug": "django-lesson-2",
+    "subjectId": "django",
+    "order": 2
+  },
+  {
+    "title": "Templates, Forms & Validation",
+    "summary": "Render safe text and process validated fields.",
+    "duration": "15 min",
+    "objectives": [
+      "Render template context",
+      "Validate form data",
+      "Use CSRF protection for form posts"
+    ],
+    "notes": [
+      "Templates combine markup with context values. Normal Django template escaping helps treat inserted text as text rather than trusted HTML. Do not disable escaping for untrusted input.",
+      "Django forms can declare and validate fields. Bind submitted data, call is_valid, and use cleaned_data only after successful validation.",
+      "For ordinary protected POST forms, include the CSRF token and use the middleware/configuration expected by your project. Client-side checks do not replace server-side validation.",
+      "Practice: define a name form limited to 50 characters, show validation errors, and display only a validated sample name. Do not collect real personal information."
+    ],
+    "example": {
+      "title": "Templates, Forms & Validation example",
+      "code": "# training/forms.py\nfrom django import forms\nclass NameForm(forms.Form):\n    name = forms.CharField(max_length=50)\n\n# Template fragment:\n# <form method=\"post\">{% csrf_token %}{{ form.as_p }}\n# <button type=\"submit\">Check name</button></form>",
+      "explanation": "The template fragment belongs in a template file, not a Python file. A view must bind the form, validate it, and provide it as context."
+    },
+    "questions": [
+      [
+        "Templates",
+        "What provides values to a template?",
+        "Context",
+        "Only SQL types",
+        "Only a filename",
+        "Only CSS"
+      ],
+      [
+        "Escaping",
+        "Why retain escaping for untrusted text?",
+        "To avoid treating it as trusted HTML",
+        "To sort a database",
+        "To create a model",
+        "To start a server"
+      ],
+      [
+        "Forms",
+        "Which declares the sample form field?",
+        "forms.CharField",
+        "JsonResponse",
+        "path",
+        "A CSS selector"
+      ],
+      [
+        "Limits",
+        "What length limit is shown?",
+        "50 characters",
+        "5000",
+        "No limit",
+        "Only one character"
+      ],
+      [
+        "Validation",
+        "What should be called before using cleaned_data?",
+        "is_valid()",
+        "Only print",
+        "Only path",
+        "Only runserver"
+      ],
+      [
+        "Cleaned data",
+        "When should cleaned_data be used?",
+        "After successful form validation",
+        "Before binding always",
+        "Only in CSS",
+        "Only in a URL name"
+      ],
+      [
+        "CSRF",
+        "What belongs in the ordinary POST template?",
+        "A CSRF token",
+        "A hardcoded password",
+        "Only a GET query",
+        "Only a style class"
+      ],
+      [
+        "Server checks",
+        "Do browser checks replace server validation?",
+        "No",
+        "Yes",
+        "Only for short text",
+        "Only for email"
+      ],
+      [
+        "Errors",
+        "What should invalid forms display?",
+        "Useful validation errors",
+        "A secret stack trace",
+        "A database password",
+        "A success message always"
+      ],
+      [
+        "Practice",
+        "What data should be entered?",
+        "Sample values",
+        "Real passwords",
+        "Unapproved private records",
+        "Production tokens"
+      ]
+    ],
+    "slug": "django-lesson-3",
+    "subjectId": "django",
+    "order": 3
+  },
+  {
+    "title": "Models, Queries & Migrations",
+    "summary": "Describe data and apply schema changes deliberately.",
+    "duration": "15 min",
+    "objectives": [
+      "Define a model",
+      "Use ORM filters",
+      "Distinguish migration generation and application"
+    ],
+    "notes": [
+      "A model describes stored data. Fields declare kinds of values and options. The ORM provides query APIs, but database configuration and app registration must still be correct.",
+      "makemigrations creates migration files describing model changes; migrate applies migrations to the configured database. Review the target database before applying changes.",
+      "Use explicit filters and validated input. ORM APIs help build parameterized queries, but unsafe raw SQL or untrusted inputs still require care. Do not assume a field type captures every business rule.",
+      "Practice: define a sample Student model, generate and inspect its migration, apply it only to a practice database, and query scores at least 80."
+    ],
+    "example": {
+      "title": "Models, Queries & Migrations example",
+      "code": "# training/models.py\nfrom django.db import models\nclass Student(models.Model):\n    name = models.CharField(max_length=50)\n    score = models.IntegerField(default=0)\n\n# In a configured Django shell after migrations:\n# Student.objects.filter(score__gte=80).order_by(\"-score\", \"id\")",
+      "explanation": "Register the app and configure a separate practice database before migration. The query is a shell example, not executed by defining the model."
+    },
+    "questions": [
+      [
+        "Models",
+        "What does a model describe?",
+        "Stored data",
+        "Only a route URL",
+        "Only CSS",
+        "Only a client event"
+      ],
+      [
+        "Fields",
+        "Which sample field stores the name?",
+        "CharField",
+        "Only IntegerField",
+        "Only path",
+        "Only JsonResponse"
+      ],
+      [
+        "Migrations",
+        "What does makemigrations create?",
+        "Migration files",
+        "A production server",
+        "An HTTP response",
+        "A template color"
+      ],
+      [
+        "Application",
+        "What does migrate do?",
+        "Applies migrations to the configured database",
+        "Only generates CSS",
+        "Only renames a model",
+        "Only prints JSON"
+      ],
+      [
+        "Safety",
+        "What should be checked before migrations?",
+        "The target database",
+        "Only text color",
+        "Only filename length",
+        "Only the app icon"
+      ],
+      [
+        "Filters",
+        "What does score__gte=80 express?",
+        "Score at least 80",
+        "Score strictly below 80",
+        "Every name",
+        "Only zero scores"
+      ],
+      [
+        "Order",
+        "What does -score specify in order_by?",
+        "Descending score",
+        "Ascending score",
+        "Only negative scores",
+        "A deleted column"
+      ],
+      [
+        "Configuration",
+        "Does defining a model alone configure a database?",
+        "No",
+        "Yes",
+        "Only with two fields",
+        "Only in models.py"
+      ],
+      [
+        "Rules",
+        "Does IntegerField automatically enforce score 0 through 100 here?",
+        "No",
+        "Yes",
+        "Only if named score",
+        "Only with a default"
+      ],
+      [
+        "Practice",
+        "Where should the migration exercise write?",
+        "A separate practice database",
+        "Live assessment records",
+        "Unknown production data",
+        "Private payment tables"
+      ]
+    ],
+    "slug": "django-lesson-4",
+    "subjectId": "django",
+    "order": 4
+  },
+  {
+    "title": "Admin, Testing & Deployment Checks",
+    "summary": "Review permissions and test request behavior.",
+    "duration": "15 min",
+    "objectives": [
+      "Recognize admin access requirements",
+      "Use request tests",
+      "Separate development and production settings"
+    ],
+    "notes": [
+      "The Django admin is a configurable management interface. Registering a model does not make it public; access depends on authentication and permissions.",
+      "Django provides test tools for views and data behavior. Use separate test data and check success, missing data, validation, and permission failures.",
+      "Before production, use suitable server infrastructure and review DEBUG, allowed hosts, secrets, HTTPS, authentication, and authorization. Do not expose development settings as a finished deployment.",
+      "Practice: add a view test for the greeting endpoint, then check an unauthorized admin request. Keep test data isolated from real records."
+    ],
+    "example": {
+      "title": "Admin, Testing & Deployment Checks example",
+      "code": "# Test fragment in the configured training app:\nfrom django.test import SimpleTestCase\nclass GreetingTests(SimpleTestCase):\n    def test_greeting(self):\n        response = self.client.get(\"/greeting/\")\n        self.assertEqual(response.status_code, 200)\n        self.assertEqual(response.json()[\"message\"], \"Ready to learn\")",
+      "explanation": "This test assumes /greeting/ is included at the project root. It checks the response, not database persistence."
+    },
+    "questions": [
+      [
+        "Admin",
+        "Does registering a model make admin access public?",
+        "No",
+        "Yes",
+        "Only for text fields",
+        "Only on localhost"
+      ],
+      [
+        "Permissions",
+        "What should admin access depend on?",
+        "Authentication and permissions",
+        "Only knowing a URL",
+        "Only a CSS class",
+        "Only a filename"
+      ],
+      [
+        "Testing",
+        "What data should tests use?",
+        "Isolated sample data",
+        "Private production records",
+        "Real passwords",
+        "Unapproved student information"
+      ],
+      [
+        "Coverage",
+        "Which should request tests include?",
+        "Success and failure paths",
+        "Only a successful page",
+        "Only a screenshot",
+        "Only a source filename"
+      ],
+      [
+        "Example",
+        "Which status is checked for greeting?",
+        "200",
+        "404",
+        "500",
+        "401"
+      ],
+      [
+        "Example",
+        "What JSON field is checked?",
+        "message",
+        "password",
+        "stacktrace",
+        "database"
+      ],
+      [
+        "URL",
+        "What does the sample test assume?",
+        "/greeting/ is registered at the root",
+        "Every app URL is automatic",
+        "No URL configuration is needed",
+        "Only a model exists"
+      ],
+      [
+        "Production",
+        "Should development settings be exposed unchanged as production?",
+        "No",
+        "Yes",
+        "Only for Python",
+        "Only if the page works"
+      ],
+      [
+        "Secrets",
+        "Where should secrets not appear?",
+        "Public source and responses",
+        "Appropriate private configuration",
+        "A secured deployment environment",
+        "A deliberately protected secret store"
+      ],
+      [
+        "Practice",
+        "What access failure should be tested?",
+        "Unauthorized admin access",
+        "Only font loading",
+        "Only output color",
+        "Only class names"
+      ]
+    ],
+    "slug": "django-lesson-5",
+    "subjectId": "django",
+    "order": 5
+  }
+]

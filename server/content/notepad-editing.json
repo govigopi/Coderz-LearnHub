@@ -1,0 +1,228 @@
+{
+  "slug": "notepad-editing-shortcuts",
+  "title": "Editing & Keyboard Shortcuts",
+  "duration": "18 min",
+  "summary": "Select, copy, move, and correct text without retyping everything.",
+  "objectives": [
+    "Select a word, passage, or all text",
+    "Use clipboard shortcuts",
+    "Undo an editing mistake"
+  ],
+  "notes": [
+    "Select text by dragging across it or by holding Shift while using navigation keys. Commands such as Cut, Copy, and Delete act on the selected text.",
+    "Ctrl+A selects all text in the focused editor. Before replacing a selection, verify its size: typing normally replaces the selected text.",
+    "Ctrl+C copies selected text to the clipboard and leaves the original in place. Ctrl+V pastes clipboard content at the insertion point or replaces the current selection.",
+    "Ctrl+X cuts selected text so that you can move it. To move a line, select the intended text, cut it, position the cursor, and paste it.",
+    "Ctrl+Z undoes an editing action. Check the result before continuing. Undo is not a substitute for keeping a saved copy of important work.",
+    "Home and End move to the beginning and end of a line. Ctrl+Home and Ctrl+End move to the beginning and end of the document.",
+    "Keep a practice copy before large edits. Clipboard contents can be replaced when you copy something else; it is not permanent file storage.",
+    "Practice: type Apple, Banana, and Carrot on separate lines. Copy Apple to a fourth line, move Carrot above Banana, and undo one change. Save the intended result."
+  ],
+  "example": {
+    "title": "Copy versus move",
+    "code": "COPY: select Apple > Ctrl+C > choose location > Ctrl+V\nMOVE: select Carrot > Ctrl+X > choose location > Ctrl+V\nCORRECT A MISTAKE: Ctrl+Z, then check the result",
+    "explanation": "Copy keeps the original selection. Cut removes it from its original location so you can paste it elsewhere."
+  },
+  "questions": [
+    [
+      "Selection",
+      "Which shortcut selects all text in the editor?",
+      "Ctrl+A",
+      "Ctrl+P",
+      "Ctrl+O",
+      "Ctrl+F"
+    ],
+    [
+      "Copy",
+      "Which shortcut copies selected text?",
+      "Ctrl+C",
+      "Ctrl+X",
+      "Ctrl+S",
+      "Ctrl+H"
+    ],
+    [
+      "Paste",
+      "Which shortcut pastes clipboard content?",
+      "Ctrl+V",
+      "Ctrl+N",
+      "Ctrl+P",
+      "Ctrl+F"
+    ],
+    [
+      "Cut",
+      "Which shortcut cuts selected text?",
+      "Ctrl+X",
+      "Ctrl+C",
+      "Ctrl+A",
+      "Ctrl+O"
+    ],
+    [
+      "Undo",
+      "Which shortcut undoes an editing action?",
+      "Ctrl+Z",
+      "Ctrl+F",
+      "Ctrl+P",
+      "Ctrl+S"
+    ],
+    [
+      "Copy",
+      "After copying text, where is the original?",
+      "Still in its original place",
+      "Always deleted",
+      "Moved to another folder",
+      "Printed"
+    ],
+    [
+      "Cut",
+      "What does Cut do to selected text?",
+      "Removes it for moving through the clipboard",
+      "Only changes its font",
+      "Always saves the file",
+      "Only zooms"
+    ],
+    [
+      "Paste",
+      "Where is pasted text normally inserted with no selection?",
+      "At the insertion point",
+      "Always at the beginning",
+      "Always in a new file",
+      "Only in the title bar"
+    ],
+    [
+      "Selection",
+      "Typing while text is selected normally does what?",
+      "Replaces the selection",
+      "Always creates a backup",
+      "Only changes the window title",
+      "Always appends at the end"
+    ],
+    [
+      "Selection",
+      "How can you select text with a keyboard?",
+      "Hold Shift while using navigation keys",
+      "Hold only Caps Lock",
+      "Press the power button",
+      "Use volume keys"
+    ],
+    [
+      "Selection",
+      "How can you select text with a mouse?",
+      "Drag across the intended text",
+      "Only move the mouse in empty space",
+      "Only scroll the desktop",
+      "Only minimize the window"
+    ],
+    [
+      "Navigation",
+      "Which key moves to the beginning of a line?",
+      "Home",
+      "End",
+      "Caps Lock",
+      "Delete"
+    ],
+    [
+      "Navigation",
+      "Which key moves to the end of a line?",
+      "End",
+      "Home",
+      "Escape",
+      "Backspace"
+    ],
+    [
+      "Navigation",
+      "Which shortcut moves to the beginning of the document?",
+      "Ctrl+Home",
+      "Ctrl+P",
+      "Ctrl+H",
+      "Ctrl+X"
+    ],
+    [
+      "Navigation",
+      "Which shortcut moves to the end of the document?",
+      "Ctrl+End",
+      "Ctrl+O",
+      "Ctrl+A",
+      "Ctrl+F"
+    ],
+    [
+      "Moving text",
+      "Which sequence moves selected text?",
+      "Cut, choose location, paste",
+      "Copy, print, zoom",
+      "Save, print, find",
+      "Zoom, save, close"
+    ],
+    [
+      "Duplicating text",
+      "Which sequence duplicates selected text?",
+      "Copy, choose location, paste",
+      "Cut and delete",
+      "Print and close",
+      "Find and replace everything"
+    ],
+    [
+      "Clipboard",
+      "What can replace the current clipboard contents?",
+      "Copying something else",
+      "Only saving a file",
+      "Only changing zoom",
+      "Only opening the File menu"
+    ],
+    [
+      "Clipboard",
+      "Is the clipboard permanent file storage?",
+      "No",
+      "Yes, always",
+      "Only with a mouse",
+      "Only for short words"
+    ],
+    [
+      "Undo",
+      "What should you do after Undo?",
+      "Check that the result is what you intended",
+      "Assume every earlier edit is restored",
+      "Delete the original file",
+      "Close without checking"
+    ],
+    [
+      "Safety",
+      "What is useful before a large edit?",
+      "A saved practice copy",
+      "Deleting all backups",
+      "Only increasing the font size",
+      "Only renaming a tab"
+    ],
+    [
+      "Practice",
+      "Which word is copied in the worked example?",
+      "Apple",
+      "Banana",
+      "Carrot",
+      "Orange"
+    ],
+    [
+      "Practice",
+      "Which word is moved in the worked example?",
+      "Carrot",
+      "Apple",
+      "Orange",
+      "Pear"
+    ],
+    [
+      "Deletion",
+      "Deleting a selection removes what?",
+      "The selected text",
+      "Only the first document line",
+      "Every file in the folder",
+      "The Notepad program"
+    ],
+    [
+      "Accuracy",
+      "Before using Cut, what should you check?",
+      "That only the intended text is selected",
+      "Only the speaker volume",
+      "Only the monitor size",
+      "Only the app icon color"
+    ]
+  ]
+}

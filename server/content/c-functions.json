@@ -1,0 +1,229 @@
+{
+  "slug": "c-functions-and-scope",
+  "title": "Functions & Scope",
+  "duration": "22 min",
+  "summary": "Organize reusable calculations with functions, parameters, and return values.",
+  "objectives": [
+    "Define and call functions",
+    "Distinguish parameters from arguments",
+    "Explain local scope and pass-by-value"
+  ],
+  "notes": [
+    "A function groups reusable behavior. A definition includes its return type, name, parameter list, and body. For example, int add(int a, int b) returns an int result.",
+    "Place a definition before its first call or provide a matching declaration, also called a prototype, before the call. A prototype such as int add(int a, int b); ends with a semicolon and has no body.",
+    "Parameters are the named input variables in a function declaration or definition. Arguments are the values supplied in a call, such as add(3, 4). The call evaluates to the returned value.",
+    "return sends a result back to the caller and exits the function. Printing a value is different from returning it; a caller can store or calculate with a returned result.",
+    "C passes argument values by value. Changing an ordinary int parameter changes that local parameter, not the caller variable. A pointer can allow a function to access an object indirectly; this is introduced in the next module.",
+    "Local variables belong to their block scope. A variable declared inside a function body is not automatically visible in another function. Use explicit inputs and returned results rather than assuming names are shared.",
+    "void as a return type means the function does not return a value. In a C11 parameter list, (void) explicitly means no parameters. C does not use Python-style default parameters or C++ function overloading in these examples.",
+    "Practice: define int square(int value) that returns value * value. Call it with 5, store its result in main, and print 25. Then add a separate function for adding two small integers."
+  ],
+  "example": {
+    "title": "Return a reusable calculation",
+    "code": "#include <stdio.h>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main(void) {\n    int result = add(3, 4);\n    printf(\"%d\\n\", result);\n    return 0;\n}\n",
+    "explanation": "Arguments 3 and 4 initialize parameters a and b. add returns 7, which main stores and prints."
+  },
+  "expectedOutput": "7\n",
+  "questions": [
+    [
+      "Functions",
+      "Why define a function?",
+      "To group reusable behavior",
+      "To remove all type checking",
+      "To avoid every return type",
+      "To change the file extension"
+    ],
+    [
+      "Definition",
+      "Which is a valid definition header?",
+      "int add(int a, int b)",
+      "function add(a,b):",
+      "def add(a,b)",
+      "add integer a b"
+    ],
+    [
+      "Return type",
+      "In int add(int a, int b), what is the return type?",
+      "int",
+      "add",
+      "a",
+      "b"
+    ],
+    [
+      "Name",
+      "In int add(int a, int b), what is the function name?",
+      "add",
+      "int",
+      "a",
+      "b"
+    ],
+    [
+      "Parameters",
+      "What are a and b in that definition?",
+      "Parameters",
+      "Printed results",
+      "Source filenames",
+      "Headers"
+    ],
+    [
+      "Arguments",
+      "What are 3 and 4 in add(3, 4)?",
+      "Arguments",
+      "Function names",
+      "Prototypes",
+      "Headers"
+    ],
+    [
+      "Calls",
+      "Which calls a function named start with no arguments?",
+      "start()",
+      "start",
+      "def start",
+      "call:start"
+    ],
+    [
+      "Return",
+      "What does return a + b; do?",
+      "Returns the sum and exits the function",
+      "Prints the sum automatically",
+      "Repeats the function forever",
+      "Creates a new header"
+    ],
+    [
+      "Printing",
+      "Is returning a value the same as printing it?",
+      "No",
+      "Yes, always",
+      "Only for int",
+      "Only inside main"
+    ],
+    [
+      "Results",
+      "What can a caller do with a returned int?",
+      "Store it or use it in a calculation",
+      "Only ignore it in every case",
+      "Only rename it",
+      "Only turn it into a source file"
+    ],
+    [
+      "Declaration",
+      "What should be visible before a function call?",
+      "A matching declaration or earlier definition",
+      "Only a comment with its name",
+      "Only a filename",
+      "Only its output"
+    ],
+    [
+      "Prototype",
+      "Which is a prototype for this add function?",
+      "int add(int a, int b);",
+      "int add = 3;",
+      "add(a,b):",
+      "return add;"
+    ],
+    [
+      "Prototype",
+      "What is true of a prototype?",
+      "It declares the function without its body",
+      "It always executes the body",
+      "It prints the result",
+      "It is a loop"
+    ],
+    [
+      "Pass-by-value",
+      "How does C pass an ordinary int argument?",
+      "By value",
+      "By automatically sharing the variable name",
+      "By changing the caller value always",
+      "By removing its type"
+    ],
+    [
+      "Pass-by-value",
+      "Changing a plain int parameter affects what directly?",
+      "That local parameter copy",
+      "Every caller variable always",
+      "The source filename",
+      "Every parameter in the program"
+    ],
+    [
+      "Scope",
+      "Where is a block-local variable visible?",
+      "Within its applicable block scope",
+      "Automatically in every other function",
+      "Only in comments",
+      "Only in filenames"
+    ],
+    [
+      "Scope",
+      "Does a variable name in one function automatically exist in another?",
+      "No",
+      "Yes, always",
+      "Only if short",
+      "Only when printed"
+    ],
+    [
+      "void",
+      "What does a void return type indicate?",
+      "No returned value",
+      "An int result always",
+      "A text file",
+      "An infinite loop"
+    ],
+    [
+      "Parameters",
+      "In C11, what does (void) in a function parameter list state?",
+      "No parameters",
+      "Any number of parameters always",
+      "One int parameter",
+      "A pointer parameter"
+    ],
+    [
+      "Language",
+      "Do these C examples use Python-style default parameters?",
+      "No",
+      "Yes, every function must",
+      "Only if main calls them",
+      "Only when compiled with warnings"
+    ],
+    [
+      "Example",
+      "What does the worked add example print?",
+      "7",
+      "3",
+      "4",
+      "12"
+    ],
+    [
+      "Example",
+      "Where is the returned 7 stored in main?",
+      "result",
+      "a in every function",
+      "b in every function",
+      "The filename"
+    ],
+    [
+      "Practice",
+      "What should square(5) return for the practice function?",
+      "25",
+      "10",
+      "5",
+      "0"
+    ],
+    [
+      "Practice",
+      "Which expression implements the square calculation for small valid values?",
+      "value * value",
+      "value + 2",
+      "value / value",
+      "value % 2"
+    ],
+    [
+      "Control flow",
+      "What happens to later statements after an executed return in a function?",
+      "They are not executed on that path",
+      "They always execute first",
+      "They become parameters",
+      "They print automatically"
+    ]
+  ]
+}

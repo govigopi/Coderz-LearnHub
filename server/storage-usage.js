@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+async function storageUsage(){const stats=await mongoose.connection.db.stats({scale:1});const budgetMb=Number(process.env.ATLAS_STORAGE_BUDGET_MB)||512;const dataBytes=Number(stats.dataSize)||0,indexBytes=Number(stats.indexSize)||0,totalBytes=dataBytes+indexBytes,budgetBytes=budgetMb*1024*1024;return{dataBytes,indexBytes,totalBytes,budgetBytes,budgetMb,percent:Math.round(10000*totalBytes/budgetBytes)/100,warning:totalBytes>=budgetBytes*.8,collections:stats.collections,objects:stats.objects,note:'Logical data plus indexes. The budget is a planning estimate for Atlas Free; confirm exact usage in Atlas. Compression reduces new test/practice history; existing records are preserved.'};}
+module.exports={storageUsage};

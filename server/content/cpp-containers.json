@@ -1,0 +1,228 @@
+{
+  "slug": "cpp-containers",
+  "title": "Strings, Arrays & Vectors",
+  "duration": "25 min",
+  "summary": "Store text and collections using standard library types.",
+  "objectives": [
+    "Use std::string",
+    "Distinguish fixed and resizable containers",
+    "Access elements within bounds"
+  ],
+  "notes": [
+    "Include <string> for std::string. It owns text, supports concatenation with +, and compares contents with ==. size() returns its character count for the simple ASCII examples here.",
+    "Include <array> for std::array<int, 3>, a fixed-size container. Indexes start at zero; a three-element container has valid indexes 0 through 2.",
+    "Include <vector> for std::vector<int>, a resizable collection. size() reports the current element count, not reserved capacity. push_back adds an element to the end.",
+    "Use a range-based for loop, such as for (int value : values), to read every element without manually managing indexes.",
+    "operator[] does not provide bounds checking for these containers. at(index) checks and throws std::out_of_range on an invalid index. Do not intentionally access invalid elements.",
+    "A vector can reallocate when it grows, which can invalidate references or pointers to elements. Do not retain such references across a growth operation unless validity is known.",
+    "Practice: create vector values{1,2,3}, append 4, sum its values to 10, and print its size 4. Create a string name and compare it with the same text."
+  ],
+  "example": {
+    "title": "Strings, Arrays & Vectors worked example",
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\nint main() {\n    std::string name{\"Asha\"};\n    std::vector<int> values{1,2,3};\n    values.push_back(4);\n    int total{0};\n    for (int value : values) { total += value; }\n    std::cout << name.size() << \"\\n\" << values.size() << \"\\n\" << total << \"\\n\";\n    return 0;\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\n4\n4\n10\n"
+  },
+  "expectedOutput": "4\n4\n10\n",
+  "questions": [
+    [
+      "Strings",
+      "Which type owns text here?",
+      "std::string",
+      "int only",
+      "std::cout",
+      "void"
+    ],
+    [
+      "Header",
+      "Which header declares std::vector?",
+      "vector",
+      "string.txt",
+      "iostream.xlsx",
+      "array.docx"
+    ],
+    [
+      "Header",
+      "Which header declares std::array?",
+      "array",
+      "array.txt",
+      "stdio.xlsx",
+      "vector.docx"
+    ],
+    [
+      "Strings",
+      "For std::string name{\"Asha\"}, what is name.size()?",
+      "4",
+      "5",
+      "3",
+      "0"
+    ],
+    [
+      "Strings",
+      "How can two std::string values be compared for equal contents?",
+      "==",
+      "Only strcmp always",
+      "Only address comparison",
+      "Rename their variables"
+    ],
+    [
+      "Strings",
+      "Which operator concatenates std::string values?",
+      "+",
+      "%",
+      "/",
+      "=="
+    ],
+    [
+      "Arrays",
+      "Which is a fixed-size standard container?",
+      "std::array",
+      "std::vector only",
+      "std::cout",
+      "An output stream"
+    ],
+    [
+      "Vectors",
+      "Which is resizable?",
+      "std::vector",
+      "A fixed std::array always",
+      "A character literal",
+      "An int variable"
+    ],
+    [
+      "Indexes",
+      "What is the first index?",
+      "0",
+      "1",
+      "-1",
+      "The container size"
+    ],
+    [
+      "Bounds",
+      "Which indexes fit a three-element container?",
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3",
+      "Only 3"
+    ],
+    [
+      "Size",
+      "What does vector.size() report?",
+      "Current element count",
+      "Always reserved capacity",
+      "Only byte size",
+      "Only the last index"
+    ],
+    [
+      "Append",
+      "What does push_back do?",
+      "Adds an element at the end",
+      "Always deletes the first element",
+      "Prints the vector",
+      "Sorts automatically"
+    ],
+    [
+      "Example",
+      "What is the vector size after appending 4 to {1,2,3}?",
+      "4",
+      "3",
+      "10",
+      "0"
+    ],
+    [
+      "Example",
+      "What is the sum of {1,2,3,4}?",
+      "10",
+      "6",
+      "4",
+      "3"
+    ],
+    [
+      "Range loop",
+      "Which visits each element in the example?",
+      "A range-based for loop",
+      "Only a header include",
+      "Only return 0",
+      "Only the filename"
+    ],
+    [
+      "Bounds",
+      "Does operator[] check bounds for these containers?",
+      "No",
+      "Yes always",
+      "Only with three elements",
+      "Only for int"
+    ],
+    [
+      "Checked access",
+      "Which access function checks the index?",
+      "at",
+      "size only",
+      "push_back",
+      "main"
+    ],
+    [
+      "Exceptions",
+      "What does invalid at(index) access throw?",
+      "std::out_of_range",
+      "A printed zero",
+      "A guaranteed new element",
+      "A filename"
+    ],
+    [
+      "Safety",
+      "Which access should be avoided for size 3?",
+      "Index 3",
+      "Index 0",
+      "Index 1",
+      "Index 2"
+    ],
+    [
+      "Invalidation",
+      "What can vector growth invalidate?",
+      "References and pointers to elements",
+      "Every source file",
+      "All string literals globally",
+      "The compiler itself"
+    ],
+    [
+      "Values",
+      "For {1,2,3}, what is values[0]?",
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    [
+      "Values",
+      "For {1,2,3}, what is values[2]?",
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    [
+      "Capacity",
+      "Is size necessarily the same as reserved capacity?",
+      "No",
+      "Yes always",
+      "Only if int is used",
+      "Only in main"
+    ],
+    [
+      "Ownership",
+      "Does std::string require manually reserving a C terminator slot for normal append operations?",
+      "No; the type manages its storage",
+      "Yes for every character",
+      "Only with four letters",
+      "Only when comparing"
+    ],
+    [
+      "Practice",
+      "What should you verify after appending and summing?",
+      "Element count and calculated result",
+      "Only the source icon",
+      "Only the window color",
+      "Only compiler branding"
+    ]
+  ]
+}

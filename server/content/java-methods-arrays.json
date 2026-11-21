@@ -1,0 +1,228 @@
+{
+  "slug": "java-methods-arrays",
+  "title": "Methods & Arrays",
+  "duration": "25 min",
+  "summary": "Reuse calculations and process fixed-length collections.",
+  "objectives": [
+    "Define static methods",
+    "Understand pass-by-value",
+    "Use arrays within bounds"
+  ],
+  "notes": [
+    "A method is declared inside a class. It has a return type, name, parameter list, and body. A static method can be called from static main without creating an instance of that class.",
+    "Parameters are the variables in a declaration; arguments are the values in a call. return gives a result and exits that method. void means no returned value.",
+    "Java always passes argument values by value. A primitive argument gives a copied primitive value. For an object or array, the copied value is a reference to the same object; this is not pass-by-reference of the caller variable.",
+    "int[] values = {1,2,3}; creates a fixed-length array. Indexes begin at 0 and values.length reports 3. Use indexes below length.",
+    "Accessing an array outside its valid bounds throws ArrayIndexOutOfBoundsException. An enhanced for loop can read each element without manually managing an index.",
+    "Changing an array element through a copied reference changes the shared array. Reassigning the method parameter to a new array does not reassign the caller variable.",
+    "Practice: write static int square(int value) and return 25 for 5. Sum an int array containing 1,2,3 and verify 6."
+  ],
+  "example": {
+    "title": "Methods & Arrays worked example",
+    "code": "public class Main {\n    static int square(int value) { return value * value; }\n    public static void main(String[] args) {\n        int[] values = {1,2,3};\n        int total = 0;\n        for (int value : values) { total += value; }\n        System.out.println(square(5));\n        System.out.println(total);\n    }\n}\n",
+    "explanation": "Compile and run this complete program. Expected output:\n25\n6\n"
+  },
+  "expectedOutput": "25\n6\n",
+  "questions": [
+    [
+      "Methods",
+      "Where is a Java method declared?",
+      "Inside a class in these examples",
+      "Only in a header file",
+      "Only in a workbook",
+      "Only in a filename"
+    ],
+    [
+      "Static",
+      "Why is square static here?",
+      "It can be called from main without a new Main instance",
+      "It has no parameters",
+      "It must print",
+      "It cannot return"
+    ],
+    [
+      "Return type",
+      "What is square's return type?",
+      "int",
+      "square",
+      "static",
+      "Main"
+    ],
+    [
+      "Parameters",
+      "What is value in square(int value)?",
+      "A parameter",
+      "A filename",
+      "A header",
+      "A constructor"
+    ],
+    [
+      "Arguments",
+      "What is 5 in square(5)?",
+      "An argument",
+      "A method name",
+      "A return type",
+      "A class name"
+    ],
+    [
+      "Return",
+      "What does return do?",
+      "Provides a result and exits the method",
+      "Always prints",
+      "Always starts another loop",
+      "Creates a class"
+    ],
+    [
+      "void",
+      "What does void mean as a return type?",
+      "No returned value",
+      "Always an int",
+      "Always null",
+      "An array length"
+    ],
+    [
+      "Pass-by-value",
+      "How are Java arguments passed?",
+      "By value",
+      "By reference to the caller variable always",
+      "By filename",
+      "By class name only"
+    ],
+    [
+      "Primitives",
+      "Changing a primitive parameter changes what directly?",
+      "Its local copy",
+      "Every caller variable always",
+      "All class definitions",
+      "The source file"
+    ],
+    [
+      "References",
+      "For an array argument, what value is copied?",
+      "The array reference",
+      "The entire array always",
+      "Only its first int",
+      "Only its name"
+    ],
+    [
+      "Arrays",
+      "What does int[] values={1,2,3} create?",
+      "An array of three ints",
+      "Three methods",
+      "An int with value 123",
+      "An ArrayList always"
+    ],
+    [
+      "Indexes",
+      "Which index is first?",
+      "0",
+      "1",
+      "-1",
+      "length"
+    ],
+    [
+      "Length",
+      "How do you read an array's length?",
+      "values.length",
+      "values.length()",
+      "values.size()",
+      "strlen(values)"
+    ],
+    [
+      "Bounds",
+      "Which indexes fit the three-element example?",
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3",
+      "Only 3"
+    ],
+    [
+      "Values",
+      "What is values[0] for {1,2,3}?",
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    [
+      "Values",
+      "What is values[2] for {1,2,3}?",
+      "3",
+      "2",
+      "1",
+      "0"
+    ],
+    [
+      "Bounds",
+      "What does an invalid array index access throw?",
+      "ArrayIndexOutOfBoundsException",
+      "A guaranteed zero",
+      "A new element",
+      "Only a compile warning in every case"
+    ],
+    [
+      "Loop",
+      "Which loop reads every array element here?",
+      "Enhanced for",
+      "Only while(false)",
+      "Only a header",
+      "Only return"
+    ],
+    [
+      "Example",
+      "What is square(5)?",
+      "25",
+      "5",
+      "10",
+      "0"
+    ],
+    [
+      "Example",
+      "What is the sample array sum?",
+      "6",
+      "3",
+      "5",
+      "0"
+    ],
+    [
+      "Fixed length",
+      "Can an existing Java array change its length?",
+      "No",
+      "Yes with push_back",
+      "Yes with add",
+      "Only by changing a field"
+    ],
+    [
+      "Shared array",
+      "Can a method change an element of a passed array?",
+      "Yes through its copied reference",
+      "No never",
+      "Only with C++ references",
+      "Only if global"
+    ],
+    [
+      "Reassignment",
+      "Does reassigning an array parameter reassign the caller variable?",
+      "No",
+      "Yes always",
+      "Only if length is 3",
+      "Only in static methods"
+    ],
+    [
+      "Scope",
+      "Are local method variables automatically visible in another method?",
+      "No",
+      "Yes always",
+      "Only if int",
+      "Only if short names"
+    ],
+    [
+      "Practice",
+      "What should the practice program verify?",
+      "Returned square and in-bounds sum",
+      "Only icon changes",
+      "Only filenames",
+      "Only comments"
+    ]
+  ]
+}

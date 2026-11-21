@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Vectors, Matrices & Linear Predictions",
+    "summary": "Represent features and compute weighted predictions.",
+    "duration": "20 min",
+    "objectives": [
+      "Identify vector and matrix shapes",
+      "Calculate dot products",
+      "Check compatible dimensions"
+    ],
+    "notes": [
+      "A feature vector represents one observation using a consistent ordered set of measurements.",
+      "In the usual tabular convention rows are samples and columns are features.",
+      "Multiply corresponding entries and sum: 2*10 + 3*5 = 35.",
+      "A linear prediction adds an intercept or bias to the weighted feature sum.",
+      "Each feature needs a corresponding weight; compatible dimensions matter.",
+      "Transposition turns an m-by-n matrix into an n-by-m matrix.",
+      "Matrix multiplication requires matching inner dimensions and produces shape (3,4) in this case.",
+      "Elementwise multiplication pairs entries; matrix multiplication forms sums of products.",
+      "The intercept shifts predictions rather than forcing the fitted relationship through the origin.",
+      "A reordered input can apply weights to the wrong measurements and corrupt predictions.",
+      "Practice: Compute predictions for three two-feature rows and explain what each row and column represents."
+    ],
+    "example": {
+      "title": "Vectors, Matrices & Linear Predictions worked example",
+      "code": "features = [2, 3]\nweights = [10, 5]\nbias = 1\nprediction = sum(x * w for x, w in zip(features, weights)) + bias\nprint(prediction)\nmatrix = [[2, 3], [1, 4]]\nprint(len(matrix), len(matrix[0]))",
+      "explanation": "Standard Python 3 prints 36, then 2 2. The weights are chosen for illustration, not learned from data."
+    },
+    "questions": [
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "What is a feature vector?",
+        "An ordered list of input measurements",
+        "A chart theme",
+        "A database password",
+        "A target value always",
+        "A feature vector represents one observation using a consistent ordered set of measurements."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "For 100 samples and 4 features, what is the usual X shape?",
+        "(100, 4)",
+        "(4, 100) always",
+        "(100, 100)",
+        "(4, 4)",
+        "In the usual tabular convention rows are samples and columns are features."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "What is the dot product of [2,3] and [10,5]?",
+        "35",
+        "36",
+        "20",
+        "15",
+        "Multiply corresponding entries and sum: 2*10 + 3*5 = 35."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "What is the prediction after adding bias 1?",
+        "36",
+        "35",
+        "34",
+        "1",
+        "A linear prediction adds an intercept or bias to the weighted feature sum."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "What must a simple dot product have?",
+        "Equal vector lengths",
+        "Only positive values",
+        "Identical feature values",
+        "No zero entries",
+        "Each feature needs a corresponding weight; compatible dimensions matter."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "What does a matrix transpose do?",
+        "Swaps row and column axes",
+        "Always inverts the matrix",
+        "Deletes negative entries",
+        "Sorts rows",
+        "Transposition turns an m-by-n matrix into an n-by-m matrix."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "Which shapes can be matrix-multiplied?",
+        "(3,2) with (2,4)",
+        "(3,2) with (3,4)",
+        "(3,2) with (5,4)",
+        "(3,2) with (1,4)",
+        "Matrix multiplication requires matching inner dimensions and produces shape (3,4) in this case."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "Does elementwise multiplication generally equal matrix multiplication?",
+        "No",
+        "Yes always",
+        "Only if columns have names",
+        "Only after rounding",
+        "Elementwise multiplication pairs entries; matrix multiplication forms sums of products."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "What does the intercept allow in a linear model?",
+        "A prediction offset independent of feature values",
+        "Automatic perfect accuracy",
+        "Removal of all features",
+        "A mandatory zero prediction",
+        "The intercept shifts predictions rather than forcing the fitted relationship through the origin."
+      ],
+      [
+        "Vectors, Matrices & Linear Predictions",
+        "Why preserve feature ordering at prediction time?",
+        "Weights correspond to specific feature positions",
+        "Order never matters",
+        "It guarantees causality",
+        "It removes missing values",
+        "A reordered input can apply weights to the wrong measurements and corrupt predictions."
+      ]
+    ],
+    "subjectId": "science-math",
+    "slug": "science-math-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Functions, Derivatives & Sensitivity",
+    "summary": "Understand how small input changes affect outputs.",
+    "duration": "20 min",
+    "objectives": [
+      "Read functions and slopes",
+      "Differentiate a simple loss",
+      "Explain partial derivatives"
+    ],
+    "notes": [
+      "A derivative measures how a function changes locally as an input changes.",
+      "The power rule gives d(w^2)/dw = 2w.",
+      "Applying the chain rule gives twice the difference from 3.",
+      "Substitute w=1 into 2(w-3) to obtain -4.",
+      "The squared quantity is nonnegative and reaches zero at w=3.",
+      "Partial derivatives describe sensitivity to individual inputs in a multivariable function.",
+      "The gradient collects first-order sensitivities for all model parameters.",
+      "A derivative sign describes local change, not the global behavior of every function.",
+      "The difference of f(w+h) and f(w-h), divided by 2h, approximates a local derivative.",
+      "A stationary point can be a minimum, maximum, or saddle; additional structure is needed.",
+      "Practice: Compare exact and finite-difference derivatives at w=0, 1, and 3; describe the sign of each slope."
+    ],
+    "example": {
+      "title": "Functions, Derivatives & Sensitivity worked example",
+      "code": "def loss(w):\n    return (w - 3) ** 2\nw = 1.0\nh = 0.00001\napprox = (loss(w + h) - loss(w - h)) / (2 * h)\nexact = 2 * (w - 3)\nprint(round(approx, 3))\nprint(exact)",
+      "explanation": "Standard Python 3 prints -4.0 twice. The finite difference approximates the derivative of a simple smooth function."
+    },
+    "questions": [
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What does a derivative describe?",
+        "Local rate of change",
+        "A column label",
+        "A source backup",
+        "The largest sample only",
+        "A derivative measures how a function changes locally as an input changes."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What is the derivative of w squared?",
+        "2w",
+        "w",
+        "w squared",
+        "2 always",
+        "The power rule gives d(w^2)/dw = 2w."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What is the derivative of (w-3) squared?",
+        "2(w-3)",
+        "w-3 only",
+        "3w",
+        "Zero for every w",
+        "Applying the chain rule gives twice the difference from 3."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What is that derivative at w=1?",
+        "-4",
+        "4",
+        "2",
+        "0",
+        "Substitute w=1 into 2(w-3) to obtain -4."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "Where is (w-3) squared minimized?",
+        "w=3",
+        "w=0",
+        "w=-3",
+        "Every w",
+        "The squared quantity is nonnegative and reaches zero at w=3."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What is a partial derivative?",
+        "A rate of change with respect to one variable while holding others fixed",
+        "A random subset of rows",
+        "An average of all targets",
+        "A chart filter",
+        "Partial derivatives describe sensitivity to individual inputs in a multivariable function."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What is a gradient?",
+        "The vector of partial derivatives",
+        "Only the largest feature",
+        "A categorical target",
+        "A matrix transpose always",
+        "The gradient collects first-order sensitivities for all model parameters."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What does a negative derivative suggest locally?",
+        "Increasing the input slightly decreases the function",
+        "The function is always negative",
+        "The input is invalid",
+        "The global minimum is impossible",
+        "A derivative sign describes local change, not the global behavior of every function."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "What does a centered finite difference approximate?",
+        "A derivative using nearby function values",
+        "A database join",
+        "A class probability automatically",
+        "An exact answer for every function",
+        "The difference of f(w+h) and f(w-h), divided by 2h, approximates a local derivative."
+      ],
+      [
+        "Functions, Derivatives & Sensitivity",
+        "Does a zero derivative always prove a global minimum?",
+        "No",
+        "Yes",
+        "Only for text features",
+        "Only after scaling",
+        "A stationary point can be a minimum, maximum, or saddle; additional structure is needed."
+      ]
+    ],
+    "subjectId": "science-math",
+    "slug": "science-math-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Probability Scores, Logarithms & Loss",
+    "summary": "Connect probability predictions to a training objective.",
+    "duration": "20 min",
+    "objectives": [
+      "Interpret probability scores",
+      "Compute elementary log loss",
+      "Distinguish prediction from truth"
+    ],
+    "notes": [
+      "A probability prediction expresses model uncertainty and needs calibration and validation.",
+      "The natural logarithm ln(1) is zero.",
+      "Negative log loss strongly penalizes assigning near-zero probability to an observed event.",
+      "For y=1 the loss is -ln(p), which decreases as the assigned positive probability increases.",
+      "Binary cross-entropy penalizes incorrect probability assignments, including confidence.",
+      "Handle boundary probabilities using a documented numeric strategy or a tested metric implementation.",
+      "A threshold maps scores to decisions; the appropriate threshold depends on costs and constraints.",
+      "With the explicit rule score >= 0.5, a score of 0.8 is classified as positive.",
+      "Training fit must be checked on properly separated data to assess generalization.",
+      "Well-calibrated probabilities have empirical event frequencies consistent with their scores over suitable groups.",
+      "Practice: Compare log loss for confident correct predictions and confident wrong predictions using the same labels."
+    ],
+    "example": {
+      "title": "Probability Scores, Logarithms & Loss worked example",
+      "code": "import math\ny = [1, 0]\np = [0.8, 0.2]\nloss = -sum(t * math.log(s) + (1-t) * math.log(1-s) for t, s in zip(y, p)) / len(y)\nprint(round(loss, 4))\nprint([int(score >= 0.5) for score in p])",
+      "explanation": "Standard Python 3 prints 0.2231 and [1, 0]. Probabilities are strictly between zero and one so logarithms are defined."
+    },
+    "questions": [
+      [
+        "Probability Scores, Logarithms & Loss",
+        "What does a predicted probability of 0.8 mean?",
+        "A model-assigned score for an event",
+        "The event is certain",
+        "Exactly 8 events must occur next",
+        "The training data are error-free",
+        "A probability prediction expresses model uncertainty and needs calibration and validation."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "What is the natural logarithm of 1?",
+        "0",
+        "1",
+        "-1",
+        "10",
+        "The natural logarithm ln(1) is zero."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "As a positive probability approaches zero, what happens to its negative log?",
+        "It grows very large",
+        "It becomes zero",
+        "It becomes a fixed 1",
+        "It always becomes negative",
+        "Negative log loss strongly penalizes assigning near-zero probability to an observed event."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "For an observed positive label, which score gives lower log loss?",
+        "0.9",
+        "0.5",
+        "0.1",
+        "0.01",
+        "For y=1 the loss is -ln(p), which decreases as the assigned positive probability increases."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "What does binary log loss assess?",
+        "Probability predictions against binary labels",
+        "Only feature names",
+        "Only a hard-label row count",
+        "Only training speed",
+        "Binary cross-entropy penalizes incorrect probability assignments, including confidence."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "Why avoid directly taking log(0) in code?",
+        "It is undefined as a finite real value",
+        "It always equals zero",
+        "It is a sorting instruction",
+        "It creates a valid class label",
+        "Handle boundary probabilities using a documented numeric strategy or a tested metric implementation."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "What converts probability scores to binary labels?",
+        "A decision threshold",
+        "A database key",
+        "A feature name",
+        "A plot title",
+        "A threshold maps scores to decisions; the appropriate threshold depends on costs and constraints."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "At threshold 0.5, what label does score 0.8 receive?",
+        "1",
+        "0",
+        "0.5",
+        "An undefined label",
+        "With the explicit rule score >= 0.5, a score of 0.8 is classified as positive."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "Does a low training loss guarantee good unseen performance?",
+        "No",
+        "Yes always",
+        "Only with decimals",
+        "Only for two classes",
+        "Training fit must be checked on properly separated data to assess generalization."
+      ],
+      [
+        "Probability Scores, Logarithms & Loss",
+        "What is calibration concerned with?",
+        "Whether predicted probabilities agree with observed frequencies",
+        "Whether every prediction is correct",
+        "Only a monitor setting",
+        "Only class-name spelling",
+        "Well-calibrated probabilities have empirical event frequencies consistent with their scores over suitable groups."
+      ]
+    ],
+    "subjectId": "science-math",
+    "slug": "science-math-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Gradient Descent & Learning Rates",
+    "summary": "Reduce a simple loss through parameter updates.",
+    "duration": "20 min",
+    "objectives": [
+      "Apply a gradient update",
+      "Explain learning rate choice",
+      "Monitor loss over iterations"
+    ],
+    "notes": [
+      "Gradient descent moves parameters opposite the gradient to reduce a differentiable objective locally.",
+      "The learning rate scales each gradient-based parameter update.",
+      "Subtracting 0.1*(-6) from zero gives 0.6.",
+      "Large steps may overshoot a minimum and increase or destabilize the loss.",
+      "Small updates may require many iterations to make useful progress.",
+      "Tracking the objective helps detect divergence, slow progress, and stopping needs.",
+      "Minibatch optimization estimates gradients using subsets of training data.",
+      "Generalization requires evaluation beyond the observations used to fit parameters.",
+      "Very different feature scales can make some gradient-based optimization problems harder to navigate.",
+      "Global guarantees require assumptions such as suitable convexity and step-size conditions.",
+      "Practice: Try rates 0.01, 0.1, and 1.1 on the same loss and compare the resulting trajectories."
+    ],
+    "example": {
+      "title": "Gradient Descent & Learning Rates worked example",
+      "code": "w = 0.0\nrate = 0.1\nlosses = []\nfor step in range(5):\n    losses.append((w - 3) ** 2)\n    gradient = 2 * (w - 3)\n    w -= rate * gradient\nprint([round(value, 4) for value in losses])\nprint(round(w, 5))",
+      "explanation": "Standard Python 3 prints losses [9.0, 5.76, 3.6864, 2.3593, 1.5099] and w=2.01696. This illustrates optimization, not model evaluation."
+    },
+    "questions": [
+      [
+        "Gradient Descent & Learning Rates",
+        "What is the basic gradient descent update?",
+        "w = w - learning_rate * gradient",
+        "w = gradient only",
+        "w = w + loss always",
+        "w = target filename",
+        "Gradient descent moves parameters opposite the gradient to reduce a differentiable objective locally."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "What does the learning rate control?",
+        "The update step size",
+        "The number of feature names",
+        "The target class count",
+        "The CSV encoding",
+        "The learning rate scales each gradient-based parameter update."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "For w=0, gradient=-6, rate=0.1, what is the next w?",
+        "0.6",
+        "-0.6",
+        "6",
+        "0.1",
+        "Subtracting 0.1*(-6) from zero gives 0.6."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "What can an excessively large learning rate cause?",
+        "Oscillation or divergence",
+        "Guaranteed convergence",
+        "Automatic leakage prevention",
+        "A perfect test score",
+        "Large steps may overshoot a minimum and increase or destabilize the loss."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "What can an extremely small learning rate cause?",
+        "Slow progress",
+        "Guaranteed instant convergence",
+        "No need for gradients",
+        "Automatic feature removal",
+        "Small updates may require many iterations to make useful progress."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "What should be monitored during optimization?",
+        "Loss and relevant convergence behavior",
+        "Only the file size",
+        "Only parameter names",
+        "Only chart colors",
+        "Tracking the objective helps detect divergence, slow progress, and stopping needs."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "What is a minibatch?",
+        "A subset of training examples used for an update",
+        "The final untouched test set",
+        "A database backup",
+        "A deployment password",
+        "Minibatch optimization estimates gradients using subsets of training data."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "Does decreasing training loss alone demonstrate generalization?",
+        "No",
+        "Yes always",
+        "Only after five iterations",
+        "Only for large datasets",
+        "Generalization requires evaluation beyond the observations used to fit parameters."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "Why can feature scaling help some optimizers?",
+        "It can improve the relative geometry of update directions",
+        "It guarantees perfect labels",
+        "It removes all missing values",
+        "It makes every model causal",
+        "Very different feature scales can make some gradient-based optimization problems harder to navigate."
+      ],
+      [
+        "Gradient Descent & Learning Rates",
+        "Does ordinary gradient descent always find a global minimum for any loss?",
+        "No",
+        "Yes",
+        "Only if data are sorted",
+        "Only with a fixed filename",
+        "Global guarantees require assumptions such as suitable convexity and step-size conditions."
+      ]
+    ],
+    "subjectId": "science-math",
+    "slug": "science-math-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Distances, Numerical Precision & Reproducibility",
+    "summary": "Check numeric assumptions before trusting calculations.",
+    "duration": "20 min",
+    "objectives": [
+      "Calculate Euclidean distance",
+      "Use numeric tolerances",
+      "Record random seeds and environment"
+    ],
+    "notes": [
+      "Euclidean distance is the square root of summed squared coordinate differences: sqrt(9+16)=5.",
+      "Distance calculations depend on numeric scales, so inappropriate units can dominate similarity.",
+      "The Euclidean or L2 norm measures vector magnitude using squared coordinates.",
+      "Finite binary floating-point representations introduce small rounding differences.",
+      "Use tolerances appropriate to the scale and application rather than assuming exact floating-point equality.",
+      "Linearly dependent columns can make parameter identification or matrix inversion problematic.",
+      "Only square nonsingular matrices have an ordinary inverse; stable solvers are preferable to blindly computing one.",
+      "A seed helps reproduce a stochastic process but does not make the analysis scientifically valid by itself.",
+      "Reproduction depends on input data, code, dependencies, configuration, and sometimes hardware behavior.",
+      "Missing and infinite values need explicit handling before algorithms that do not support them.",
+      "Practice: Compare distances before and after scaling a high-magnitude feature; record data version, seed, and environment for the experiment."
+    ],
+    "example": {
+      "title": "Distances, Numerical Precision & Reproducibility worked example",
+      "code": "import math\nimport random\na, b = [0, 0], [3, 4]\nprint(math.dist(a, b))\nprint(math.isclose(0.1 + 0.2, 0.3))\nrng = random.Random(7)\nfirst = [rng.randrange(100) for _ in range(3)]\nrng = random.Random(7)\nprint(first == [rng.randrange(100) for _ in range(3)])",
+      "explanation": "Standard Python 3 prints 5.0, True, True. A seed supports reproducibility under a compatible implementation; it does not replace recording data and dependency versions."
+    },
+    "questions": [
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "What is Euclidean distance between [0,0] and [3,4]?",
+        "5",
+        "7",
+        "25",
+        "1",
+        "Euclidean distance is the square root of summed squared coordinate differences: sqrt(9+16)=5."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "Why can feature scale affect distance-based models?",
+        "Large-magnitude features may dominate distances",
+        "Distances ignore every unit",
+        "Scaling guarantees correct labels",
+        "All features are categorical",
+        "Distance calculations depend on numeric scales, so inappropriate units can dominate similarity."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "What is the L2 norm of a vector?",
+        "The square root of the sum of squared entries",
+        "The sum of labels",
+        "The number of files",
+        "The largest column name",
+        "The Euclidean or L2 norm measures vector magnitude using squared coordinates."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "Why can 0.1 + 0.2 differ slightly from 0.3 in floating-point arithmetic?",
+        "Many decimal fractions lack exact binary representations",
+        "Python cannot add decimals",
+        "All arithmetic is random",
+        "The values are strings",
+        "Finite binary floating-point representations introduce small rounding differences."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "What is appropriate for comparing approximate numeric results?",
+        "A justified tolerance such as math.isclose",
+        "Exact string equality always",
+        "Changing the expected answer",
+        "Removing all decimals",
+        "Use tolerances appropriate to the scale and application rather than assuming exact floating-point equality."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "What can repeated identical features cause in linear algebra?",
+        "Redundancy or singular systems",
+        "Guaranteed perfect forecasts",
+        "Automatic unique targets",
+        "A larger observation window",
+        "Linearly dependent columns can make parameter identification or matrix inversion problematic."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "Should every matrix be assumed invertible?",
+        "No",
+        "Yes",
+        "Only if it has a name",
+        "Only after printing",
+        "Only square nonsingular matrices have an ordinary inverse; stable solvers are preferable to blindly computing one."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "What does setting a random seed help with?",
+        "Repeating random choices under a compatible environment",
+        "Eliminating sampling bias",
+        "Guaranteeing model accuracy",
+        "Replacing a test set",
+        "A seed helps reproduce a stochastic process but does not make the analysis scientifically valid by itself."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "What else should be recorded besides a seed?",
+        "Data, code, dependency versions, and settings",
+        "Only the chart color",
+        "Only the author nickname",
+        "Only the folder icon",
+        "Reproduction depends on input data, code, dependencies, configuration, and sometimes hardware behavior."
+      ],
+      [
+        "Distances, Numerical Precision & Reproducibility",
+        "Why inspect nonfinite numeric values?",
+        "NaN or infinity can invalidate later calculations",
+        "They always mean zero",
+        "They guarantee a useful model",
+        "They are valid identifiers",
+        "Missing and infinite values need explicit handling before algorithms that do not support them."
+      ]
+    ],
+    "subjectId": "science-math",
+    "slug": "science-math-lesson-5",
+    "order": 5
+  }
+]

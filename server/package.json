@@ -1,0 +1,33 @@
+{
+  "name": "@coderz-portal/server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js",
+    "seed": "node seed.js",
+    "test": "node --test flow.test.js c-examples.test.js language-examples.test.js mysql-examples.test.js fullstack-examples.test.js analyst-examples.test.js science-examples.test.js learning-coach.test.js auth-admin.test.js enrollment.test.js progress.test.js assessment-resume.test.js dev-login.test.js coursework.test.js question-context.test.js question-quality.test.js password-change.test.js course-order.test.js password-recovery.test.js question-edit.test.js debugging-modules.test.js full-assessment.test.js account-profile.test.js dashboard.test.js syntax-modules.test.js learning-flow.test.js course-locks.test.js certificates.test.js storage-completion.test.js whatsapp-helper.test.js",
+    "seed:computer": "node seed-computer.js",
+    "seed:notepad": "node seed-notepad.js",
+    "seed:word": "node seed-word.js",
+    "seed:excel": "node seed-excel.js",
+    "seed:c": "node seed-c.js",
+    "seed:cpp": "node seed-cpp.js",
+    "seed:java": "node seed-java.js",
+    "seed:mysql": "node seed-mysql.js",
+    "seed:fullstack": "node seed-fullstack.js",
+    "seed:data-analyst": "node seed-data-analyst.js",
+    "seed:data-science": "node seed-data-science.js",
+    "add:debugging": "node migrations/add-debugging-modules.js",
+    "add:syntax": "node migrations/add-syntax-modules.js"
+  },
+  "dependencies": {
+    "@babel/parser": "^7.29.14",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

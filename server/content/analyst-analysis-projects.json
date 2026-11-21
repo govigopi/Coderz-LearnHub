@@ -1,0 +1,617 @@
+[
+  {
+    "title": "Project Brief, Metric Definitions & Scope",
+    "summary": "Turn a business request into a reproducible analysis plan.",
+    "duration": "20 min",
+    "objectives": [
+      "Define the business question",
+      "Document grain and metrics",
+      "Set deliverables and limitations"
+    ],
+    "notes": [
+      "A clear question connects the analysis to a decision and defines what evidence is needed.",
+      "The four source records each describe one order.",
+      "The supplied Amount values define revenue for this exercise; other financial quantities are not included.",
+      "Profit requires relevant costs and an agreed definition, which the sample lacks.",
+      "A metric definition needs an explicit numerator, denominator, and scope.",
+      "Explicit date boundaries make filters repeatable.",
+      "A useful project includes both analytical output and enough evidence to review it.",
+      "Small fictional data are useful for learning calculations, not population claims.",
+      "Resolve definitions before presenting a number as authoritative.",
+      "Reproducibility requires an understandable path from source records to reported results.",
+      "Practice: Write your own brief and identify what the sample cannot answer, including profit and customer acquisition cost."
+    ],
+    "example": {
+      "title": "Project Brief, Metric Definitions & Scope worked example",
+      "code": "Project: Example shop order analysis\nQuestion: How do recorded revenue and repeat ordering vary in this sample?\nGrain: one row per order.\nPeriod: 2025-01-01 inclusive to 2025-03-01 exclusive.\nRevenue: sum of Amount; this sample excludes tax, returns, costs, and shipping.\nAverage order value: revenue / number of orders.\nDeliverables: quality log, summary table, two charts, and a short findings note.",
+      "explanation": "This is a project brief, not executable code. Use the fictional downloadable CSV linked in the course; it contains only four orders and is unsuitable for broad business conclusions."
+    },
+    "questions": [
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What should a project brief start with?",
+        "A decision-oriented question",
+        "A preferred conclusion",
+        "A color palette",
+        "A software installation list only",
+        "A clear question connects the analysis to a decision and defines what evidence is needed."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What is the sample row grain?",
+        "One order",
+        "One region",
+        "One entire month",
+        "One product category",
+        "The four source records each describe one order."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What is sample revenue defined as?",
+        "Sum of Amount",
+        "Profit after every cost",
+        "Tax collected",
+        "Number of customers",
+        "The supplied Amount values define revenue for this exercise; other financial quantities are not included."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "Can this sample directly calculate profit?",
+        "No, costs are not provided",
+        "Yes, revenue always equals profit",
+        "Only by sorting dates",
+        "Only by changing currency labels",
+        "Profit requires relevant costs and an agreed definition, which the sample lacks."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What defines average order value?",
+        "Revenue divided by order count",
+        "Revenue divided by regions",
+        "Customer count divided by dates",
+        "Largest order amount",
+        "A metric definition needs an explicit numerator, denominator, and scope."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "Why define the reporting period?",
+        "To specify which orders qualify",
+        "To guarantee future results",
+        "To remove all missing records",
+        "To make every customer repeat",
+        "Explicit date boundaries make filters repeatable."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What should a deliverable list include?",
+        "Quality checks, summaries, visuals, and findings",
+        "Only the final chart image",
+        "Only the source filename",
+        "Only a tool logo",
+        "A useful project includes both analytical output and enough evidence to review it."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What must be stated about this four-order sample?",
+        "It is fictional and too small for broad conclusions",
+        "It represents every business",
+        "It proves future growth",
+        "It establishes causality",
+        "Small fictional data are useful for learning calculations, not population claims."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What should an ambiguous metric request prompt?",
+        "Clarification or a documented assumption",
+        "A hidden guess",
+        "Automatic zero values",
+        "Deletion of the metric",
+        "Resolve definitions before presenting a number as authoritative."
+      ],
+      [
+        "Project Brief, Metric Definitions & Scope",
+        "What makes the analysis reproducible?",
+        "Recorded sources, steps, definitions, and expected checks",
+        "Only a screenshot",
+        "Only an attractive theme",
+        "Only a long title",
+        "Reproducibility requires an understandable path from source records to reported results."
+      ]
+    ],
+    "subjectId": "analysis-projects",
+    "slug": "analysis-projects-lesson-1",
+    "order": 1
+  },
+  {
+    "title": "Project Data Audit & Cleaning Log",
+    "summary": "Validate the input before computing insights.",
+    "duration": "20 min",
+    "objectives": [
+      "Check keys and required values",
+      "Reconcile row counts and totals",
+      "Maintain a cleaning log"
+    ],
+    "notes": [
+      "The practice dataset contains four order records.",
+      "Each source order has a distinct identifier in the clean sample.",
+      "The four amounts are 100, 30, 20, and 50, totaling 200.",
+      "Completeness checks reveal missing information relevant to the planned metrics.",
+      "Duplicate IDs can double-count orders and revenue; determine why they exist.",
+      "A cleaning log records what changed and why, supporting later review.",
+      "An unchanged source helps investigate discrepancies and reproduce processing.",
+      "Uniqueness is one check; completeness, validity, coverage, and business consistency still matter.",
+      "Invalid numeric data should be investigated, with exclusions or corrections documented.",
+      "Comparing counts and totals helps locate accidental loss, duplication, or altered calculations.",
+      "Practice: Audit the downloaded CSV, then alter a copy with one duplicate ID and one blank amount; record and investigate the changes."
+    ],
+    "example": {
+      "title": "Project Data Audit & Cleaning Log worked example",
+      "code": "orders = [\n {\"id\": 1, \"customer\": \"A\", \"region\": \"North\", \"amount\": 100, \"date\": \"2025-01-01\"},\n {\"id\": 2, \"customer\": \"B\", \"region\": \"South\", \"amount\": 30, \"date\": \"2025-01-02\"},\n {\"id\": 3, \"customer\": \"A\", \"region\": \"North\", \"amount\": 20, \"date\": \"2025-01-03\"},\n {\"id\": 4, \"customer\": \"C\", \"region\": \"South\", \"amount\": 50, \"date\": \"2025-02-01\"}\n]\n\nids = [o[\"id\"] for o in orders]\nprint(len(orders), len(set(ids)))\nprint(sum(o[\"amount\"] for o in orders))\nprint(all(o[\"customer\"] and o[\"region\"] for o in orders))",
+      "explanation": "Standard Python 3 prints 4 4, then 200, then True. These checks do not prove every business rule is satisfied."
+    },
+    "questions": [
+      [
+        "Project Data Audit & Cleaning Log",
+        "What is the expected source row count?",
+        "4",
+        "3",
+        "2",
+        "200",
+        "The practice dataset contains four order records."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "What is the expected unique order ID count?",
+        "4",
+        "1",
+        "3",
+        "200",
+        "Each source order has a distinct identifier in the clean sample."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "What is the expected total Amount?",
+        "200",
+        "150",
+        "120",
+        "80",
+        "The four amounts are 100, 30, 20, and 50, totaling 200."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "Why check required customer and region values?",
+        "Missing keys or categories can affect grouping and joins",
+        "They guarantee profit",
+        "They remove all source bias",
+        "They create new orders",
+        "Completeness checks reveal missing information relevant to the planned metrics."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "Should a duplicate order ID be ignored?",
+        "No, investigate and apply a retention rule",
+        "Yes always",
+        "Only if its amount is small",
+        "Only if rows are sorted",
+        "Duplicate IDs can double-count orders and revenue; determine why they exist."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "What belongs in a cleaning log?",
+        "Issue, affected records, rule, and resulting checks",
+        "Only the analyst name",
+        "Only chart colors",
+        "Only the final total",
+        "A cleaning log records what changed and why, supporting later review."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "Why preserve a raw source copy?",
+        "To compare transformations with original evidence",
+        "To double count the source",
+        "To avoid documenting changes",
+        "To hide errors",
+        "An unchanged source helps investigate discrepancies and reproduce processing."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "Does a passing uniqueness check prove full data quality?",
+        "No",
+        "Yes",
+        "Only for CSV",
+        "Only for four rows",
+        "Uniqueness is one check; completeness, validity, coverage, and business consistency still matter."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "What should happen to an invalid amount?",
+        "Flag it and apply a justified policy",
+        "Silently assume zero",
+        "Duplicate the row",
+        "Change its customer",
+        "Invalid numeric data should be investigated, with exclusions or corrections documented."
+      ],
+      [
+        "Project Data Audit & Cleaning Log",
+        "Why reconcile totals after each major transformation?",
+        "To detect unintended changes",
+        "To force the same chart color",
+        "To guarantee causation",
+        "To avoid checking keys",
+        "Comparing counts and totals helps locate accidental loss, duplication, or altered calculations."
+      ]
+    ],
+    "subjectId": "analysis-projects",
+    "slug": "analysis-projects-lesson-2",
+    "order": 2
+  },
+  {
+    "title": "Sales Analysis: Regions, Months & Order Value",
+    "summary": "Build verified revenue summaries from the practice data.",
+    "duration": "20 min",
+    "objectives": [
+      "Aggregate revenue by region",
+      "Compare defined periods",
+      "Compute ratios from totals"
+    ],
+    "notes": [
+      "North has amounts 100 and 20, giving 120.",
+      "South has amounts 30 and 50, giving 80.",
+      "The first three orders occur in January and total 150.",
+      "The only February record is order 4 with amount 50.",
+      "Total revenue 200 divided by 4 orders is 50.",
+      "North revenue 120 divided by its 2 orders is 60.",
+      "North revenue 120 divided by overall revenue 200 gives 60%.",
+      "Two tiny sample periods cannot establish a sustained business trend; check coverage and context.",
+      "Additive region totals should match the total when category coverage and filters are consistent.",
+      "An unweighted mean of group averages is generally wrong when group sizes differ.",
+      "Practice: Reproduce these totals in Excel, SQL, or pandas and make one region bar chart and one monthly summary with scope labels."
+    ],
+    "example": {
+      "title": "Sales Analysis: Regions, Months & Order Value worked example",
+      "code": "orders = [\n {\"id\": 1, \"customer\": \"A\", \"region\": \"North\", \"amount\": 100, \"date\": \"2025-01-01\"},\n {\"id\": 2, \"customer\": \"B\", \"region\": \"South\", \"amount\": 30, \"date\": \"2025-01-02\"},\n {\"id\": 3, \"customer\": \"A\", \"region\": \"North\", \"amount\": 20, \"date\": \"2025-01-03\"},\n {\"id\": 4, \"customer\": \"C\", \"region\": \"South\", \"amount\": 50, \"date\": \"2025-02-01\"}\n]\n\nfrom collections import defaultdict\nby_region = defaultdict(int)\nby_month = defaultdict(int)\nfor order in orders:\n    by_region[order[\"region\"]] += order[\"amount\"]\n    by_month[order[\"date\"][:7]] += order[\"amount\"]\nprint(dict(by_region))\nprint(dict(by_month))\nprint(sum(o[\"amount\"] for o in orders) / len(orders))",
+      "explanation": "Standard Python 3 produces region totals North 120 and South 80; month totals January 150 and February 50; overall average order value 50.0."
+    },
+    "questions": [
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What is North revenue?",
+        "120",
+        "80",
+        "200",
+        "100",
+        "North has amounts 100 and 20, giving 120."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What is South revenue?",
+        "80",
+        "30",
+        "50",
+        "120",
+        "South has amounts 30 and 50, giving 80."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What is January revenue?",
+        "150",
+        "200",
+        "50",
+        "100",
+        "The first three orders occur in January and total 150."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What is February revenue?",
+        "50",
+        "150",
+        "200",
+        "80",
+        "The only February record is order 4 with amount 50."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What is overall average order value?",
+        "50",
+        "200",
+        "4",
+        "100",
+        "Total revenue 200 divided by 4 orders is 50."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What is North average order value?",
+        "60",
+        "120",
+        "50",
+        "80",
+        "North revenue 120 divided by its 2 orders is 60."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What share of total revenue is North?",
+        "60%",
+        "40%",
+        "120%",
+        "20%",
+        "North revenue 120 divided by overall revenue 200 gives 60%."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "Do these monthly totals prove a sustained decline?",
+        "No, coverage and the tiny sample limit interpretation",
+        "Yes certainly",
+        "Only if a line is drawn",
+        "Only if February is red",
+        "Two tiny sample periods cannot establish a sustained business trend; check coverage and context."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "What should regional revenue totals reconcile to?",
+        "Overall revenue under the same filters",
+        "The maximum order ID",
+        "The number of months",
+        "An unrelated customer count",
+        "Additive region totals should match the total when category coverage and filters are consistent."
+      ],
+      [
+        "Sales Analysis: Regions, Months & Order Value",
+        "Why recompute overall average order value from totals?",
+        "To respect different order counts across groups",
+        "To hide low regions",
+        "To guarantee a trend",
+        "To remove source checks",
+        "An unweighted mean of group averages is generally wrong when group sizes differ."
+      ]
+    ],
+    "subjectId": "analysis-projects",
+    "slug": "analysis-projects-lesson-3",
+    "order": 3
+  },
+  {
+    "title": "Customer Analysis: Repeat Ordering & Cohort Cautions",
+    "summary": "Define and calculate customer-level measures.",
+    "duration": "20 min",
+    "objectives": [
+      "Aggregate at customer grain",
+      "Define repeat customer rate",
+      "Recognize observation-window limits"
+    ],
+    "notes": [
+      "Customers A, B, and C are distinct; A appears on two orders.",
+      "Only customer A has two recorded orders in the sample.",
+      "A repeat-customer count is customer-level and depends on a stated order threshold and window.",
+      "The rate divides repeat customers by all eligible distinct customers under the same scope.",
+      "One repeat customer divided by three distinct customers is approximately one third.",
+      "Customer A placed orders with amounts 100 and 20, totaling 120.",
+      "Retention usually tracks a defined cohort returning in a later period, which requires suitable history and eligibility rules.",
+      "Customers observed for different lengths of time have different opportunities to return.",
+      "Identity inconsistencies can distort distinct-customer and repeat-behavior calculations.",
+      "Cohort definitions and follow-up windows must distinguish true non-return from missing or incomplete observation.",
+      "Practice: Create a customer summary with order count and revenue; explain what additional history a genuine retention study requires."
+    ],
+    "example": {
+      "title": "Customer Analysis: Repeat Ordering & Cohort Cautions worked example",
+      "code": "orders = [\n {\"id\": 1, \"customer\": \"A\", \"region\": \"North\", \"amount\": 100, \"date\": \"2025-01-01\"},\n {\"id\": 2, \"customer\": \"B\", \"region\": \"South\", \"amount\": 30, \"date\": \"2025-01-02\"},\n {\"id\": 3, \"customer\": \"A\", \"region\": \"North\", \"amount\": 20, \"date\": \"2025-01-03\"},\n {\"id\": 4, \"customer\": \"C\", \"region\": \"South\", \"amount\": 50, \"date\": \"2025-02-01\"}\n]\n\nfrom collections import Counter\ncounts = Counter(o[\"customer\"] for o in orders)\nrepeat = sum(count >= 2 for count in counts.values())\nprint(dict(counts))\nprint(len(counts), repeat)\nprint(round(100 * repeat / len(counts), 2))",
+      "explanation": "Standard Python 3 prints counts A:2, B:1, C:1; 3 distinct customers, 1 repeat customer, and 33.33%. This is repeat ordering within the sample window, not a long-term retention rate."
+    },
+    "questions": [
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "How many distinct customers appear?",
+        "3",
+        "4",
+        "2",
+        "1",
+        "Customers A, B, and C are distinct; A appears on two orders."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "Which customer has at least two orders?",
+        "A",
+        "B",
+        "C",
+        "All three",
+        "Only customer A has two recorded orders in the sample."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "What is the defined repeat-customer numerator?",
+        "Customers with at least two qualifying orders",
+        "All orders",
+        "All regions",
+        "Only the highest revenue order",
+        "A repeat-customer count is customer-level and depends on a stated order threshold and window."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "What is the repeat-customer denominator here?",
+        "Distinct customers in the sample window",
+        "Total order amount",
+        "Number of regions",
+        "Total columns",
+        "The rate divides repeat customers by all eligible distinct customers under the same scope."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "What is the sample repeat-customer rate?",
+        "About 33.33%",
+        "50%",
+        "75%",
+        "100%",
+        "One repeat customer divided by three distinct customers is approximately one third."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "What is customer A revenue?",
+        "120",
+        "100",
+        "200",
+        "80",
+        "Customer A placed orders with amounts 100 and 20, totaling 120."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "Is this repeat-customer rate automatically a retention rate?",
+        "No",
+        "Yes",
+        "Only if rounded",
+        "Only if drawn as a pie",
+        "Retention usually tracks a defined cohort returning in a later period, which requires suitable history and eligibility rules."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "What can an incomplete observation window do?",
+        "Understate opportunities to observe repeat activity",
+        "Guarantee every customer is inactive",
+        "Eliminate sample bias",
+        "Make all rates causal",
+        "Customers observed for different lengths of time have different opportunities to return."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "Why verify customer identity rules?",
+        "One person may have multiple IDs or IDs may be shared",
+        "IDs always identify people perfectly",
+        "It only affects font size",
+        "It makes every customer repeat",
+        "Identity inconsistencies can distort distinct-customer and repeat-behavior calculations."
+      ],
+      [
+        "Customer Analysis: Repeat Ordering & Cohort Cautions",
+        "What is needed for a cohort retention study?",
+        "A cohort entry rule and consistent follow-up periods",
+        "Only the latest order total",
+        "Only region labels",
+        "Only a chart title",
+        "Cohort definitions and follow-up windows must distinguish true non-return from missing or incomplete observation."
+      ]
+    ],
+    "subjectId": "analysis-projects",
+    "slug": "analysis-projects-lesson-4",
+    "order": 4
+  },
+  {
+    "title": "Final Report, Dashboard Review & Handoff",
+    "summary": "Present verified findings and reproducible work.",
+    "duration": "20 min",
+    "objectives": [
+      "Separate evidence from interpretation",
+      "Review filters and accessibility",
+      "Deliver documented analysis"
+    ],
+    "notes": [
+      "Report the measured result using the stated revenue definition and sample scope.",
+      "Readers should be able to distinguish the observation from assumptions and broader interpretation.",
+      "A tiny fictional sample supports learning and validation steps rather than strong operational decisions.",
+      "Review both calculations and how the audience will interpret the filtered displays.",
+      "Definitions explain numerator, denominator, grain, filters, and relevant exclusions.",
+      "A useful text description helps readers understand the evidence without relying on the visual alone.",
+      "Refresh instructions should let a new analyst reproduce and verify an updated result.",
+      "The portal checks quiz answers; practical project files are completed and reviewed separately.",
+      "The bundled dataset is fictional; real data require appropriate access, privacy, and handling controls.",
+      "A complete package allows reviewers to trace the result, assess limitations, and maintain the analysis.",
+      "Practice: Complete the project using the sample CSV and submit a self-review against the handoff checklist in your own practice folder."
+    ],
+    "example": {
+      "title": "Final Report, Dashboard Review & Handoff worked example",
+      "code": "Example findings note:\nRecorded sample revenue is 200 across four orders.\nNorth contributes 120 (60%); January contributes 150.\nOne of three customers ordered at least twice within the sample window.\nLimitations: fictional data, four records, no costs, no verified full-period coverage.\nNext step: validate complete source coverage before using results for a business decision.\nHandoff: source CSV, quality log, metric definitions, calculations, charts, and refresh instructions.",
+      "explanation": "This is a report template, not executable code. Practical project files are completed outside the portal; quizzes assess understanding rather than automatically grading uploaded dashboards."
+    },
+    "questions": [
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "Which statement is supported by the sample?",
+        "Recorded revenue is 200 across four orders",
+        "Profit is 200",
+        "Next month will double",
+        "North causes higher spending",
+        "Report the measured result using the stated revenue definition and sample scope."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "What should accompany an insight?",
+        "Scope, evidence, and limitations",
+        "Only a dramatic headline",
+        "Only the preferred conclusion",
+        "Only a decorative chart",
+        "Readers should be able to distinguish the observation from assumptions and broader interpretation."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "Which recommendation fits the evidence?",
+        "Validate complete data coverage before making business decisions",
+        "Close every South branch immediately",
+        "Guarantee next month revenue",
+        "Assume all customers are retained",
+        "A tiny fictional sample supports learning and validation steps rather than strong operational decisions."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "What should be checked on a dashboard?",
+        "Totals, filters, units, freshness, and accessibility",
+        "Only the theme",
+        "Only the number of cards",
+        "Only the filename",
+        "Review both calculations and how the audience will interpret the filtered displays."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "Why include metric definitions in the handoff?",
+        "So another analyst can reproduce the calculations",
+        "To replace source data",
+        "To guarantee future accuracy",
+        "To avoid naming periods",
+        "Definitions explain numerator, denominator, grain, filters, and relevant exclusions."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "What should a chart description communicate?",
+        "Its main comparison and relevant context",
+        "Only pixel dimensions",
+        "Only color names",
+        "Only the package version",
+        "A useful text description helps readers understand the evidence without relying on the visual alone."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "What should a refresh guide include?",
+        "Source location, processing steps, and validation checks",
+        "Only a screenshot",
+        "Only the latest total",
+        "Only the author initials",
+        "Refresh instructions should let a new analyst reproduce and verify an updated result."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "Does passing the project quiz mean a dashboard file was automatically graded?",
+        "No",
+        "Yes",
+        "Only for Excel",
+        "Only for Power BI",
+        "The portal checks quiz answers; practical project files are completed and reviewed separately."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "What should be done with sensitive real customer data in a practice project?",
+        "Use fictional or appropriately de-identified data with permission",
+        "Publish identifiers openly",
+        "Copy every production record",
+        "Ignore access rules",
+        "The bundled dataset is fictional; real data require appropriate access, privacy, and handling controls."
+      ],
+      [
+        "Final Report, Dashboard Review & Handoff",
+        "What is a strong final deliverable package?",
+        "Source reference, quality log, reproducible calculations, visuals, and findings",
+        "Only one unexplained number",
+        "Only a polished screenshot",
+        "Only an empty workbook",
+        "A complete package allows reviewers to trace the result, assess limitations, and maintain the analysis."
+      ]
+    ],
+    "subjectId": "analysis-projects",
+    "slug": "analysis-projects-lesson-5",
+    "order": 5
+  }
+]

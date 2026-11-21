@@ -1,0 +1,228 @@
+{
+  "slug": "notepad-print-and-practical",
+  "title": "Printing & Practical Checkpoint",
+  "duration": "20 min",
+  "summary": "Prepare a note for printing and complete a beginner editing project.",
+  "objectives": [
+    "Use Print and inspect available page settings",
+    "Recognize simple header and footer codes",
+    "Complete and verify a saved notice"
+  ],
+  "notes": [
+    "Use File > Print or Ctrl+P to open printing controls. Check the selected printer, page range, and copy count before confirming. You can cancel without printing.",
+    "Where available, File > Page Setup lets you adjust page settings and header or footer text. Exact controls vary across Notepad and Windows versions.",
+    "Microsoft documents header and footer codes such as &f for the document filename and &p for a page number. In the documented Page Setup behavior, leaving a header or footer field empty omits that item.",
+    "Print settings and output are different from saving the editable note. Keep the .txt file so you can change the notice later.",
+    "If a PDF printer is available on your system, selecting it can produce a PDF output file. This does not replace the editable .txt original.",
+    "Some Windows 11 versions support tabs and optional Markdown formatting. These features depend on your installed app; the course does not require them. Plain-text practice remains valid.",
+    "Complete this project: type a four-line training notice with a title, date, time, and room. Save notice.txt, correct one word with Replace, create notice-final.txt as a separate copy, and reopen the final file.",
+    "Practice: check the final filename, location, four lines, spelling, and intended replacements. Open Print to inspect the choices, then cancel unless your trainer requests a printout."
+  ],
+  "example": {
+    "title": "Training notice project",
+    "code": "CODERZ ACADEMY - PRACTICE NOTICE\nDate: 20 November 2026\nTime: 10:00 AM\nRoom: Lab 1",
+    "explanation": "This is sample practice content, not an actual event. Save an editable copy before considering a printout."
+  },
+  "questions": [
+    [
+      "Print",
+      "Which shortcut opens printing controls?",
+      "Ctrl+P",
+      "Ctrl+F",
+      "Ctrl+H",
+      "Ctrl+X"
+    ],
+    [
+      "Print",
+      "What should you check before confirming Print?",
+      "Printer, page range, and copy count",
+      "Only the monitor color",
+      "Only the keyboard model",
+      "Only the desktop icon"
+    ],
+    [
+      "Print",
+      "Can you inspect printing controls and cancel?",
+      "Yes",
+      "No, opening Print always uses paper",
+      "Only after deleting the file",
+      "Only without a keyboard"
+    ],
+    [
+      "Page Setup",
+      "Where may header and footer controls be available?",
+      "File > Page Setup",
+      "Only the clipboard",
+      "Only the power menu",
+      "Only the volume control"
+    ],
+    [
+      "Headers",
+      "In documented Notepad print codes, &f means what?",
+      "Document filename",
+      "Font size",
+      "Folder deletion",
+      "File password"
+    ],
+    [
+      "Footers",
+      "In documented Notepad print codes, &p means what?",
+      "Page number",
+      "Printer model",
+      "Paste command",
+      "Program version"
+    ],
+    [
+      "Headers",
+      "What does an empty header field do in the documented Page Setup behavior?",
+      "Omits that header",
+      "Deletes the document",
+      "Prints all filenames",
+      "Renames the folder"
+    ],
+    [
+      "Saving",
+      "Why retain the .txt original after printing?",
+      "So the notice remains editable",
+      "Because paper replaces storage",
+      "Because printing saves every future change",
+      "Because .txt means image"
+    ],
+    [
+      "PDF output",
+      "What can an available PDF printer produce?",
+      "A PDF output file",
+      "A new motherboard",
+      "Only a text cursor",
+      "Only a saved clipboard"
+    ],
+    [
+      "PDF output",
+      "Does a PDF output replace the need for the editable practice original?",
+      "No",
+      "Yes, always",
+      "Only if there are four lines",
+      "Only if the file is named notice"
+    ],
+    [
+      "Versions",
+      "Are Markdown and tabs required for this project?",
+      "No",
+      "Yes for every character",
+      "Yes for saving any file",
+      "Yes for printing any note"
+    ],
+    [
+      "Versions",
+      "What determines whether newer Notepad features appear?",
+      "Installed app version and settings",
+      "Only the practice title",
+      "Only the number of lines",
+      "Only the mouse color"
+    ],
+    [
+      "Project",
+      "How many lines are required in the notice project?",
+      "Four",
+      "One",
+      "Two",
+      "Ten"
+    ],
+    [
+      "Project",
+      "Which information belongs in the notice project?",
+      "Title, date, time, and room",
+      "A private password list",
+      "Only a video recording",
+      "Only a spreadsheet chart"
+    ],
+    [
+      "Project",
+      "What is the initial practice filename?",
+      "notice.txt",
+      "notice.mp3",
+      "driver.dll",
+      "photo.jpg"
+    ],
+    [
+      "Project",
+      "What is the separately named final copy?",
+      "notice-final.txt",
+      "notice.txt again",
+      "audio.wav",
+      "program.exe"
+    ],
+    [
+      "Verification",
+      "After saving the final copy, what should you do?",
+      "Reopen and verify it",
+      "Assume a tab proves it is saved",
+      "Delete both copies",
+      "Change only the screen brightness"
+    ],
+    [
+      "Verification",
+      "Which check belongs to the final checklist?",
+      "Filename and location",
+      "Only wallpaper color",
+      "Only keyboard age",
+      "Only speaker brand"
+    ],
+    [
+      "Verification",
+      "What should you inspect after Replace?",
+      "That the intended words changed",
+      "Only the window size",
+      "Only the app icon",
+      "Only the printer cable"
+    ],
+    [
+      "Print",
+      "When should you actually print the practice notice?",
+      "When your trainer requests it",
+      "Every time you open the file",
+      "Before typing anything",
+      "Whenever you select text"
+    ],
+    [
+      "Practice",
+      "Is the sample notice an actual scheduled event?",
+      "No; it is practice content",
+      "Yes, an official booking",
+      "Yes, a confirmed class",
+      "Only if printed"
+    ],
+    [
+      "Workflow",
+      "Which order is sensible?",
+      "Type, save, edit, verify, then inspect Print",
+      "Print first, then create the file",
+      "Delete everything, then save",
+      "Rename Windows, then type"
+    ],
+    [
+      "Copies",
+      "How do you retain the original while making the final version?",
+      "Use Save As with a different filename",
+      "Overwrite it without a copy",
+      "Only change zoom",
+      "Only change the printer"
+    ],
+    [
+      "Page Setup",
+      "Why might Page Setup controls look different?",
+      "Versions and available controls vary",
+      "All .txt files are images",
+      "The file must be deleted",
+      "The keyboard is disconnected"
+    ],
+    [
+      "Completion",
+      "What best demonstrates completion of the project?",
+      "A reopened final note with the intended content",
+      "Only an unsaved tab",
+      "Only opening Notepad",
+      "Only changing a font"
+    ]
+  ]
+}

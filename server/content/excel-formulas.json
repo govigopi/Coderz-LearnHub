@@ -1,0 +1,228 @@
+{
+  "slug": "ms-excel-formulas-and-references",
+  "title": "Formulas & Cell References",
+  "duration": "22 min",
+  "summary": "Build simple calculations and understand how references change when formulas are copied.",
+  "objectives": [
+    "Write arithmetic formulas",
+    "Use cell and range references",
+    "Distinguish relative and absolute references"
+  ],
+  "notes": [
+    "Begin a formula with =. For example, =2+3 calculates 5. Arithmetic operators include + for addition, - for subtraction, * for multiplication, and / for division.",
+    "Use cell references so formulas can calculate from worksheet data. If B2 contains 2 and C2 contains 50, =B2*C2 calculates 100. With automatic calculation enabled, changing an input normally updates the result.",
+    "Multiplication and division are evaluated before addition and subtraction in simple arithmetic formulas. Parentheses make the intended order explicit: =2+3*4 gives 14, while =(2+3)*4 gives 20.",
+    "A relative reference such as B2 adjusts when the formula is copied. Copying =B2*C2 from D2 to D3 changes the formula to =B3*C3.",
+    "An absolute reference fixes both column and row with dollar signs, for example $F$1. In =D2*$F$1, copying the formula down adjusts D2 but keeps $F$1 fixed. Mixed references fix only a row or only a column.",
+    "The range B2:B4 includes B2, B3, and B4. A colon specifies a continuous range; it is different from the multiplication operator.",
+    "When copying or filling formulas, inspect references and results instead of assuming they are correct. Avoid overwriting input data with results; use a separate calculation column.",
+    "Practice: add an Amount column in D1. In D2 enter =B2*C2 and fill through D4. With the sample values, amounts should be 100, 30, and 20. Put 10% in F1 and calculate an extra amount with =D2*$F$1."
+  ],
+  "example": {
+    "title": "Calculate supplies amounts",
+    "code": "B2=2, C2=50 -> D2: =B2*C2 -> 100\nB3=3, C3=10 -> D3: =B3*C3 -> 30\nB4=1, C4=20 -> D4: =B4*C4 -> 20\nF1=10% -> E2: =D2*$F$1 -> 10",
+    "explanation": "Use normal numeric inputs and place formulas in the indicated output cells. The absolute reference keeps the sample rate in F1 fixed."
+  },
+  "questions": [
+    [
+      "Formulas",
+      "What character begins a formula?",
+      "=",
+      "@",
+      "#",
+      "?"
+    ],
+    [
+      "Addition",
+      "What is the result of =2+3?",
+      "5",
+      "23",
+      "6",
+      "1"
+    ],
+    [
+      "Operators",
+      "Which operator multiplies values?",
+      "*",
+      "x as an arithmetic operator",
+      ":",
+      "&"
+    ],
+    [
+      "Operators",
+      "Which operator divides values?",
+      "/",
+      "*",
+      ":",
+      "+"
+    ],
+    [
+      "Operators",
+      "Which operator subtracts values?",
+      "-",
+      "+",
+      "*",
+      ":"
+    ],
+    [
+      "Calculation",
+      "If B2=2 and C2=50, what does =B2*C2 return?",
+      "100",
+      "52",
+      "25",
+      "2500"
+    ],
+    [
+      "Calculation",
+      "If B3=3 and C3=10, what does =B3*C3 return?",
+      "30",
+      "13",
+      "7",
+      "3"
+    ],
+    [
+      "Calculation",
+      "If B4=1 and C4=20, what does =B4*C4 return?",
+      "20",
+      "21",
+      "19",
+      "0"
+    ],
+    [
+      "Order",
+      "What does =2+3*4 calculate?",
+      "14",
+      "20",
+      "24",
+      "9"
+    ],
+    [
+      "Parentheses",
+      "What does =(2+3)*4 calculate?",
+      "20",
+      "14",
+      "24",
+      "9"
+    ],
+    [
+      "References",
+      "Why reference input cells in formulas?",
+      "To calculate using worksheet data",
+      "To force every result to text",
+      "To remove all inputs",
+      "To print automatically"
+    ],
+    [
+      "Recalculation",
+      "With automatic calculation enabled, changing a referenced input normally does what?",
+      "Updates dependent formula results",
+      "Deletes the workbook",
+      "Renames the worksheet",
+      "Prints every page"
+    ],
+    [
+      "Relative references",
+      "Which is a relative reference?",
+      "B2",
+      "$B$2",
+      "$B$1",
+      "$F$1"
+    ],
+    [
+      "Copying",
+      "Copying =B2*C2 from D2 to D3 normally gives what?",
+      "=B3*C3",
+      "=B2*C2",
+      "=B1*C1",
+      "=D2*D3"
+    ],
+    [
+      "Absolute references",
+      "Which fixes both column F and row 1?",
+      "$F$1",
+      "F1",
+      "F$2",
+      "$G1"
+    ],
+    [
+      "Absolute references",
+      "Why use $F$1 for the sample rate?",
+      "To keep that cell fixed when copying",
+      "To turn 10% into a filename",
+      "To delete F1",
+      "To sort column F"
+    ],
+    [
+      "Copying",
+      "Copying =D2*$F$1 down one row normally gives what?",
+      "=D3*$F$1",
+      "=D2*$F$2",
+      "=D3*F2",
+      "=E2*$G$1"
+    ],
+    [
+      "Mixed references",
+      "A mixed reference fixes what?",
+      "Only a row or only a column",
+      "Both row and column always",
+      "Nothing in every case",
+      "Only the workbook name"
+    ],
+    [
+      "Ranges",
+      "Which cells are included in B2:B4?",
+      "B2, B3, and B4",
+      "Only B2 and B4",
+      "B2, C2, and D2",
+      "Only B3"
+    ],
+    [
+      "Ranges",
+      "What does the colon indicate in B2:B4?",
+      "A continuous range",
+      "Multiplication",
+      "Division",
+      "Text concatenation"
+    ],
+    [
+      "Calculation",
+      "If D2=100 and F1=10%, what does =D2*$F$1 return?",
+      "10",
+      "1000",
+      "110",
+      "0.1"
+    ],
+    [
+      "Practice",
+      "What header is added in D1?",
+      "Amount",
+      "Password",
+      "Date of birth",
+      "Picture"
+    ],
+    [
+      "Safety",
+      "Where should the Amount formula go in the exercise?",
+      "In a separate output column",
+      "Over every item name",
+      "Only in the filename",
+      "In the printer dialog"
+    ],
+    [
+      "Verification",
+      "After filling formulas, what should you inspect?",
+      "References and results",
+      "Only the cell colors",
+      "Only the cursor icon",
+      "Only the sheet name"
+    ],
+    [
+      "Calculation",
+      "What is the total of sample amounts 100, 30, and 20?",
+      "150",
+      "120",
+      "130",
+      "160"
+    ]
+  ]
+}

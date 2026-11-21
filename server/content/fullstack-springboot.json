@@ -1,0 +1,532 @@
+[
+  {
+    "title": "Projects, Configuration & Startup",
+    "summary": "Create a Spring Boot practice project.",
+    "duration": "15 min",
+    "objectives": [
+      "Use project generation",
+      "Recognize the application entry point",
+      "Separate configuration from secrets"
+    ],
+    "notes": [
+      "Spring Boot helps configure and run Spring applications. Use Spring Initializr to generate a project with the Java and build-tool versions supported by the chosen Boot release.",
+      "The generated application uses @SpringBootApplication and SpringApplication.run. Keep components under the application package so normal component scanning can discover them.",
+      "For a web exercise, choose the Spring Web dependency. Use application.properties or application.yaml for ordinary configuration; do not commit real credentials.",
+      "Practice: generate a separate Spring Web project, run its generated build wrapper, and set a free local practice port. Do not replace the assessment server."
+    ],
+    "example": {
+      "title": "Projects, Configuration & Startup example",
+      "code": "# src/main/resources/application.properties\nserver.port=3103\nserver.address=127.0.0.1",
+      "explanation": "These are properties, not Java source. Use them in a generated practice project with compatible JDK and build tooling."
+    },
+    "questions": [
+      [
+        "Framework",
+        "What does Spring Boot help with?",
+        "Configuring and running Spring apps",
+        "Only CSS",
+        "Only compiling HTML",
+        "Only running MongoDB"
+      ],
+      [
+        "Generation",
+        "Which tool can generate a starter project?",
+        "Spring Initializr",
+        "Only a SQL editor",
+        "Only a browser stylesheet",
+        "Only a text image"
+      ],
+      [
+        "Entry",
+        "Which annotation marks the generated app configuration?",
+        "@SpringBootApplication",
+        "@HtmlPage",
+        "@SqlOnly",
+        "@CssClass"
+      ],
+      [
+        "Startup",
+        "Which runs the application here?",
+        "SpringApplication.run",
+        "System.out only",
+        "SELECT RUN",
+        "document.start"
+      ],
+      [
+        "Scanning",
+        "Where should ordinary components be placed for default scanning?",
+        "Under the application package",
+        "Only outside all packages",
+        "Only in resources",
+        "Only in a stylesheet"
+      ],
+      [
+        "Dependency",
+        "Which starter capability is needed for these web exercises?",
+        "Spring Web",
+        "Only an image viewer",
+        "Only CSS",
+        "Only a C compiler"
+      ],
+      [
+        "Configuration",
+        "Where can ordinary configuration be placed?",
+        "application.properties",
+        "Only an HTML title",
+        "Only a screenshot",
+        "Only a SQL row"
+      ],
+      [
+        "Secrets",
+        "Should real credentials be committed?",
+        "No",
+        "Yes",
+        "Only database passwords",
+        "Only API tokens"
+      ],
+      [
+        "Port",
+        "Which practice port is shown?",
+        "3103",
+        "5000 necessarily",
+        "5173 necessarily",
+        "3306 necessarily"
+      ],
+      [
+        "Versions",
+        "What should chosen Java and build versions match?",
+        "The selected Boot release requirements",
+        "Only the filename",
+        "Only the UI color",
+        "Only the number of controllers"
+      ]
+    ],
+    "slug": "springboot-lesson-1",
+    "subjectId": "springboot",
+    "order": 1
+  },
+  {
+    "title": "REST Controllers & Request Mapping",
+    "summary": "Map requests to a deliberate response.",
+    "duration": "15 min",
+    "objectives": [
+      "Define a controller",
+      "Read path or query input",
+      "Return structured data"
+    ],
+    "notes": [
+      "@RestController identifies a web controller whose return values are normally written to the response body through configured converters.",
+      "@GetMapping maps a GET route. @RequestParam binds a query parameter and @PathVariable binds a route variable. Validate inputs rather than trusting a mapped type as full business validation.",
+      "Return structured DTOs or records when JSON is intended. Do not expose persistence internals, secrets, or uncontrolled error details.",
+      "Practice: add a GET /greeting endpoint returning a simple message record. Request it from a client and inspect status and body."
+    ],
+    "example": {
+      "title": "REST Controllers & Request Mapping example",
+      "code": "package com.example.demo;\nimport org.springframework.web.bind.annotation.GetMapping;\nimport org.springframework.web.bind.annotation.RestController;\n@RestController\npublic class GreetingController {\n    record Greeting(String message) {}\n    @GetMapping(\"/greeting\")\n    public Greeting greeting() { return new Greeting(\"Ready to learn\"); }\n}",
+      "explanation": "Add this controller under the generated application package in a Spring Web project. With normal JSON configuration, it returns a message object."
+    },
+    "questions": [
+      [
+        "Controller",
+        "Which annotation marks this REST controller?",
+        "@RestController",
+        "@CssModule",
+        "@SqlRow",
+        "@MainOnly"
+      ],
+      [
+        "Mapping",
+        "Which maps a GET route?",
+        "@GetMapping",
+        "@PostMapping only",
+        "@Column always",
+        "@Style"
+      ],
+      [
+        "Query",
+        "Which binds a query parameter?",
+        "@RequestParam",
+        "@PathVariable only",
+        "@Service",
+        "@Repository only"
+      ],
+      [
+        "Path",
+        "Which binds a route variable?",
+        "@PathVariable",
+        "@RequestParam only",
+        "@Bean only",
+        "@Entity only"
+      ],
+      [
+        "Body",
+        "How are return values normally used here?",
+        "Written to the response body",
+        "Only printed in a log",
+        "Always stored in SQL",
+        "Always discarded"
+      ],
+      [
+        "DTO",
+        "Why return a deliberate response type?",
+        "Control the public response data",
+        "Expose every private field",
+        "Bypass validation",
+        "Force a database"
+      ],
+      [
+        "Example",
+        "Which endpoint is defined?",
+        "/greeting",
+        "/students",
+        "/delete",
+        "/compile"
+      ],
+      [
+        "Example",
+        "What message is returned?",
+        "Ready to learn",
+        "A password",
+        "A stack trace",
+        "An SQL query"
+      ],
+      [
+        "Validation",
+        "Does binding input remove all business validation needs?",
+        "No",
+        "Yes",
+        "Only for int",
+        "Only for text"
+      ],
+      [
+        "Package",
+        "Where should the controller be discoverable?",
+        "Under the generated app package",
+        "Only in resources",
+        "Only in a browser",
+        "Only in a build cache"
+      ]
+    ],
+    "slug": "springboot-lesson-2",
+    "subjectId": "springboot",
+    "order": 2
+  },
+  {
+    "title": "Services & Dependency Injection",
+    "summary": "Separate HTTP handling from reusable behavior.",
+    "duration": "15 min",
+    "objectives": [
+      "Define a service",
+      "Use constructor injection",
+      "Keep request state isolated"
+    ],
+    "notes": [
+      "A service contains reusable application behavior. @Service can make it a discoverable Spring component. Keep controllers focused on HTTP concerns.",
+      "Constructor injection states required dependencies. With a single appropriate constructor, Spring can inject a discovered service without manual new in the controller.",
+      "Ordinary components are typically singleton scoped, so do not store changing per-user request data in shared mutable fields without a deliberate design.",
+      "Practice: move greeting construction into a service and inject it into a controller. Test the service separately from HTTP behavior."
+    ],
+    "example": {
+      "title": "Services & Dependency Injection example",
+      "code": "// GreetingService.java, under the app package\n@Service\npublic class GreetingService {\n    public String message() { return \"Ready to learn\"; }\n}\n// Constructor fragment inside a controller:\nprivate final GreetingService service;\npublic GreetingController(GreetingService service) { this.service = service; }",
+      "explanation": "This is a two-file contextual fragment. Add the org.springframework.stereotype.Service import and use the injected service from a mapped controller method."
+    },
+    "questions": [
+      [
+        "Services",
+        "What belongs in a service?",
+        "Reusable application behavior",
+        "Only HTML font sizes",
+        "Only file names",
+        "Only server ports"
+      ],
+      [
+        "Annotation",
+        "Which can register a service component?",
+        "@Service",
+        "@GetMapping only",
+        "@Column only",
+        "@Html"
+      ],
+      [
+        "Injection",
+        "What does constructor injection express?",
+        "Required dependencies",
+        "A database migration",
+        "A CSS rule",
+        "A user password"
+      ],
+      [
+        "Construction",
+        "Should a controller manually create every injected dependency?",
+        "No",
+        "Yes",
+        "Only for singleton objects",
+        "Only for web routes"
+      ],
+      [
+        "Responsibilities",
+        "What should a controller focus on?",
+        "HTTP handling",
+        "Every persistence detail necessarily",
+        "Only CSS",
+        "Only compiling Java"
+      ],
+      [
+        "Scope",
+        "What is a typical default component scope?",
+        "Singleton",
+        "A new object per letter",
+        "Always session-only",
+        "Always prototype"
+      ],
+      [
+        "State",
+        "Should shared components blindly store changing user data in fields?",
+        "No",
+        "Yes",
+        "Only scores",
+        "Only names"
+      ],
+      [
+        "Testing",
+        "Can service behavior be tested separately?",
+        "Yes",
+        "No",
+        "Only with a public server",
+        "Only with SQL"
+      ],
+      [
+        "Example",
+        "Which dependency is held by the controller fragment?",
+        "GreetingService",
+        "A CSS selector",
+        "An HTML input",
+        "A MongoDB collection directly"
+      ],
+      [
+        "Practice",
+        "What should dependency design make clear?",
+        "Who needs which behavior",
+        "Only file colors",
+        "Only UI labels",
+        "Only port numbers"
+      ]
+    ],
+    "slug": "springboot-lesson-3",
+    "subjectId": "springboot",
+    "order": 3
+  },
+  {
+    "title": "Validation, Errors & Status Codes",
+    "summary": "Reject invalid requests with a controlled response.",
+    "duration": "15 min",
+    "objectives": [
+      "Validate ranges and types",
+      "Return suitable client errors",
+      "Avoid leaking internals"
+    ],
+    "notes": [
+      "Validate boundary values and required fields. Typed binding is useful but does not establish all domain rules, such as a score being within 0 through 100.",
+      "Use explicit error handling such as ResponseStatusException for simple cases or a deliberate exception handler for an API-wide response shape.",
+      "Bean validation can use constraints with @Valid when the appropriate validation dependency and configuration are present. Do not assume an annotation alone installs its provider.",
+      "Practice: make a score endpoint reject -1 and 101, accept 0 and 100, and return a generic message rather than a stack trace for unexpected errors."
+    ],
+    "example": {
+      "title": "Validation, Errors & Status Codes example",
+      "code": "// Fragment inside a controller; add the listed framework imports.\n// org.springframework.http.HttpStatus\n// org.springframework.web.server.ResponseStatusException\npublic String validateScore(int score) {\n    if (score < 0 || score > 100) {\n        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, \"Score must be 0 to 100\");\n    }\n    return \"Accepted\";\n}",
+      "explanation": "This validation helper must be called by your mapped endpoint. It does not define a URL on its own."
+    },
+    "questions": [
+      [
+        "Ranges",
+        "What range does the helper permit?",
+        "0 through 100",
+        "Only 1 through 99",
+        "All integers",
+        "Only 80"
+      ],
+      [
+        "Boundary",
+        "Which is rejected?",
+        "-1",
+        "0",
+        "80",
+        "100"
+      ],
+      [
+        "Boundary",
+        "Which upper boundary is accepted?",
+        "100",
+        "101",
+        "200",
+        "Integer maximum"
+      ],
+      [
+        "Status",
+        "Which status is used for invalid score input?",
+        "BAD_REQUEST",
+        "OK always",
+        "CREATED",
+        "NO_CONTENT"
+      ],
+      [
+        "Mapping",
+        "Does this helper define a URL by itself?",
+        "No",
+        "Yes",
+        "Only because it is public",
+        "Only because it returns String"
+      ],
+      [
+        "Validation",
+        "Does an int parameter prove the score range is valid?",
+        "No",
+        "Yes",
+        "Only for zero",
+        "Only for GET"
+      ],
+      [
+        "Provider",
+        "Does adding @Valid alone install all validation support?",
+        "No",
+        "Yes",
+        "Only on a controller",
+        "Only in Java 17"
+      ],
+      [
+        "Consistency",
+        "What can a shared exception handler provide?",
+        "A deliberate API error shape",
+        "Only a CSS style",
+        "Only an SQL index",
+        "Only package names"
+      ],
+      [
+        "Privacy",
+        "Should raw internal failures be exposed to clients?",
+        "No",
+        "Yes",
+        "Only in JSON",
+        "Only for POST"
+      ],
+      [
+        "Practice",
+        "What values should the range exercise test?",
+        "Invalid and valid boundaries",
+        "Only 84",
+        "Only a filename",
+        "Only a successful request"
+      ]
+    ],
+    "slug": "springboot-lesson-4",
+    "subjectId": "springboot",
+    "order": 4
+  },
+  {
+    "title": "Persistence Boundaries & Testing",
+    "summary": "Keep data access and tests intentional.",
+    "duration": "15 min",
+    "objectives": [
+      "Separate repositories and services",
+      "Recognize test scopes",
+      "Use safe environment configuration"
+    ],
+    "notes": [
+      "A repository abstracts data access. Choose the persistence technology deliberately and configure its connection outside the controller; adding Spring Boot does not create a production database automatically.",
+      "Unit tests can check a small service without loading the full application context. Framework integration tests check behavior with configured Spring components; their scope and dependencies differ.",
+      "Use separate test data and configuration. A successful local request is not a complete security or deployment review. Check authentication, authorization, errors, and configuration for real use.",
+      "Practice: test a small greeting service result, then add an HTTP-level test in your generated project. Keep test writes away from real records."
+    ],
+    "example": {
+      "title": "Persistence Boundaries & Testing example",
+      "code": "// JUnit test fragment for the GreetingService from module 3.\nimport org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nclass GreetingServiceTest {\n    @Test void returnsMessage() {\n        assertEquals(\"Ready to learn\", new GreetingService().message());\n    }\n}",
+      "explanation": "Place this test in the matching test package with JUnit support. This unit test does not require starting an HTTP server."
+    },
+    "questions": [
+      [
+        "Repository",
+        "What does a repository abstract?",
+        "Data access",
+        "Only CSS",
+        "Only a browser route",
+        "Only source comments"
+      ],
+      [
+        "Creation",
+        "Does Spring Boot automatically create a production database?",
+        "No",
+        "Yes",
+        "Only with a controller",
+        "Only with JSON"
+      ],
+      [
+        "Boundaries",
+        "Where should database configuration live?",
+        "Deliberate external configuration",
+        "Hardcoded in every route",
+        "Only in a CSS class",
+        "Only in a response body"
+      ],
+      [
+        "Unit tests",
+        "Can a small service test avoid a full app context?",
+        "Yes",
+        "No",
+        "Only with a public server",
+        "Only with SQL"
+      ],
+      [
+        "Integration",
+        "What do framework integration tests involve?",
+        "Configured components and their interactions",
+        "Only checking a filename",
+        "Only reading a comment",
+        "Only console colors"
+      ],
+      [
+        "Isolation",
+        "What data should tests use?",
+        "Separate sample data",
+        "Live private records",
+        "Unreviewed production payments",
+        "Real account passwords"
+      ],
+      [
+        "Example",
+        "Which result is checked?",
+        "Ready to learn",
+        "A password",
+        "An SQL statement",
+        "A port number"
+      ],
+      [
+        "Server",
+        "Does this unit test need an HTTP listener?",
+        "No",
+        "Yes",
+        "Only because it uses JUnit",
+        "Only because the class is Java"
+      ],
+      [
+        "Production",
+        "Is one local success a complete deployment review?",
+        "No",
+        "Yes",
+        "Only for JSON",
+        "Only for GET"
+      ],
+      [
+        "Practice",
+        "What should be added after a service unit test?",
+        "An appropriate HTTP-level test",
+        "Only an image",
+        "Only a new font",
+        "Only a renamed class"
+      ]
+    ],
+    "slug": "springboot-lesson-5",
+    "subjectId": "springboot",
+    "order": 5
+  }
+]

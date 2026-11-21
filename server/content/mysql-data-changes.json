@@ -1,0 +1,239 @@
+{
+  "slug": "mysql-data-changes",
+  "title": "Insert, Update & Delete",
+  "duration": "22 min",
+  "summary": "Add and change selected records while understanding transaction boundaries.",
+  "objectives": [
+    "Insert named column values",
+    "Use targeted UPDATE and DELETE",
+    "Distinguish commit, rollback, and autocommit"
+  ],
+  "notes": [
+    "INSERT INTO table_name (column1,column2) VALUES (...) adds rows. Naming the target columns makes the value order explicit. Supply one value per named column.",
+    "UPDATE table_name SET column=value WHERE condition changes matching rows. Without WHERE, an UPDATE can change every row in the table. Preview the intended records using a SELECT with the same condition.",
+    "DELETE FROM table_name WHERE condition removes matching rows. DELETE without WHERE can remove all rows. DELETE removes data rows, while DROP TABLE removes the table definition and its data.",
+    "The exercises use WHERE item_id = ... with a known primary key so the intended row is clear. Confirm the selected database, table, and condition before modifying anything.",
+    "For transactional tables such as InnoDB, START TRANSACTION groups changes until COMMIT makes them permanent or ROLLBACK cancels uncommitted changes. Do not assume every storage engine is transactional.",
+    "MySQL commonly uses autocommit by default: a successful standalone data-changing statement is committed automatically unless you start an appropriate transaction. ROLLBACK cannot undo an already committed change.",
+    "Many table-definition operations can cause implicit commits. Do not assume that DROP TABLE or ordinary CREATE TABLE will be undone with a later ROLLBACK. Keep DDL separate from beginner transaction exercises.",
+    "Practice: create the sample temporary item table, insert three rows, change only item 2 to quantity 4, delete only item 3, and SELECT the remaining rows. Use a separate disposable InnoDB table for a commit/rollback exercise."
+  ],
+  "example": {
+    "title": "Insert, Update & Delete worked example",
+    "code": "CREATE TEMPORARY TABLE mysql_items (\n  item_id INT PRIMARY KEY,\n  item_name VARCHAR(50) NOT NULL,\n  quantity INT NOT NULL\n);\nINSERT INTO mysql_items (item_id,item_name,quantity)\nVALUES (1,'Notebook',2),(2,'Pen',3),(3,'Folder',1);\nUPDATE mysql_items SET quantity=4 WHERE item_id=2;\nDELETE FROM mysql_items WHERE item_id=3;\nSELECT item_name,quantity FROM mysql_items ORDER BY item_id;\n",
+    "explanation": "Run these statements in a disposable MySQL practice session. Expected result values:\nNotebook | 2\nPen | 4\nNumeric display scale can depend on the client."
+  },
+  "expectedOutput": "Notebook | 2\nPen | 4\n",
+  "questions": [
+    [
+      "INSERT",
+      "Which statement adds rows?",
+      "INSERT INTO",
+      "UPDATE only",
+      "DROP TABLE",
+      "DESCRIBE"
+    ],
+    [
+      "Columns",
+      "Why name columns in INSERT?",
+      "To make value mapping explicit",
+      "To remove type rules",
+      "To sort automatically",
+      "To delete all rows"
+    ],
+    [
+      "Values",
+      "How many values are needed per inserted row here?",
+      "One per named target column",
+      "Always one regardless of columns",
+      "Always ten",
+      "No values"
+    ],
+    [
+      "UPDATE",
+      "Which statement changes existing values?",
+      "UPDATE",
+      "INSERT only",
+      "SELECT only",
+      "DESCRIBE"
+    ],
+    [
+      "SET",
+      "Which clause specifies new values in UPDATE?",
+      "SET",
+      "ORDER BY",
+      "HAVING",
+      "GROUP BY"
+    ],
+    [
+      "WHERE",
+      "What does WHERE do in a targeted UPDATE?",
+      "Restricts which rows change",
+      "Only chooses a datatype",
+      "Only renames a database",
+      "Only prints a result"
+    ],
+    [
+      "Safety",
+      "What can UPDATE without WHERE do?",
+      "Change every row",
+      "Always change zero rows",
+      "Always change exactly one row",
+      "Create a new table only"
+    ],
+    [
+      "Preview",
+      "How can you preview intended target rows?",
+      "SELECT with the same condition",
+      "Only change a filename",
+      "Only use COMMIT",
+      "Only close the client"
+    ],
+    [
+      "DELETE",
+      "Which removes matching rows?",
+      "DELETE FROM ... WHERE ...",
+      "DESCRIBE",
+      "SHOW TABLES",
+      "CREATE DATABASE"
+    ],
+    [
+      "Safety",
+      "What can DELETE without WHERE do?",
+      "Remove all rows",
+      "Always remove exactly one row",
+      "Never remove data",
+      "Only remove a column name"
+    ],
+    [
+      "DROP",
+      "What does DROP TABLE remove?",
+      "The table definition and its data",
+      "Only a matching row",
+      "Only a query alias",
+      "Only a result sort"
+    ],
+    [
+      "Keys",
+      "Which condition targets the sample row with ID 2?",
+      "WHERE item_id=2",
+      "WHERE quantity>0",
+      "No WHERE",
+      "WHERE item_id<>2"
+    ],
+    [
+      "Transactions",
+      "Which begins a transaction explicitly?",
+      "START TRANSACTION",
+      "PRINT TRANSACTION",
+      "SHOW COMMIT",
+      "DESCRIBE TRANSACTION"
+    ],
+    [
+      "Commit",
+      "What does COMMIT do for transactional changes?",
+      "Makes the transaction's changes permanent",
+      "Always deletes the table",
+      "Always cancels changes",
+      "Only sorts rows"
+    ],
+    [
+      "Rollback",
+      "What does ROLLBACK cancel?",
+      "Uncommitted transactional changes",
+      "Every committed change ever",
+      "Every DDL operation always",
+      "Only SELECT output"
+    ],
+    [
+      "Engines",
+      "Which engine supports transactions in this discussion?",
+      "InnoDB",
+      "Every possible engine always",
+      "A client text editor",
+      "A filename"
+    ],
+    [
+      "Autocommit",
+      "What commonly happens to a successful standalone change with autocommit enabled?",
+      "It is committed automatically",
+      "It is always rolled back",
+      "It is never saved",
+      "It becomes a SELECT"
+    ],
+    [
+      "Limits",
+      "Can ROLLBACK undo an already committed change?",
+      "No",
+      "Yes always",
+      "Only for three rows",
+      "Only for numeric columns"
+    ],
+    [
+      "DDL",
+      "Should you assume ordinary table-definition operations can always be rolled back?",
+      "No",
+      "Yes always",
+      "Only if names are short",
+      "Only in Workbench"
+    ],
+    [
+      "Example",
+      "What quantity is assigned to item 2?",
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    [
+      "Example",
+      "Which sample item is deleted?",
+      "Folder",
+      "Notebook",
+      "Pen",
+      "Every item"
+    ],
+    [
+      "Example",
+      "How many rows remain after the sample changes?",
+      "Two",
+      "Three",
+      "One",
+      "Zero"
+    ],
+    [
+      "Example",
+      "What is Notebook's remaining quantity?",
+      "2",
+      "4",
+      "3",
+      "0"
+    ],
+    [
+      "Verification",
+      "What should be confirmed before a real change?",
+      "Database, table, and row condition",
+      "Only client window color",
+      "Only keyboard brand",
+      "Only screen size"
+    ],
+    [
+      "Practice",
+      "Where should modification exercises run?",
+      "Disposable practice data",
+      "A production student table without review",
+      "An unknown database",
+      "Private payment records"
+    ]
+  ],
+  "expectedRows": [
+    [
+      "Notebook",
+      2
+    ],
+    [
+      "Pen",
+      4
+    ]
+  ]
+}

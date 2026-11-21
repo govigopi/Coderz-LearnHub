@@ -1,0 +1,233 @@
+{
+  "slug": "c-loops-and-repetition",
+  "title": "Loops & Repetition",
+  "duration": "22 min",
+  "summary": "Repeat work with for, while, and do/while loops.",
+  "objectives": [
+    "Trace loop initialization, tests, and updates",
+    "Use break and continue appropriately",
+    "Avoid off-by-one errors and unintended infinite loops"
+  ],
+  "notes": [
+    "A for loop groups initialization, condition, and update: for (int i = 0; i < 3; i++). It runs for i values 0, 1, and 2. The condition is checked before each iteration.",
+    "A while loop checks its condition before running the body, so it may run zero times. Update the state used by the condition when necessary to make progress.",
+    "A do/while loop runs its body before checking the condition, so it runs at least once. Its closing while (condition); includes a semicolon.",
+    "i++ increments a counter by one. Use simple updates in their own statement or loop-update clause; do not combine multiple unsequenced changes to one variable in a single expression.",
+    "break exits the nearest enclosing loop. continue skips the remaining body of the current iteration; in a for loop, control then reaches the update before the next test.",
+    "Accumulators combine results: initialize total to 0 before adding values. Keep the initialization outside the loop if you want to retain the running total.",
+    "Nested loops repeat an inner loop for each outer iteration. Bounds such as i < 3 versus i <= 3 affect the count; trace values to catch off-by-one mistakes.",
+    "Practice: sum integers 1 through 5 using a for loop, then write a while version. Expected total: 15. Write another loop that skips the value 3 and prints the others."
+  ],
+  "example": {
+    "title": "Add integers from 1 through 5",
+    "code": "#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "explanation": "The loop adds 1 + 2 + 3 + 4 + 5, so the output is 15."
+  },
+  "expectedOutput": "15\n",
+  "questions": [
+    [
+      "for",
+      "Which parts does a typical for header group?",
+      "Initialization, condition, and update",
+      "Only output and input",
+      "Only return values",
+      "Only filenames"
+    ],
+    [
+      "Iterations",
+      "How often does for (int i=0; i<3; i++) run its body?",
+      "3 times",
+      "2 times",
+      "4 times",
+      "Forever"
+    ],
+    [
+      "Values",
+      "Which values occur for i in for (int i=0; i<3; i++)?",
+      "0, 1, 2",
+      "1, 2, 3",
+      "0, 1, 2, 3",
+      "Only 3"
+    ],
+    [
+      "while",
+      "When is a while condition tested?",
+      "Before each body execution",
+      "Only after main returns",
+      "Only after the first body always",
+      "Only when printing"
+    ],
+    [
+      "while",
+      "Can a while loop body run zero times?",
+      "Yes",
+      "No, never",
+      "Only with printf",
+      "Only with a header"
+    ],
+    [
+      "do/while",
+      "What is guaranteed about a do/while body?",
+      "It runs at least once",
+      "It never runs",
+      "It runs exactly twice",
+      "It ignores every condition"
+    ],
+    [
+      "do/while",
+      "What follows the closing condition of a do/while?",
+      "A semicolon",
+      "Only a colon",
+      "A required comma",
+      "A file extension"
+    ],
+    [
+      "Updates",
+      "What does i++; do when the increment is representable?",
+      "Increments i by one",
+      "Always doubles i",
+      "Sets i to zero",
+      "Prints i"
+    ],
+    [
+      "Accumulator",
+      "What is a sensible initial value for an integer sum?",
+      "0",
+      "An uninitialized local value",
+      "A random pointer",
+      "A filename"
+    ],
+    [
+      "Accumulator",
+      "Where is total initialized for a running sum?",
+      "Before the loop",
+      "To zero inside every iteration only",
+      "Only after printing",
+      "Only inside a comment"
+    ],
+    [
+      "Updates",
+      "What does total += i; mean here?",
+      "Add i to total and store it",
+      "Compare total with i",
+      "Print both values",
+      "Assign zero to i"
+    ],
+    [
+      "break",
+      "What does break do in a loop?",
+      "Exits the nearest enclosing loop",
+      "Skips only the next character",
+      "Restarts main",
+      "Always exits all nested loops"
+    ],
+    [
+      "continue",
+      "What does continue do?",
+      "Skips the remaining body for this iteration",
+      "Always exits the loop",
+      "Restarts the program",
+      "Deletes the counter"
+    ],
+    [
+      "for update",
+      "After continue in a for body, what normally occurs before the next test?",
+      "The for update expression",
+      "A mandatory return",
+      "Program compilation",
+      "A new function definition"
+    ],
+    [
+      "Bounds",
+      "How often does for (int i=0; i<=3; i++) run?",
+      "4 times",
+      "3 times",
+      "2 times",
+      "0 times"
+    ],
+    [
+      "Infinite loops",
+      "What can cause an unintended infinite while loop?",
+      "Its true condition never changes or becomes false",
+      "A correctly updated bound always",
+      "A return from main before the loop",
+      "A false condition at the start"
+    ],
+    [
+      "Tracing",
+      "How can you check an off-by-one error?",
+      "List the counter values and test the bounds",
+      "Only change the source filename",
+      "Only add a comment",
+      "Only print the app icon"
+    ],
+    [
+      "Nested loops",
+      "An outer loop runs 3 times and its inner loop runs 2 times each time. How many inner iterations occur?",
+      "6",
+      "5",
+      "3",
+      "2"
+    ],
+    [
+      "Example",
+      "What is the output of the following C code?\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n```",
+      "15",
+      "10",
+      "5",
+      "0"
+    ],
+    [
+      "Example",
+      "Which values are added to total in the following C code?\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n```",
+      "1 through 5 inclusive",
+      "0 through 4 only",
+      "Only 5",
+      "1 through 6 inclusive"
+    ],
+    [
+      "Skipping",
+      "Which statement can skip printing value 3 but keep later iterations?",
+      "continue when the counter is 3",
+      "return from main at 3",
+      "break at 3",
+      "Set the counter to zero at 3"
+    ],
+    [
+      "Stopping",
+      "Which statement can stop a loop early?",
+      "break",
+      "A comment only",
+      "A header include",
+      "A filename"
+    ],
+    [
+      "Conditions",
+      "If a for condition is false before the first iteration, what happens?",
+      "The body is skipped",
+      "The body always runs once",
+      "The program must print zero",
+      "The body runs forever"
+    ],
+    [
+      "Safety",
+      "Which counter-update style is easiest to reason about?",
+      "A simple update in its own statement or loop clause",
+      "Several unsequenced changes in one expression",
+      "Reading an uninitialized counter",
+      "Removing every bound"
+    ],
+    [
+      "Verification",
+      "What should you verify in a loop?",
+      "Initial value, condition, update, and output",
+      "Only indentation color",
+      "Only the compiler logo",
+      "Only the source filename"
+    ]
+  ],
+  "questionExplanations": {
+    "What is the output of the following C code?\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n```": "total starts at 0. The loop runs with i equal to 1, 2, 3, 4, and 5, adding each value to total. The running totals are 1, 3, 6, 10, and 15. printf then displays 15 followed by a newline.",
+    "Which values are added to total in the following C code?\n\n```c\n#include <stdio.h>\n\nint main(void) {\n    int total = 0;\n    for (int i = 1; i <= 5; i++) {\n        total += i;\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n```": "The loop starts at i = 1 and continues while i <= 5. It adds 1, 2, 3, 4, and 5 to total, including both endpoints."
+  }
+}
