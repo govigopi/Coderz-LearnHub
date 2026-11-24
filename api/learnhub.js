@@ -2,11 +2,17 @@ const { waitUntil } = require("@vercel/functions");
 const { initializeDatabase } = require("../server/database");
 
 process.env.BUILTIN_CONTENT ||= "files";
-const hostname = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-if (hostname) {
-  process.env.CLIENT_ORIGIN ||= `https://${hostname}`;
-  process.env.PUBLIC_APP_URL ||= `https://${hostname}/`;
-}
+const vercelHosts = [
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  process.env.VERCEL_URL,
+  process.env.VERCEL_BRANCH_URL,
+].filter(Boolean);
+const allowedOrigins = [
+  ...(process.env.CLIENT_ORIGIN || "").split(",").map(origin => origin.trim()).filter(Boolean),
+  ...vercelHosts.map(host => `https://${host}`),
+];
+if (allowedOrigins.length) process.env.CLIENT_ORIGIN = [...new Set(allowedOrigins)].join(",");
+if (vercelHosts.length) process.env.PUBLIC_APP_URL ||= `https://${vercelHosts[0]}/`;
 
 const app = require("../server/app");
 app.locals.waitUntil = waitUntil;

@@ -109,7 +109,7 @@ router.post("/setup",authLimit,asyncRoute(async(req,res)=>{
   if(await User.exists({role:"admin",studentId:{$ne:"development-preview-admin"}}))throw failure("The administrator account has already been set up.",409);
   const supplied=typeof req.body?.setupCode==="string"?req.body.setupCode.trim():"";
   const expected=setupCode();
-  if(!crypto.timingSafeEqual(crypto.createHash("sha256").update(supplied).digest(),crypto.createHash("sha256").update(expected).digest()))throw failure("Enter the local administrator setup code.",403);
+  if(!crypto.timingSafeEqual(crypto.createHash("sha256").update(supplied).digest(),crypto.createHash("sha256").update(expected).digest()))throw failure("Enter the administrator setup code.",403);
   const {email,password}=credentials(req.body);const name=typeof req.body.name==="string"?req.body.name.trim():"";
   if(!name || name.length>80)throw failure("Enter a name up to 80 characters.");
   try{const user=await User.create({name,email,passwordHash:await hashPassword(password),role:"admin",studentId:"admin-"+crypto.randomUUID(),bootstrapAdmin:true});res.status(201).json(await createSession(res,user));}
