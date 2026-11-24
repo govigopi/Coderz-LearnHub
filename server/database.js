@@ -9,7 +9,9 @@ async function initializeDatabase(uri, options) {
     "SubmissionFile", "LessonActivity",
   ];
   await Promise.all(indexedModels.map(name => models[name].init()));
-  await require("./enrollment").seedEnrollmentExample();
+  const enrollment = require("./enrollment");
+  await enrollment.seedEnrollmentExample();
+  await enrollment.seedBuiltInEnrollmentCourses();
 }
 
 module.exports = { initializeDatabase };

@@ -63,6 +63,49 @@ async function seedEnrollmentExample(){
   try{await EnrollmentCourse.updateOne({seedKey},{$setOnInsert:{name:"Certification in Advanced Python Programming",nameKey:nameKey("Certification in Advanced Python Programming"),description:"C, C++, and Python. Customize the subjects and modules for your academy.",subjectIds:["c","cpp","python"],moduleRules:[],archived:false}},{upsert:true,runValidators:true});}catch(error){if(error.code!==11000)throw error;}
 }
 
+async function seedBuiltInEnrollmentCourses() {
+  const available = new Set(await moduleContent.distinct("subjectId"));
+  const subjects = Object.values(require("./subjects")).map(subject => ({
+    seedKey: `builtin-subject-${subject.id}`,
+    name: subject.title,
+    description: subject.description,
+    subjectIds: [subject.id],
+  }));
+  const tracks = require("./course-groups").filter(group => group.id !== "core").map(group => ({
+    seedKey: `builtin-track-${group.id}`,
+    name: group.title,
+    description: group.description,
+    subjectIds: group.subjectIds,
+  }));
+  const courses = [...subjects, ...tracks].filter(course => course.subjectIds.every(id => available.has(id)));
+  const keys = courses.map(course => course.seedKey);
+  const names = courses.map(course => nameKey(course.name));
+  const existing = await EnrollmentCourse.find({
+    $or: [{ seedKey: { $in: keys } }, { nameKey: { $in: names } }],
+  }).select("seedKey nameKey").lean();
+
+  for (const course of courses) {
+    if (existing.some(saved => saved.seedKey === course.seedKey)) continue;
+    const normalizedName = nameKey(course.name);
+    const matching = existing.find(saved => saved.nameKey === normalizedName);
+    try {
+      if (matching) {
+        if (!matching.seedKey) {
+          await EnrollmentCourse.updateOne({ _id: matching._id, seedKey: { $exists: false } },
+            { $set: { seedKey: course.seedKey } }, { timestamps: false });
+        }
+      } else {
+        await EnrollmentCourse.updateOne({ seedKey: course.seedKey }, {
+          $setOnInsert: { ...course, nameKey: normalizedName, moduleRules: [], archived: false },
+        }, { upsert: true, runValidators: true });
+      }
+    } catch (error) {
+      // Another instance or admin may have created the course after the catalog read.
+      if (error.code !== 11000) throw error;
+    }
+  }
+}
+
 async function listStudents(days=7){
   const users=await User.find({role:"student"}).sort({createdAt:-1}).limit(200).lean();
   const ids=users.map(u=>u.studentId);
@@ -72,4 +115,4 @@ async function listStudents(days=7){
   ]);
   return users.map(u=>{const memberships=batches.filter(b=>b.studentIds.some(id=>String(id)===String(u._id)));const effectiveCourseIds=[...new Set([...(u.courseIds||[]).map(String),...memberships.flatMap(b=>b.courseIds.map(String))])];const info=stats.find(s=>s._id===u.studentId),pr=practice.find(s=>s._id===u.studentId);const dates=[u.lastActiveAt,u.lastLoginAt,info?.lastActivity,pr?.lastPractice].filter(Boolean).map(d=>new Date(d).getTime());const last=dates.length?new Date(Math.max(...dates)):null;const inactiveDays=Math.max(0,Math.floor((Date.now()-new Date(last || u.createdAt).getTime())/86400000));return{id:String(u._id),name:u.name,email:u.email.endsWith("@students.coderz.invalid")?null:u.email,rollNo:u.rollNo || "",whatsappNumber:u.whatsappNumber || "",whatsappOptIn:u.whatsappOptIn===true,courseIds:(u.courseIds || []).map(String),batchNames:memberships.map(b=>b.name),effectiveCourseIds,courseNames:courses.filter(c=>effectiveCourseIds.includes(String(c._id))).map(c=>c.name+(c.archived?" (archived)":c.needsMapping?" (needs subject mapping)":"")),attempts:info?.attempts||0,passedModules:info?.passedModules.filter(Boolean).length||0,practiceDays:pr?.completed||0,lastActivity:last,inactiveDays,inactive:inactiveDays>=days,enrolled:Boolean(u.rollNo)};});
 }
-module.exports={normalizeRoll,normalizeDob,normalizePhone,validateCourse,saveStudent,seedEnrollmentExample,listStudents,nameKey};
+module.exports={normalizeRoll,normalizeDob,normalizePhone,validateCourse,saveStudent,seedEnrollmentExample,seedBuiltInEnrollmentCourses,listStudents,nameKey};
