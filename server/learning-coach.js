@@ -1,6 +1,7 @@
+const moduleContent = require("./module-content");
 ﻿const express = require("express");
 const { createHash } = require("node:crypto");
-const { Module, Attempt, PracticeSession } = require("./models");
+const { Attempt, PracticeSession } = require("./models");
 const subjects = require("./subjects");
 const router = express.Router();
 const TIME_ZONE = "Asia/Kolkata";
@@ -78,7 +79,7 @@ function buildContext(modules, attempts, practices, permitted) {
 }
 async function loadContext(studentId, req) {
   const [modules, attempts, practices] = await Promise.all([
-    Module.find(req.moduleFilter).sort({ subjectId: 1, order: 1 }).lean(),
+    moduleContent.find(req.moduleFilter).sort({ subjectId: 1, order: 1 }).lean(),
     Attempt.find({ studentId, status: "submitted" }).lean(),
     PracticeSession.find({ studentId }).lean(),
   ]);
@@ -133,7 +134,7 @@ function selectedSubject(req) {
 async function canViewSession(req,session){
   const ids=[...new Set(session.questionSnapshots.map(q=>String(q.moduleId)))];
   if(!ids.length)return true;
-  return await Module.countDocuments({...req.moduleFilter,_id:{$in:ids}})===ids.length;
+  return await moduleContent.countDocuments({...req.moduleFilter,_id:{$in:ids}})===ids.length;
 }
 router.get("/learning-plan", route(async (req, res) => {
   const subjectId = selectedSubject(req);

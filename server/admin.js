@@ -1,3 +1,4 @@
+const moduleContent = require("./module-content");
 ﻿const express=require("express");
 const {CourseDraft,GeneratedCourse,Module,User,Attempt}=require("./models");
 const {requireAdmin}=require("./auth");
@@ -28,7 +29,7 @@ async function publishDraft(id,user,version,catalog,insertModules=docs=>Module.i
   try{
     await GeneratedCourse.create({subjectId:publicationId,sourceDraftId:draft._id,title:content.title,description:content.description,badge:content.badge,groupId:draft.groupId,targetSubjectId:draft.targetSubjectId || undefined,state:"pending",createdBy:user._id});
     let offset=0;
-    if(draft.targetSubjectId){const last=await Module.findOne({subjectId}).sort({order:-1}).lean();offset=last?.order || 0;}
+    if(draft.targetSubjectId){const last=await moduleContent.findOne({subjectId}).sort({order:-1}).lean();offset=last?.order || 0;}
     await insertModules(content.modules.map((m,index)=>({subjectId,generatedCourseId:publicationId,slug:publicationId+"-lesson-"+(index+1),order:offset+index+1,title:m.title,summary:m.summary,duration:m.duration,objectives:m.objectives,notes:[...m.notes,"Practice: "+m.practiceTask],example:m.example,questions:m.questions})));
     // Only this final metadata flip makes all inserted modules visible to learners.
     await GeneratedCourse.updateOne({subjectId:publicationId,state:"pending"},{$set:{state:"published"}});
@@ -60,7 +61,7 @@ router.get("/overview",route(async(req,res)=>{
 router.get("/courses",route(async(req,res)=>res.json({subjects:Object.values(req.catalog),groups:[...req.courseGroups,{id:"generated",title:"New Courses",subjectIds:[]}].filter((g,i,all)=>all.findIndex(x=>x.id===g.id)===i)})));
 router.get("/courses/:subjectId",route(async(req,res)=>{
   if(!Object.hasOwn(req.catalog,req.params.subjectId))throw fail("Subject not found.",404);
-  const modules=await Module.find({...req.moduleFilter,subjectId:req.params.subjectId}).sort({order:1}).lean();
+  const modules=await moduleContent.find({...req.moduleFilter,subjectId:req.params.subjectId}).sort({order:1}).lean();
   res.json({subject:req.catalog[req.params.subjectId],modules});
 }));
 router.post("/modules/:moduleId/questions/:questionId",route(async(req,res)=>{
@@ -79,11 +80,12 @@ router.post("/modules/:moduleId/questions/:questionId",route(async(req,res)=>{
   if(!Array.isArray(question.options)||question.options.length!==4||question.options.some(v=>typeof v!=="string"||!v.trim()||v.length>2000))throw fail("Enter four answer choices, each using 1–2000 characters.");
   clean.options=question.options.map(v=>v.trim());clean.correctIndex=question.correctIndex;
   const issues=require("./question-quality").questionIssues(clean);if(issues.length)throw fail(issues.join(". "));
-  const module=await Module.findOne({$and:[req.moduleFilter,{_id:req.params.moduleId}]}).lean();
+  const module=await moduleContent.findOne({$and:[req.moduleFilter,{_id:req.params.moduleId}]}).lean();
   if(!module||!module.questions.some(q=>String(q._id)===req.params.questionId))throw fail("Question not found.",404);
   if(module.questions.some(q=>String(q._id)!==req.params.questionId&&q.prompt.trim().toLowerCase()===clean.prompt.toLowerCase()))throw fail("Another question in this module already uses that prompt.");
   const revision=version===0?{$or:[{__v:0},{__v:{$exists:false}}]}:{__v:version};
   const fields=Object.fromEntries(Object.entries(clean).map(([key,value])=>[`questions.$.${key}`,value]));
+  await moduleContent.ensureStored(module);
   const saved=await Module.findOneAndUpdate({$and:[req.moduleFilter,revision,{_id:module._id,"questions._id":req.params.questionId}]},{$set:fields,$inc:{__v:1}},{new:true,runValidators:true}).lean();
   if(!saved)throw fail("This module changed in another tab. Reload the subject and try again.",409);
   // Existing assessment and practice snapshots intentionally retain their original content and grades.
@@ -93,7 +95,7 @@ router.get("/students",route(async(req,res)=>res.json(await require("./enrollmen
 router.get("/students/:userId",route(async(req,res)=>{
   const user=await User.findOne({_id:req.params.userId,role:"student"}).lean();if(!user)throw fail("Student not found.",404);
   const attempts=await Attempt.find({studentId:user.studentId,status:"submitted"}).sort({submittedAt:-1}).limit(200).select("moduleId score passed submittedAt").lean();
-  const modules=await Module.find({_id:{$in:attempts.map(a=>a.moduleId)},...req.moduleFilter}).select("title subjectId").lean();
+  const modules=await moduleContent.find({_id:{$in:attempts.map(a=>a.moduleId)},...req.moduleFilter}).select("title subjectId").lean();
   const practical=await require("./models").Submission.find({studentId:user.studentId}).sort({updatedAt:-1}).lean();
   const assignedWork=await require("./models").Assignment.find({_id:{$in:practical.map(s=>s.assignmentId)}}).select("title maxScore kind").lean();
   res.json({name:user.name,email:user.email,attempts:attempts.map(a=>({...a,moduleTitle:modules.find(m=>String(m._id)===String(a.moduleId))?.title || "Previous module"})),coursework:practical.map(s=>{const a=assignedWork.find(a=>String(a._id)===String(s.assignmentId)),r=s.revisions.at(-1);return{id:String(s._id),title:a?.title||"Previous assignment",kind:a?.kind,status:s.status,maxScore:a?.maxScore,score:r?.score,feedback:r?.feedback,submittedAt:r?.submittedAt,revisions:s.revisions.length};})});

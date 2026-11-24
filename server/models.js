@@ -166,7 +166,7 @@ const lessonActivitySchema=new mongoose.Schema({studentId:{type:String,required:
 lessonActivitySchema.index({studentId:1,moduleId:1},{unique:true});
 
 const certificateSchema=new mongoose.Schema({
- studentId:{type:String,required:true},courseId:{type:mongoose.Schema.Types.ObjectId,required:true},certificateId:{type:String,required:true},studentName:{type:String,required:true},rollNo:String,courseTitle:{type:String,required:true},subjects:[{_id:false,subjectId:String,title:String,moduleIds:[mongoose.Schema.Types.ObjectId]}],moduleCount:{type:Number,required:true},completedAt:{type:Date,required:true},issuedAt:{type:Date,required:true},templateVersion:{type:String,default:'clh-v1'},signerName:{type:String,default:'Govindarajan J'},signerRole:{type:String,default:'Head of Institution'}
+ studentId:{type:String,required:true},courseId:{type:mongoose.Schema.Types.ObjectId,required:true},certificateId:{type:String,required:true},studentName:{type:String,required:true},rollNo:String,courseTitle:{type:String,required:true},subjects:[{_id:false,subjectId:String,title:String,moduleIds:[mongoose.Schema.Types.ObjectId]}],moduleCount:{type:Number,required:true},completedAt:{type:Date,required:true},issuedAt:{type:Date,required:true},templateVersion:{type:String,default:'clh-v1'},signerName:{type:String,default:'Govindarajan J'},signerRole:{type:String,default:'Founder and Lead Trainer'}
 },{autoCreate:false,autoIndex:false});
 certificateSchema.index({studentId:1,courseId:1},{unique:true});
 certificateSchema.index({certificateId:1},{unique:true});

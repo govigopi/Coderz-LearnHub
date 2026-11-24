@@ -1,5 +1,6 @@
+const moduleContent = require("./module-content");
 ﻿const crypto = require("node:crypto");
-const {User, EnrollmentCourse, Module, Attempt, PracticeSession} = require("./models");
+const {User, EnrollmentCourse, Attempt, PracticeSession} = require("./models");
 const {hashPassword,encrypt,decrypt}=require("./auth");
 const fail=(message,status=400)=>Object.assign(new Error(message),{status});
 const nameKey=value=>value.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
@@ -24,7 +25,7 @@ async function validateCourse(body,catalog,moduleFilter){
   for(const rule of rules){
     if(!rule || !body.subjectIds.includes(rule.subjectId)||seen.has(rule.subjectId)||!Array.isArray(rule.moduleIds)||!rule.moduleIds.length||rule.moduleIds.length>100||rule.moduleIds.some(id=>typeof id!=="string"||!/^[a-f0-9]{24}$/i.test(id))||new Set(rule.moduleIds).size!==rule.moduleIds.length)throw fail("Choose at least one valid module for each customized subject.");
     seen.add(rule.subjectId);
-    const count=await Module.countDocuments({...moduleFilter,subjectId:rule.subjectId,_id:{$in:rule.moduleIds}});
+    const count=await moduleContent.countDocuments({...moduleFilter,subjectId:rule.subjectId,_id:{$in:rule.moduleIds}});
     if(count!==rule.moduleIds.length)throw fail("A selected module does not belong to this subject or is not published.");
     moduleRules.push({subjectId:rule.subjectId,moduleIds:rule.moduleIds});
   }

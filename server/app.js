@@ -1,7 +1,8 @@
+const moduleContent = require("./module-content");
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const { Attempt, Module } = require("./models");
+const { Attempt } = require("./models");
 const subjects = require("./subjects");
 const courseGroups = require("./course-groups");
 
@@ -79,7 +80,7 @@ app.use("/api/admin", require("./admin").router);
 
 app.get("/api/groups", async (req,res,next)=>{
  try {
-  const available=await Module.distinct("subjectId", req.assignedModuleFilter||req.moduleFilter);
+  const available=await moduleContent.distinct("subjectId", req.assignedModuleFilter||req.moduleFilter);
   res.json(req.courseGroups.map(group=>({...group,subjectIds:group.subjectIds.filter(id=>available.includes(id))})));
  } catch(error){next(error);}
 });
@@ -87,7 +88,7 @@ app.get("/api/groups/:groupId",async(req,res,next)=>{
  try {
   const group=req.courseGroups.find(item=>item.id===req.params.groupId);
   if(!group)return res.status(404).json({message:"Course group not found."});
-  const available=await Module.distinct("subjectId", req.assignedModuleFilter||req.moduleFilter);
+  const available=await moduleContent.distinct("subjectId", req.assignedModuleFilter||req.moduleFilter);
   const ids=group.subjectIds.filter(id=>available.includes(id));
   res.json({...group,subjectIds:ids,subjects:ids.map(id=>req.catalog[id])});
  }catch(error){next(error);}
@@ -95,14 +96,14 @@ app.get("/api/groups/:groupId",async(req,res,next)=>{
 
 app.get("/api/subjects", async (req, res, next) => {
   try {
-    const available = await Module.distinct("subjectId", req.assignedModuleFilter||req.moduleFilter);
+    const available = await moduleContent.distinct("subjectId", req.assignedModuleFilter||req.moduleFilter);
     res.json(Object.values(req.catalog).filter((subject) => available.includes(subject.id)));
   } catch (error) { next(error); }
 });
 
 app.get("/api/subjects/:subjectId", async (req, res, next) => {
   try {
-    const modules = await Module.find({ ...(req.assignedModuleFilter||req.moduleFilter), subjectId: req.params.subjectId }).sort({ order: 1 }).lean();
+    const modules = await moduleContent.find({ ...(req.assignedModuleFilter||req.moduleFilter), subjectId: req.params.subjectId }).sort({ order: 1 }).lean();
     if (!modules.length) return res.status(404).json({ message: "Subject not found." });
 
     const attempts = await Attempt.find({ studentId: req.query.studentId || "demo-student", status: "submitted", moduleId: { $in: modules.map((module) => module._id) } })
@@ -143,10 +144,10 @@ app.get("/api/subjects/:subjectId", async (req, res, next) => {
 
 app.get("/api/modules/:moduleId", async (req, res, next) => {
   try {
-    const module = await Module.findOne({ ...req.moduleFilter, _id: req.params.moduleId }).lean();
+    const module = await moduleContent.findOne({ ...req.moduleFilter, _id: req.params.moduleId }).lean();
     if (!module) return res.status(404).json({ message: "Module not found." });
     const studentId = req.query.studentId || "demo-student";
-    const modules = await Module.find({ ...req.moduleFilter, subjectId: module.subjectId }).sort({ order: 1 }).lean();
+    const modules = await moduleContent.find({ ...req.moduleFilter, subjectId: module.subjectId }).sort({ order: 1 }).lean();
     const attempts = await Attempt.find({ studentId, status: "submitted" }).sort({ createdAt: -1 }).lean();
     if (getModuleStatus(module, modules, attempts, req.moduleLocks).status === "locked") {
       return res.status(403).json({ message: "Pass the previous module before opening this module." });
@@ -180,9 +181,9 @@ app.get("/api/modules/:moduleId", async (req, res, next) => {
 
 app.post("/api/modules/:moduleId/attempts", async (req, res, next) => {
   try {
-    const module = await Module.findOne({ ...req.moduleFilter, _id: req.params.moduleId }).lean();
+    const module = await moduleContent.findOne({ ...req.moduleFilter, _id: req.params.moduleId }).lean();
     if (!module) return res.status(404).json({ message: "Module not found." });
-    const modules = await Module.find({ ...req.moduleFilter, subjectId: module.subjectId }).sort({ order: 1 }).lean();
+    const modules = await moduleContent.find({ ...req.moduleFilter, subjectId: module.subjectId }).sort({ order: 1 }).lean();
 
     const attempts = await Attempt.find({
       studentId: req.body?.studentId || "demo-student",
@@ -223,7 +224,7 @@ app.post("/api/attempts/:attemptId/check", async (req, res, next) => {
   try {
     const attempt = await Attempt.findOne({ _id: req.params.attemptId, studentId: req.body?.studentId || "demo-student" });
     if (!attempt) return res.status(404).json({ message: "Assessment attempt not found." });
-    if (!await Module.exists({ ...req.moduleFilter, _id: attempt.moduleId })) return res.status(403).json({ message: "This module is no longer assigned to your account." });
+    if (!await moduleContent.exists({ ...req.moduleFilter, _id: attempt.moduleId })) return res.status(403).json({ message: "This module is no longer assigned to your account." });
     if (attempt.status !== "in_progress") return res.status(409).json({ message: "This assessment has already been submitted." });
     const { questionId, selectedIndex } = req.body || {};
     const question = attempt.questionSnapshots.find(q => String(q.questionId) === questionId);
@@ -253,7 +254,7 @@ app.post("/api/attempts/:attemptId/submit", async (req, res, next) => {
       studentId: req.body?.studentId || "demo-student",
     });
     if (!attempt) return res.status(404).json({ message: "Assessment attempt not found." });
-    if (!await Module.exists({ ...req.moduleFilter, _id: attempt.moduleId })) return res.status(403).json({ message: "This module is no longer assigned to your account." });
+    if (!await moduleContent.exists({ ...req.moduleFilter, _id: attempt.moduleId })) return res.status(403).json({ message: "This module is no longer assigned to your account." });
     if (attempt.status === "submitted") {
       return res.status(409).json({ message: "This assessment has already been submitted." });
     }

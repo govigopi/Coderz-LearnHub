@@ -1,6 +1,7 @@
+const moduleContent = require("./module-content");
 const express=require('express');
 const mongoose=require('mongoose');
-const {Batch,Assignment,Submission,SubmissionFile,EnrollmentCourse,User,Module,Attempt}=require('./models');
+const {Batch,Assignment,Submission,SubmissionFile,EnrollmentCourse,User,Attempt}=require('./models');
 const {requireAdmin}=require('./auth');
 const router=express.Router();
 const route=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
@@ -24,7 +25,7 @@ async function readyTarget(a,student){
  if(!batch||!batch.courseIds.some(x=>String(x)===String(a.courseId)))throw fail('The batch or assigned course is no longer available.',403);
  const course=await EnrollmentCourse.findOne({_id:a.courseId,archived:{$ne:true},needsMapping:{$ne:true}}).lean();
  if(!course||!course.subjectIds.length||(a.subjectId&&!course.subjectIds.includes(a.subjectId)))throw fail('This course or subject is no longer available.',403);
- if(a.moduleId){const rule=course.moduleRules.find(r=>r.subjectId===a.subjectId);if(rule&&!rule.moduleIds.some(x=>String(x)===String(a.moduleId)))throw fail('This module is no longer assigned.',403);if(!await Module.exists({_id:a.moduleId,subjectId:a.subjectId}))throw fail('Module not found.',403);}
+ if(a.moduleId){const rule=course.moduleRules.find(r=>r.subjectId===a.subjectId);if(rule&&!rule.moduleIds.some(x=>String(x)===String(a.moduleId)))throw fail('This module is no longer assigned.',403);if(!await moduleContent.exists({_id:a.moduleId,subjectId:a.subjectId}))throw fail('Module not found.',403);}
  return{batch,course};
 }
 async function assignmentValue(body,req){
@@ -34,11 +35,11 @@ async function assignmentValue(body,req){
  const subjectId=body.subjectId||'';if(subjectId&&(!Object.hasOwn(req.catalog,subjectId)||typeof subjectId!=='string'))throw fail('Choose an available subject.');
  if(body.moduleId&&!id(body.moduleId))throw fail('Choose an available module.');if(body.moduleId&&!subjectId)throw fail('Choose a subject for this module.');
  const value={title:text(body.title,'a title',160),instructions:text(body.instructions,'instructions',20000),kind:body.kind,batchId:body.batchId,courseId:body.courseId,subjectId,moduleId:body.moduleId||null,dueAt:date(body.dueAt,'due date')||null,maxScore:body.maxScore};
- await readyTarget(value);if(value.moduleId&&!await Module.exists({...req.moduleFilter,_id:value.moduleId,subjectId}))throw fail('Choose a published module.');return value;
+ await readyTarget(value);if(value.moduleId&&!await moduleContent.exists({...req.moduleFilter,_id:value.moduleId,subjectId}))throw fail('Choose a published module.');return value;
 }
 async function studentAssignment(req){if(req.user.role!=='student')throw fail('Use a student account to submit work.',403);const a=await Assignment.findOne({_id:req.params.assignmentId,status:'published'}).lean();if(!a)throw fail('Assignment not found.',404);await readyTarget(a,req.user);return a;}
 router.use((req,res,next)=>{if(/^\/(admin\/(batches|coursework)|assignments|assignment-files)(\/|$)/.test(req.path))res.set('Cache-Control','no-store');next();});
-router.get('/admin/batches/options',requireAdmin,route(async(req,res)=>{const [courses,students,modules]=await Promise.all([EnrollmentCourse.find({archived:{$ne:true}}).sort({sortOrder:1,name:1,_id:1}).lean(),User.find({role:'student'}).sort({name:1}).select('name rollNo').lean(),Module.find(req.moduleFilter).select('title subjectId order').sort({subjectId:1,order:1}).lean()]);res.json({courses,students,subjects:Object.values(req.catalog),modules});}));
+router.get('/admin/batches/options',requireAdmin,route(async(req,res)=>{const [courses,students,modules]=await Promise.all([EnrollmentCourse.find({archived:{$ne:true}}).sort({sortOrder:1,name:1,_id:1}).lean(),User.find({role:'student'}).sort({name:1}).select('name rollNo').lean(),moduleContent.find(req.moduleFilter).select('title subjectId order').sort({subjectId:1,order:1}).lean()]);res.json({courses,students,subjects:Object.values(req.catalog),modules});}));
 router.get('/admin/batches',requireAdmin,route(async(req,res)=>res.json(await Batch.find().sort({createdAt:-1}).lean())));
 router.post('/admin/batches',requireAdmin,route(async(req,res)=>{try{res.status(201).json(await Batch.create({...await batchValue(req.body),createdBy:req.user._id}));}catch(e){if(e.code===11000)throw fail('A batch with this name already exists.',409);throw e;}}));
 router.post('/admin/batches/:batchId/save',requireAdmin,route(async(req,res)=>{const value=await batchValue(req.body);try{const batch=await Batch.findOneAndUpdate({_id:req.params.batchId,__v:version(req.body.version),archived:{$ne:true}},{$set:value,$inc:{__v:1}},{new:true,runValidators:true});if(!batch)throw fail('Batch changed or is archived. Refresh before saving.',409);res.json(batch);}catch(e){if(e.code===11000)throw fail('A batch with this name already exists.',409);throw e;}}));
@@ -46,7 +47,7 @@ router.post('/admin/batches/:batchId/archive',requireAdmin,route(async(req,res)=
 router.get('/admin/batches/:batchId/progress',requireAdmin,route(async(req,res)=>{
  const batch=await Batch.findById(req.params.batchId).lean();if(!batch)throw fail('Batch not found.',404);
  const courses=await EnrollmentCourse.find({_id:{$in:batch.courseIds},archived:{$ne:true},needsMapping:{$ne:true}}).lean();const conditions=[];for(const c of courses)for(const s of c.subjectIds){const r=c.moduleRules.find(r=>r.subjectId===s);conditions.push(r?{subjectId:s,_id:{$in:r.moduleIds}}:{subjectId:s});}
- const modules=conditions.length?await Module.find({$and:[req.moduleFilter,{$or:conditions}]}).select('_id').lean():[];
+ const modules=conditions.length?await moduleContent.find({$and:[req.moduleFilter,{$or:conditions}]}).select('_id').lean():[];
  const students=await User.find({_id:{$in:batch.studentIds},role:'student'}).select('name rollNo studentId lastLoginAt lastActiveAt').lean();
  const attempts=await Attempt.find({studentId:{$in:students.map(s=>s.studentId)},moduleId:{$in:modules.map(m=>m._id)},status:'submitted'}).select('studentId moduleId passed').lean();
  const assignments=await Assignment.find({batchId:batch._id,status:'published'}).select('_id').lean();const submissions=await Submission.find({assignmentId:{$in:assignments.map(a=>a._id)},studentId:{$in:students.map(s=>s.studentId)}}).select('studentId status').lean();

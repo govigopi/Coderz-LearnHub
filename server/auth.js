@@ -1,3 +1,4 @@
+const moduleContent = require("./module-content");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -82,10 +83,10 @@ router.post("/dev-login",asyncRoute(async(req,res)=>{
   if(!developmentLoginEnabled(req)) return res.status(404).json({message:"Not found."});
   const role=req.body?.role;
   if(!["admin","student"].includes(role))throw failure("Choose admin or student.");
-  const {EnrollmentCourse,Module}=require("./models");
+  const {EnrollmentCourse}=require("./models");
   let course;
   if(role==="student") {
-    course=await EnrollmentCourse.findOneAndUpdate({nameKey:"development-preview-all-subjects"},{$set:{name:"Development preview ? all subjects",subjectIds:await Module.distinct("subjectId"),moduleRules:[],archived:false,needsMapping:false}},{upsert:true,new:true});
+    course=await EnrollmentCourse.findOneAndUpdate({nameKey:"development-preview-all-subjects"},{$set:{name:"Development preview ? all subjects",subjectIds:await moduleContent.distinct("subjectId"),moduleRules:[],archived:false,needsMapping:false}},{upsert:true,new:true});
   }
   const studentId="development-preview-"+role;
   let user=await User.findOne({studentId});

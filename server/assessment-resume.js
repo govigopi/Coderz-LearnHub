@@ -1,5 +1,6 @@
+const moduleContent = require("./module-content");
 const express=require("express");
-const {Attempt,Module}=require("./models");
+const {Attempt}=require("./models");
 const router=express.Router();
 const route=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
 const fail=(message,status=400)=>Object.assign(new Error(message),{status});
@@ -9,9 +10,9 @@ function publicAttempt(attempt){
  for(const a of attempt.checkedAnswers||[]){const id=String(a.questionId),q=attempt.questionSnapshots.find(q=>String(q.questionId)===id);if(!q)continue;answers[id]=a.selectedIndex;feedback[id]={questionId:id,selectedIndex:a.selectedIndex,correct:a.isCorrect,correctIndex:q.correctIndex,correctAnswer:q.options[q.correctIndex],explanation:q.explanation};}
  return {attemptId:String(attempt._id),moduleId:String(attempt.moduleId),status:attempt.status,questions:attempt.questionSnapshots.map(q=>({id:String(q.questionId),topic:q.topic,prompt:q.prompt,options:q.options})),answers,feedback};
 }
-async function accessibleAttempt(req){const a=await Attempt.findOne({_id:req.params.attemptId,studentId:req.user.studentId});if(!a)throw fail("Assessment attempt not found.",404);if(!await Module.exists({...req.moduleFilter,_id:a.moduleId}))throw fail("This module is no longer assigned to your account.",403);if(a.status!=="in_progress")throw fail("This assessment has already been submitted.",409);return a;}
+async function accessibleAttempt(req){const a=await Attempt.findOne({_id:req.params.attemptId,studentId:req.user.studentId});if(!a)throw fail("Assessment attempt not found.",404);if(!await moduleContent.exists({...req.moduleFilter,_id:a.moduleId}))throw fail("This module is no longer assigned to your account.",403);if(a.status!=="in_progress")throw fail("This assessment has already been submitted.",409);return a;}
 router.get("/modules/:moduleId/active-attempt",route(async(req,res)=>{
- if(!await Module.exists({...req.moduleFilter,_id:req.params.moduleId}))throw fail("Module not found.",404);
+ if(!await moduleContent.exists({...req.moduleFilter,_id:req.params.moduleId}))throw fail("Module not found.",404);
  const a=await Attempt.findOne({moduleId:req.params.moduleId,studentId:req.user.studentId,status:"in_progress"}).sort({updatedAt:-1});res.set("Cache-Control","no-store").json({attempt:a?publicAttempt(a):null});
 }));
 router.get("/attempts/:attemptId",route(async(req,res)=>res.set("Cache-Control","no-store").json(publicAttempt(await accessibleAttempt(req)))));

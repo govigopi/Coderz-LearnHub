@@ -2,6 +2,8 @@ const path = require("node:path");
 require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
 require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 
+process.env.BUILTIN_CONTENT ||= "files";
+
 const mongoose = require("mongoose");
 const app = require("./app");
 
@@ -12,8 +14,8 @@ Promise.resolve()
   .then(()=>require("./local-mongo").ensureLocalMongo(mongoUri))
   .then(()=>mongoose.connect(mongoUri))
   .then(async () => {
-    const { User, LoginSession, CourseDraft, GeneratedCourse, EnrollmentCourse, MessageLog } = require("./models");
-    await Promise.all([User.init(), LoginSession.init(), CourseDraft.init(), GeneratedCourse.init(), EnrollmentCourse.init(), MessageLog.init()]);
+    const { Module, User, LoginSession, CourseDraft, GeneratedCourse, EnrollmentCourse, MessageLog } = require("./models");
+    await Promise.all([Module.init(), User.init(), LoginSession.init(), CourseDraft.init(), GeneratedCourse.init(), EnrollmentCourse.init(), MessageLog.init()]);
     await Promise.all(["Batch","Assignment","Submission","SubmissionFile","LessonActivity"].map(name=>require("./models")[name].init()));
     await require("./enrollment").seedEnrollmentExample();
     require("./auth").setupCode();

@@ -1,5 +1,6 @@
+const moduleContent = require("./module-content");
 ﻿const express=require("express");
-const {Module,Attempt,PracticeSession}=require("./models");
+const {Attempt,PracticeSession}=require("./models");
 const router=express.Router();
 const average=items=>items.length?Math.round(items.reduce((sum,item)=>sum+(item.score || 0),0)/items.length):null;
 function summarize(modules,attempts,practice,catalog){
@@ -52,8 +53,8 @@ function summarizeDashboard(modules,attempts,practice,catalog,pending,courses,le
 }
 router.post("/modules/:moduleId/lesson-opened",async(req,res,next)=>{try{
   if(!require("mongoose").isValidObjectId(req.params.moduleId))return res.status(404).json({message:"Module not found."});
-  const module=await Module.findOne({...req.moduleFilter,_id:req.params.moduleId}).select("subjectId order").lean();if(!module)return res.status(404).json({message:"Module not found."});
-  const visible=await Module.find({...req.moduleFilter,subjectId:module.subjectId}).sort({order:1}).select("_id").lean();const index=visible.findIndex(m=>String(m._id)===String(module._id));
+  const module=await moduleContent.findOne({...req.moduleFilter,_id:req.params.moduleId}).select("subjectId order").lean();if(!module)return res.status(404).json({message:"Module not found."});
+  const visible=await moduleContent.find({...req.moduleFilter,subjectId:module.subjectId}).sort({order:1}).select("_id").lean();const index=visible.findIndex(m=>String(m._id)===String(module._id));
   if(index>0&&!await Attempt.exists({studentId:req.user.studentId,status:"submitted",passed:true,moduleId:{$in:[module._id,visible[index-1]._id]}}))return res.status(403).json({message:"Pass the previous module before opening this lesson."});
   const viewedAt=new Date(),filter={studentId:req.user.studentId,moduleId:module._id};
   try{await require("./models").LessonActivity.updateOne(filter,{$set:{viewedAt}},{upsert:true,runValidators:true});}catch(error){if(error.code!==11000)throw error;await require("./models").LessonActivity.updateOne(filter,{$set:{viewedAt}});}
@@ -62,7 +63,7 @@ router.post("/modules/:moduleId/lesson-opened",async(req,res,next)=>{try{
 router.get(["/progress","/dashboard"],async(req,res,next)=>{try{
   const studentId=req.user.studentId;
   const dashboard=req.path==="/dashboard";
-  const modules=await Module.find(req.assignedModuleFilter||req.moduleFilter).sort({subjectId:1,order:1}).select(dashboard?"subjectId title order questions._id":"subjectId title order").lean();
+  const modules=await moduleContent.find(req.assignedModuleFilter||req.moduleFilter).sort({subjectId:1,order:1}).select(dashboard?"subjectId title order questions._id":"subjectId title order").lean();
   const [attempts,practice,pending,courses,lessonActivity]=await Promise.all([
     Attempt.find({studentId,status:"submitted",moduleId:{$in:modules.map(m=>m._id)}}).sort({submittedAt:-1,_id:-1}).select("moduleId score passed submittedAt").lean(),
     PracticeSession.find({studentId,status:"completed"}).sort({completedAt:-1,_id:-1}).select("questionSnapshots.moduleId correctCount score dayKey completedAt").lean(),

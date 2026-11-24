@@ -1,3 +1,4 @@
+const moduleContent = require("./module-content");
 ﻿const express=require("express");
 const {EnrollmentCourse,User,MessageLog,AppSetting}=require("./models");
 const {requireAdmin}=require("./auth");
@@ -6,7 +7,7 @@ const router=express.Router();router.use(requireAdmin,(req,res,next)=>{res.set("
 const route=fn=>(req,res,next)=>Promise.resolve(fn(req,res)).catch(next);
 const fail=(message,status=400)=>Object.assign(new Error(message),{status});
 router.get("/enrollment-options",route(async(req,res)=>{
-  const [courses,modules,website,config]=await Promise.all([EnrollmentCourse.find().sort({sortOrder:1,name:1,_id:1}).lean(),require("./models").Module.find(req.moduleFilter).sort({subjectId:1,order:1}).select("title subjectId order").lean(),AppSetting.findOne({name:"academy-website"}).lean(),whatsapp.configuration()]);
+  const [courses,modules,website,config]=await Promise.all([EnrollmentCourse.find().sort({sortOrder:1,name:1,_id:1}).lean(),moduleContent.find(req.moduleFilter).sort({subjectId:1,order:1}).select("title subjectId order").lean(),AppSetting.findOne({name:"academy-website"}).lean(),whatsapp.configuration()]);
   res.json({subjects:Object.values(req.catalog),courses,modules,websiteUrl:website?.value?.url || "",whatsapp:whatsapp.publicConfiguration(config)});
 }));
 router.get("/enrollment-courses",route(async(req,res)=>res.json(await EnrollmentCourse.find({archived:{$ne:true}}).sort({sortOrder:1,name:1,_id:1}).lean())));

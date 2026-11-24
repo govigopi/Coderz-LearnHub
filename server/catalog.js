@@ -1,3 +1,4 @@
+const moduleContent = require("./module-content");
 ﻿const builtins = require("./subjects");
 const groups = require("./course-groups");
 const { GeneratedCourse } = require("./models");
@@ -34,7 +35,7 @@ async function middleware(req,res,next){try{
     catalog.moduleFilter={$and:[catalog.moduleFilter,conditions.length?{$or:conditions}:{_id:{$in:[]}}]};
     req.assignedModuleFilter=catalog.moduleFilter;
     const [assigned,passed]=await Promise.all([
-      require("./models").Module.find(catalog.moduleFilter).select("subjectId order title").lean(),
+      moduleContent.find(catalog.moduleFilter).select("subjectId order title").lean(),
       require("./models").Attempt.distinct("moduleId",{studentId:req.user.studentId,status:"submitted",passed:true}),
     ]);
     const access=require("./course-locks").courseAccess(courses,assigned,passed,catalog.subjects);
