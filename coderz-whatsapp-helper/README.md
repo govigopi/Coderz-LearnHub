@@ -1,4 +1,4 @@
-# Coderz WhatsApp Helper 2.1.0
+# Coderz WhatsApp Helper 2.1.1
 
 ## Install or update
 1. Open chrome://extensions and enable Developer mode.
@@ -15,7 +15,7 @@ Check the recipient, document and caption, then press **Send yourself**. The hel
 The helper copies the message and focuses the existing WhatsApp tab without reloading. Select the student chat and paste with Ctrl+V. If no tab exists it opens one.
 
 ## Access and limitations
-The allowed app origins are http://localhost:5173, http://127.0.0.1:5173, http://localhost:5174, http://127.0.0.1:5174 and https://coderz-mangement-app.vercel.app. Other origins are rejected. No API keys are required. Host access is limited to web.whatsapp.com; clipboard permission is write-only.
+The allowed app origins are http://localhost:5173, http://127.0.0.1:5173, http://localhost:5174, http://127.0.0.1:5174 https://coderz-mangement-app.vercel.app and https://coderz-learnhub.vercel.app. Other origins are rejected. No API keys are required. Host access is limited to web.whatsapp.com; clipboard permission is write-only.
 
 The WhatsApp content script checks the current header, prefilled composer, and attachment controls locally. It does not scan message history. PDF bytes are passed in memory, with no helper storage. WhatsApp can upload the document while preparing its preview; delivery requires your Send action.
 
@@ -34,8 +34,8 @@ Version 2.0.8 adds the exact hosted CRM origin for receipt, certificate and offe
 
 This compatible copy supports LearnHub on http://localhost:5173 and http://127.0.0.1:5173 in addition to the existing CRM origins. It preserves the CRM PDF workflows. Install only one copy: either update the existing installation to this combined folder, or disable the old extension before loading this one. Files in your other app are unchanged.
 
-In LearnHub, Admin > WhatsApp contains the message templates, login URL, app name and optional Play Store listing. Under Students, register with consent and Prepare login details enabled, or choose Login details / WhatsApp reminder later. Review/edit the draft and press Open WhatsApp Web. The helper reuses the WhatsApp tab and opens the intended phone-number chat. Finish any unsent draft before switching chats. Review the recipient and press Send yourself. Opening a draft does not prove sending or delivery.
+In LearnHub, Admin > WhatsApp contains the message templates, login URL, app name and optional Play Store listing. Under Students, register with consent and Prepare login details enabled, or choose Login details / WhatsApp reminder later. Review/edit the draft and press Open WhatsApp. The helper reuses the WhatsApp tab and opens the intended phone-number chat. Finish any unsent draft before switching chats. Review the recipient and press Send yourself. Opening a draft does not prove sending or delivery.
 
-Without the extension, Open WhatsApp Web still uses a normal prefilled link. WhatsApp app / mobile is available as a separate fallback. The Chrome extension does not run in a native mobile app. No WhatsApp API connection is needed. Template edits apply to newly prepared messages, not drafts already open in WhatsApp.
+Without the extension, Open WhatsApp uses a prefilled WhatsApp link. On a phone, the same button opens the WhatsApp app. The Chrome extension does not run in a native mobile app. No WhatsApp API connection is needed. Template edits apply to newly prepared messages, not drafts already open in WhatsApp.
 
-For a deployed LearnHub site, add its exact origin to config.js and its corresponding content_scripts.matches entry in manifest.json; reload the extension and refresh the app. No wildcard production origins are enabled. Extract the downloaded ZIP before using Load unpacked.
+Version 2.1.1 supports https://coderz-learnhub.vercel.app. Replace files in the folder Chrome currently loads, reload the extension at chrome://extensions, then refresh LearnHub and WhatsApp Web. Extract the ZIP before loading it.

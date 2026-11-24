@@ -1,5 +1,5 @@
 const DEFAULT_TEMPLATES={
- welcomeText:'Hello {name}, welcome to Coderz Academy!\nYou are registered for {courses}.\n\nApp: {appName}\nStudent login: {loginUrl}\nLogin ID: {rollNo}\nPassword (DOB, DDMMYYYY): {password}\n{appDownload}\nKeep your login details private. Reply to your trainer if you need help.',
+ welcomeText:'Hello {name}, welcome to Coderz Academy!\nYou are registered for {courses}.\n\nApp: {appName}\nStudent login: {loginUrl}\nLogin ID: {rollNo}\nPassword: enter your date of birth in DDMMYYYY format\n{appDownload}\nKeep your login details private. Reply to your trainer if you need help.',
  reminderText:'Hello {name}, ready to continue learning?\nCourse: {courses}\nYou have passed {passedModules} module tests.\nOpen {appName}: {loginUrl}\n{appDownload}\nReply to your trainer if you need help.'
 };
 const PLACEHOLDERS=['name','rollNo','courses','loginUrl','appName','appDownload','passedModules','inactiveDays'];
