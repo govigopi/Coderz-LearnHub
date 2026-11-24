@@ -2,6 +2,7 @@
 import { fileURLToPath } from "node:url";
 
 export default defineConfig({
+  define: process.env.VERCEL ? { "import.meta.env.VITE_API_URL": JSON.stringify("/api") } : {},
   server: {
     fs: {
       strict: true,

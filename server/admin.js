@@ -115,7 +115,8 @@ router.post("/drafts",route(async(req,res)=>{
   try{draft=await CourseDraft.create({createdBy:req.user._id,topic,moduleCount,questionCount,level,groupId,targetSubjectId:targetSubjectId || undefined,status:"generating"});}
   catch(error){if(error.code===11000)throw fail("A draft is already generating for this admin. Wait for it to finish.",409);throw error;}
   res.status(202).json(draft);
-  void processDraft(draft._id,req.app.locals.generateCourse || ai.generateContent).catch(()=>CourseDraft.updateOne({_id:draft._id,status:"generating"},{$set:{status:"failed",error:"Generation was interrupted. Try again."}}).catch(()=>{}));
+  const generation=processDraft(draft._id,req.app.locals.generateCourse || ai.generateContent).catch(()=>CourseDraft.updateOne({_id:draft._id,status:"generating"},{$set:{status:"failed",error:"Generation was interrupted. Try again."}}).catch(()=>{}));
+  req.app.locals.waitUntil?.(generation);
 }));
 router.get("/drafts/:draftId",route(async(req,res)=>{const draft=await CourseDraft.findOne(owned(req.params.draftId,req.user)).lean();if(!draft)throw fail("Draft not found.",404);res.json(draft);}));
 router.post("/drafts/:draftId/save",route(async(req,res)=>{

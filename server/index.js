@@ -4,7 +4,7 @@ require("dotenv").config({ path: path.resolve(__dirname, ".env") });
 
 process.env.BUILTIN_CONTENT ||= "files";
 
-const mongoose = require("mongoose");
+const { initializeDatabase } = require("./database");
 const app = require("./app");
 
 const port = process.env.PORT || 5000;
@@ -12,12 +12,8 @@ const mongoUri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/coderz_as
 
 Promise.resolve()
   .then(()=>require("./local-mongo").ensureLocalMongo(mongoUri))
-  .then(()=>mongoose.connect(mongoUri))
+  .then(() => initializeDatabase(mongoUri))
   .then(async () => {
-    const { Module, User, LoginSession, CourseDraft, GeneratedCourse, EnrollmentCourse, MessageLog } = require("./models");
-    await Promise.all([Module.init(), User.init(), LoginSession.init(), CourseDraft.init(), GeneratedCourse.init(), EnrollmentCourse.init(), MessageLog.init()]);
-    await Promise.all(["Batch","Assignment","Submission","SubmissionFile","LessonActivity"].map(name=>require("./models")[name].init()));
-    await require("./enrollment").seedEnrollmentExample();
     require("./auth").setupCode();
     require("./auth").recoveryCode();
     await require("./admin").recoverInterruptedDrafts();
